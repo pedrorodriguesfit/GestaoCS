@@ -1228,7 +1228,7 @@ const S = {
   ...estadoV10(),
   perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [],
   aba: 'avisos', carregadoEm: 0, ultimoConvite: null, painelAdmin: 'gestores', buscaFunc: '',
-  fAv: { gestor: '', func: '', setor: '', de: '', ate: '', encerrados: false },
+  fAv: { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false },
   fAn: { id: '', atendente: '', resumo: '', avaliacao: '', pontos: '', canal: '', de: '', ate: '', gestor: '' },
   anLimite: 200,
   lugares: [], lugaresIndisponivel: false, colabIndisponivel: false, mapa: { modo: 'lugar', sel: null },
@@ -1417,7 +1417,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 async function sair() {
   clearInterval(timer); await api.sair();
   Object.assign(S, { ...estadoDemNotif(), ...estadoV10(), perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [], lugares: [], lugaresIndisponivel: false, topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' }, mapa: { modo: 'lugar', sel: null }, org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true }, aba: 'avisos', anLimite: 200, ultimoConvite: null, buscaFunc: '', visao: 'cartoes', calPend: false,
-    fAv: { gestor: '', func: '', setor: '', de: '', ate: '', encerrados: false },
+    fAv: { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false },
     fAn: { id: '', atendente: '', resumo: '', avaliacao: '', pontos: '', canal: '', de: '', ate: '', gestor: '' } });
   renderLogin();
 }
@@ -1686,7 +1686,10 @@ function viewAvisos() {
   const selSetor = h('select', { id: 'fav-setor', onchange: e => { f.setor = e.target.value; atualizarAvisos(); } },
     h('option', { value: '' }, 'Todos'), setores.map(s => h('option', { value: s }, s)));
   selSetor.value = f.setor;
-  const limpar = () => { Object.assign(f, { gestor: '', func: '', setor: '', de: '', ate: '', encerrados: false }); S.calPend = false; render(); };
+  const nats = [...new Set(S.naturezas.map(n => n.nome).concat(S.avisos.map(a => a.natureza)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const selNat = h('select', { id: 'fav-natureza', onchange: e => { f.natureza = e.target.value; atualizarAvisos(); } }, h('option', { value: '' }, 'Todas'), nats.map(n => h('option', { value: n }, n)));
+  selNat.value = f.natureza || '';
+  const limpar = () => { Object.assign(f, { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false }); S.calPend = false; render(); };
   const alternar = v => () => { if (S.visao !== v) { S.visao = v; render(); } };
 
   ui.pend = h('div', { id: 'avisos-pend' });
@@ -1707,6 +1710,7 @@ function viewAvisos() {
           h('input', { id: 'fav-func', type: 'search', list: 'dl-func', placeholder: 'Digite o nome', autocomplete: 'off', value: f.func, oninput: e => { f.func = e.target.value; atualizarAvisos(); } }),
           h('datalist', { id: 'dl-func' }, pessoas().sort(byNome).map(x => h('option', { value: x.nome })))),
         h('div', { class: 'field' }, h('label', { for: 'fav-setor', text: 'Setor' }), selSetor),
+        h('div', { class: 'field' }, h('label', { for: 'fav-natureza', text: 'Natureza do aviso' }), selNat),
         cal ? null : h('div', { class: 'field' }, h('label', { for: 'fav-de', text: 'Data (de)' }), h('input', { id: 'fav-de', type: 'date', value: f.de, onchange: e => { f.de = e.target.value; atualizarAvisos(); } })),
         cal ? null : h('div', { class: 'field' }, h('label', { for: 'fav-ate', text: 'Data (até)' }), h('input', { id: 'fav-ate', type: 'date', value: f.ate, onchange: e => { f.ate = e.target.value; atualizarAvisos(); } }))),
       h('div', { class: 'filters-foot' },
@@ -1722,6 +1726,7 @@ function passaFiltroAviso(a, f) {
   if (f.gestor) { if (f.gestor === 'none') { if (a.gestor_id != null) return false; } else if (String(a.gestor_id) !== f.gestor) return false; }
   if (f.func && !norm(a.funcionario_nome).includes(norm(f.func))) return false;
   if (f.setor && (a.setor || '') !== f.setor) return false;
+  if (f.natureza && a.natureza !== f.natureza) return false;
   if (f.de || f.ate) {
     const ini = f.de || '0000-01-01', fim = f.ate || f.de;
     if (!(a.data_inicio <= fim && a.data_fim >= ini)) return false;
