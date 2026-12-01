@@ -1448,7 +1448,7 @@ const ICONES = {
   pdi: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
   feedbacks: '<rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/>',
   notificacoes: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
-  admin: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  admin: '<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
   sair: '<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',
   lua: '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
   sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
@@ -2704,7 +2704,7 @@ function tabelaOrg() {
   const linhas = lista.map(f => {
     const cels = COLS_ORG.map(c => {
       const txt = valorOrg(f, c.k);
-      const conteudo = (c.k === 'nome' && !f.vaga && txt) ? h('span', { class: 'cel-nome' }, avatar(f, 26), h('button', { type: 'button', class: 'cel-nome-btn', 'data-acao': 'abrir-ficha', title: 'Abrir a ficha completa', onclick: e => { e.stopPropagation(); abrirFicha(f); } }, txt)) : (txt || h('span', { class: 'vazio', text: '—' }));
+      const conteudo = (c.k === 'nome' && !f.vaga && txt) ? h('span', { class: 'cel-nome' }, h('button', { type: 'button', class: 'cel-nome-btn', 'data-acao': 'abrir-ficha', title: 'Abrir a ficha completa', onclick: e => { e.stopPropagation(); abrirFicha(f); } }, txt)) : (txt || h('span', { class: 'vazio', text: '—' }));
       const td = h('td', { class: 'cel cel-' + c.k + (adm ? ' edit' : ''), 'data-col': c.k, tabindex: adm ? '0' : null, title: adm ? 'Clique para editar' : null,
         onclick: adm ? () => iniciarEdicao(td, f, c) : null, onkeydown: adm ? e => { if (e.key === 'Enter' && e.target === td) { e.preventDefault(); iniciarEdicao(td, f, c); } } : null }, conteudo);
       return td;
