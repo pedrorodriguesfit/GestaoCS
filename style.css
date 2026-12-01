@@ -909,4 +909,7 @@ html[data-tema="escuro"] .fb-form,html[data-tema="escuro"] .coment-form{border-t
 html[data-tema="escuro"] .matriz-lin select{background:#101a26;border-color:#34475c}
 html[data-tema="escuro"] .pdi-t{background:#101a26}
 html[data-tema="escuro"] .sb-mark{background:#e7edf5;color:#004C94}
+/* organograma: os traços das pontas não podem voltar no modo noturno */
+html[data-tema="escuro"] .org li:first-child::before,html[data-tema="escuro"] .org li:last-child::after{border:0 none}
+html[data-tema="escuro"] .org li:only-child::before,html[data-tema="escuro"] .org li:only-child::after{display:none}
 
