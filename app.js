@@ -1,4 +1,4 @@
-/* Gestão CS: quadro de avisos e análise de atendimentos.
+/* Sucesso do Cliente: avisos, comunicação, metas e gestão do time.
    Dois modos: "supabase" (dados reais, quando config.js está preenchido)
    e "demo" (dados fictícios no navegador, para conhecer a tela). */
 (() => {
@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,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'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.11.30-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.02-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -268,11 +268,44 @@ function criarApiDemo() {
     db.pdiAnexos = []; db.fbReg = []; db.nineBox = []; db.fotos = {};
     db.seq = Object.assign(db.seq || {}, { pdi: 1, pdit: 2, pdic: 1, pdia: 0, fbr: 0, nbx: 0 });
   }
+  /* ATUALIZAÇÃO 11 (demo): perfil Colaborador, modalidade de trabalho, comunicados e metas de exemplo */
+  function completarV11() {
+    if (!db.papeis.some(r => r.chave === 'colaborador')) db.papeis.push({ id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { ...PERMS_COLABORADOR } });
+    const sup = db.papeis.find(r => r.chave === 'supervisor');
+    if (sup) ['comunicados.acesso', 'comunicados.criar', 'metas.acesso'].forEach(k => { if (!(k in sup.permissoes)) sup.permissoes[k] = true; });
+    db.funcionarios.forEach(f => { if (!('modalidade' in f)) f.modalidade = f.vaga ? null : 'Presencial'; });
+    if (db.comunicados) return;
+    const agora = n => new Date(hoje.getTime() - n * 3600000).toISOString();
+    const colab = { id: ++db.seq.perfil, user_id: 'u' + db.seq.perfil, email: 'colab@demo.com', nome: 'Carla Mendes', papel: 'colaborador', funcionario_id: 4 };
+    if (!db.perfis.some(p => p.email === colab.email)) { db.perfis.push(colab); db.contas[colab.email] = 'demo'; }
+    const f5 = db.funcionarios.find(f => f.id === 5); if (f5) f5.modalidade = 'Híbrido';
+    const f6 = db.funcionarios.find(f => f.id === 6); if (f6) f6.modalidade = 'Home Office';
+    db.comunicados = [
+      { id: 1, titulo: 'Novo fluxo de troca de titularidade', corpo: 'A partir da próxima semana, toda troca de titularidade passa a ser registrada no formulário novo.\nDúvidas? Comente aqui.', natureza: 'Novo Processo', fixo: false, vigencia_inicio: dia(-3), vigencia_fim: dia(20), alcance: 'todos', subsetor: null, criado_por: 1, criado_por_nome: 'Admin Demo', criado_em: agora(70), atualizado_em: agora(70) },
+      { id: 2, titulo: 'Regras de uso do banco de horas', corpo: 'Tópico fixo com as regras vigentes do banco de horas do setor.', natureza: 'Comunicado', fixo: true, vigencia_inicio: null, vigencia_fim: null, alcance: 'todos', subsetor: null, criado_por: 1, criado_por_nome: 'Admin Demo', criado_em: agora(200), atualizado_em: agora(200) },
+      { id: 3, titulo: 'Alinhamento do time N1 sobre o SLA', corpo: 'Vamos reforçar o tempo de primeira resposta nos horários de pico.', natureza: 'Alinhamento', fixo: false, vigencia_inicio: dia(-1), vigencia_fim: dia(10), alcance: 'time', subsetor: null, criado_por: 2, criado_por_nome: 'Ana Souza', criado_em: agora(30), atualizado_em: agora(30) },
+      { id: 4, titulo: 'Campanha de ativação de outubro', corpo: 'Encerrada. Ficou no histórico para consulta.', natureza: 'Comunicado', fixo: false, vigencia_inicio: dia(-60), vigencia_fim: dia(-20), alcance: 'subsetor', subsetor: 'Atendimento N1', criado_por: 1, criado_por_nome: 'Admin Demo', criado_em: agora(1500), atualizado_em: agora(1500) }
+    ];
+    db.comComentarios = [{ id: 1, comunicado_id: 1, texto: 'O formulário já está disponível no portal?', criado_por: 4, criado_por_nome: 'Carla Mendes', criado_em: agora(20) }];
+    db.comAnexos = [];
+    const mesAtual = dia(0).slice(0, 7) + '-01', mesAnt = somaMeses(mesAtual, -1);
+    db.metaPlanos = [{ id: 1, nome: 'Meta Atendimento N1', escopo: 'subsetor', subsetor: 'Atendimento N1', nivel: null, funcionario_id: null, tipo_remuneracao: 'valor', valor_remuneracao: 500, vigencia_inicio: null, vigencia_fim: null, observacao: 'Pagamento mensal conforme o atingimento de cada indicador.', criado_por_nome: 'Admin Demo', criado_em: agora(100), atualizado_em: agora(100) }];
+    const FX = (i, l) => l.map(([limite, atingimento], k) => ({ id: i * 100 + k, indicador_id: i, limite, atingimento }));
+    db.metaInd = [
+      { id: 1, plano_id: 1, nome: 'CSAT', unidade: 'numero', casas: 1, direcao: 'maior', base: 'proprio', peso: 30, ordem: 1 },
+      { id: 2, plano_id: 1, nome: 'SLA (1ª resposta)', unidade: 'tempo', casas: 0, direcao: 'menor', base: 'proprio', peso: 40, ordem: 2 },
+      { id: 3, plano_id: 1, nome: 'TMA', unidade: 'tempo', casas: 0, direcao: 'menor', base: 'proprio', peso: 30, ordem: 3 }
+    ];
+    db.metaFaixas = [...FX(1, [[4.1, 10], [4.2, 20], [4.3, 40], [4.4, 60], [4.5, 80], [4.6, 100]]), ...FX(2, [[20, 100], [30, 70], [45, 40], [60, 20]]), ...FX(3, [[120, 100], [180, 70], [240, 40]])];
+    db.metaRes = [];
+    [[4, 4.5, 20, 120], [5, 4.3, 35, 170], [6, 4.7, 25, 130]].forEach(([fid, c, s, t]) => [mesAnt, mesAtual].forEach((mes, k) => [[1, c], [2, s + k * 5], [3, t]].forEach(([ind, valor]) => db.metaRes.push({ id: db.metaRes.length + 1, funcionario_id: fid, indicador_id: ind, mes, valor }))));
+    db.seq = Object.assign(db.seq || {}, { com: 4, comc: 1, coma: 0, mplano: 1, mind: 3, mfaixa: 1000, mres: 100 });
+  }
   const salvar = () => localStorage.setItem(KEY, JSON.stringify(db));
   const carregar = () => {
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch { db = null; }
     if (!db) { db = seed(); }
-    completarDemo(); completarV10(); try { salvar(); } catch { /* ok */ }
+    completarDemo(); completarV10(); completarV11(); try { salvar(); } catch { /* ok */ }
     if (!db.avComentarios) { db.avComentarios = []; db.avAnexos = []; db.anAnexos = []; }
     db.seq = Object.assign({ avcom: 0, avanx: 0, anx: 0 }, db.seq || {});
     if (!db.topicos) { const g = seedGerencia(); db.topicos = g.topicos; db.comentarios = g.comentarios; db.anexos = g.anexos; Object.assign(db.seq, { topico: g.seqGer.topico, comentario: g.seqGer.comentario, anexo: g.seqGer.anexo }); try { salvar(); } catch { /* sem espaço */ } }
@@ -380,6 +413,26 @@ function criarApiDemo() {
       } catch (e) { if (novo) db.demAnexos = db.demAnexos.filter(x => x !== novo); falhas.push(`${f.name}: não foi possível guardar o arquivo no navegador`); }
     }
     return falhas;
+  }
+
+  /* regras de visibilidade e validação da atualização 11 (iguais às do banco) */
+  const audienciaComDemo = c => db.funcionarios.filter(f => !f.vaga && (c.alcance === 'todos' || (c.alcance === 'subsetor' && f.subsetor === c.subsetor) || (c.alcance === 'time' && f.gestor_id === c.criado_por))).map(f => f.id);
+  const perfilVeComDemo = (p, c) => p.papel === 'admin' || c.criado_por === p.id || audienciaComDemo(c).includes(p.funcionario_id) || db.funcionarios.some(f => f.gestor_id === p.id && audienciaComDemo(c).includes(f.id));
+  const veComDemo = (p, c) => permD(p, 'comunicados.acesso') && perfilVeComDemo(p, c);
+  const podeVerFDemo = (p, fid) => p.papel === 'admin' || fid === p.funcionario_id || (db.funcionarios.find(f => f.id === fid) || {}).gestor_id === p.id;
+  const veMetaDemo = (p, pl) => permD(p, 'metas.acesso') && (p.papel === 'admin' || (pl.escopo === 'colaborador' ? podeVerFDemo(p, pl.funcionario_id)
+    : db.funcionarios.some(f => !f.vaga && f.subsetor === pl.subsetor && (!pl.nivel || f.nivel === pl.nivel) && podeVerFDemo(p, f.id))));
+  function validarComDemo(d) {
+    if (!String(d.titulo || '').trim()) throw new Error('Informe o título do tópico');
+    if (!d.fixo && !(d.vigencia_inicio && d.vigencia_fim && d.vigencia_fim >= d.vigencia_inicio)) throw new Error('Informe o período de vigência (a data final não pode ser anterior à inicial) ou marque "Tópico fixo".');
+  }
+  function validarPlanoDemo(d) {
+    if (!String(d.nome || '').trim()) throw new Error('Informe o nome da meta');
+    if (d.escopo === 'subsetor' && !d.subsetor) throw new Error('Escolha o subsetor da meta');
+    if (d.escopo === 'colaborador' && !d.funcionario_id) throw new Error('Escolha o colaborador da meta');
+    if (!d.indicadores || !d.indicadores.length) throw new Error('Inclua ao menos um indicador');
+    const soma = d.indicadores.reduce((s, i) => s + (Number(i.peso) || 0), 0);
+    if (Math.abs(soma - 100) > 0.01) throw new Error(`A soma dos pesos dos indicadores precisa ser 100% (hoje está em ${String(soma).replace('.', ',')}%)`);
   }
 
   return {
@@ -846,8 +899,112 @@ function criarApiDemo() {
     },
     async removerFoto(funcionario_id) { const f = db.funcionarios.find(x => x.id === funcionario_id); if (f) f.foto_path = null; delete db.fotos[funcionario_id]; salvar(); },
     async urlsFotos(caminhos) { const m = {}; caminhos.forEach(c => { const id = (c.match(/^demo\/foto\/(\d+)\//) || [])[1]; if (id && db.fotos[id]) m[c] = db.fotos[id]; }); return m; },
-    resetarDemo() { db = seed(); completarDemo(); salvar(); sessionStorage.removeItem(SESS); },
-    contasDemo: [['Administrador', 'admin@demo.com'], ['Supervisora Ana', 'ana@demo.com'], ['Supervisor Bruno', 'bruno@demo.com']]
+    /* ----- ATUALIZAÇÃO 11: Comunicação e Alinhamentos, Metas e indicadores, convites em lote (demo) ----- */
+    async carregarV11() {
+      const p = exigir();
+      const comunicados = db.comunicados.filter(c => veComDemo(p, c)), ids = new Set(comunicados.map(c => c.id));
+      const planos = db.metaPlanos.filter(pl => veMetaDemo(p, pl)), idsPl = new Set(planos.map(x => x.id));
+      const inds = db.metaInd.filter(i => idsPl.has(i.plano_id)), idsI = new Set(inds.map(i => i.id));
+      return clone({ comunicados, comComentarios: db.comComentarios.filter(c => ids.has(c.comunicado_id)), comAnexos: db.comAnexos.filter(a => ids.has(a.comunicado_id)).map(({ dados, ...r }) => r),
+        metaPlanos: planos, metaInd: inds, metaFaixas: db.metaFaixas.filter(f => idsI.has(f.indicador_id)), metaRes: db.metaRes.filter(r => idsI.has(r.indicador_id) && podeVerFDemo(p, r.funcionario_id)), v11Indisponivel: false });
+    },
+    async criarComunicado(d, arquivos) {
+      const p = exigir(); if (!permD(p, 'comunicados.criar')) throw new Error('Você não tem permissão para criar tópicos');
+      validarComDemo(d);
+      const adm = p.papel === 'admin', id = ++db.seq.com, agora = new Date().toISOString();
+      const c = { id, titulo: d.titulo.trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : d.vigencia_inicio, vigencia_fim: d.fixo ? null : d.vigencia_fim,
+        alcance: adm ? (d.alcance === 'subsetor' ? 'subsetor' : 'todos') : 'time', subsetor: adm && d.alcance === 'subsetor' ? d.subsetor : null, criado_por: p.id, criado_por_nome: p.nome, criado_em: agora, atualizado_em: agora };
+      if (c.alcance === 'subsetor' && !c.subsetor) throw new Error('Escolha o subsetor do tópico');
+      db.comunicados.push(c);
+      const aud = new Set(audienciaComDemo(c));
+      db.perfis.forEach(pf => { if (pf.id !== p.id && aud.has(pf.funcionario_id)) notificar(pf.id, 'comunicado_novo', 'Novo tópico em Comunicação e Alinhamentos', `${p.nome} publicou "${c.titulo}" (${c.natureza}).`, { comunicado_id: id }); });
+      salvar(); const falhas = (arquivos && arquivos.length) ? await anexarGenDemo('comAnexos', { comunicado_id: id, comentario_id: null }, 'coma', arquivos, p) : [];
+      return wait({ id, falhas });
+    },
+    async editarComunicado(id, d) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Você não tem permissão para esta ação.');
+      validarComDemo(d); const adm = p.papel === 'admin';
+      Object.assign(c, { titulo: d.titulo.trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : d.vigencia_inicio, vigencia_fim: d.fixo ? null : d.vigencia_fim, atualizado_em: new Date().toISOString() });
+      if (adm) { c.alcance = d.alcance === 'subsetor' ? 'subsetor' : 'todos'; c.subsetor = c.alcance === 'subsetor' ? d.subsetor : null; if (c.alcance === 'subsetor' && !c.subsetor) throw new Error('Escolha o subsetor do tópico'); }
+      salvar(); return wait();
+    },
+    async excluirComunicado(id) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Você não tem permissão para esta ação.');
+      db.comAnexos = db.comAnexos.filter(a => a.comunicado_id !== id); db.comComentarios = db.comComentarios.filter(k => k.comunicado_id !== id); db.comunicados = db.comunicados.filter(x => x.id !== id); salvar(); return wait();
+    },
+    async pessoasComunicado(id) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !veComDemo(p, c)) return [];
+      return clone(db.perfis.filter(pf => pf.id !== p.id && perfilVeComDemo(pf, c)).map(pf => ({ id: pf.id, nome: pf.nome, papel: pf.papel })));
+    },
+    async criarComentarioCom(comunicado_id, texto, arquivos) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === comunicado_id); if (!c || !veComDemo(p, c)) throw new Error('Você não tem permissão para esta ação.');
+      const id = ++db.seq.comc; db.comComentarios.push({ id, comunicado_id, texto: texto || null, criado_por: p.id, criado_por_nome: p.nome, criado_em: new Date().toISOString() });
+      const ms = mencionados(texto).filter(m => { const pf = db.perfis.find(x => x.id === m); return pf && perfilVeComDemo(pf, c); });
+      ms.forEach(m => notificar(m, 'mencao_comunicado', 'Você foi mencionado(a) em um tópico', `${p.nome} em "${c.titulo}": ${excerto(texto)}`, { comunicado_id, comentario_id: id }));
+      if (c.criado_por != null && !ms.includes(c.criado_por)) notificar(c.criado_por, 'comentario_comunicado', 'Novo comentário no seu tópico', `${p.nome} comentou em "${c.titulo}".`, { comunicado_id, comentario_id: id });
+      salvar(); return { id, falhas: (arquivos && arquivos.length) ? await anexarGenDemo('comAnexos', { comunicado_id, comentario_id: id }, 'coma', arquivos, p) : [] };
+    },
+    async excluirComentarioCom(id) {
+      const p = exigir(), k = db.comComentarios.find(x => x.id === id); if (!k || !podeApagarDemo(p, k)) throw new Error('Você não tem permissão para esta ação.');
+      db.comAnexos = db.comAnexos.filter(a => a.comentario_id !== id); db.comComentarios = db.comComentarios.filter(x => x.id !== id); salvar(); return wait();
+    },
+    async anexarAoComunicado(id, arquivos) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Você não tem permissão para esta ação.');
+      return anexarGenDemo('comAnexos', { comunicado_id: id, comentario_id: null }, 'coma', arquivos, p);
+    },
+    async excluirAnexoCom(a) { const p = exigir(), x = db.comAnexos.find(y => y.id === a.id); if (x && podeApagarDemo(p, x)) { db.comAnexos = db.comAnexos.filter(y => y.id !== a.id); salvar(); } return wait(); },
+    async urlAnexoCom(a) { const x = db.comAnexos.find(y => y.id === a.id); if (!x) throw new Error('Anexo não encontrado.'); return URL.createObjectURL(await (await fetch(x.dados)).blob()); },
+    async salvarMetaPlano(d) {
+      admin(); validarPlanoDemo(d);
+      const agora = new Date().toISOString(); let pl = d.id ? db.metaPlanos.find(x => x.id === d.id) : null;
+      const campos = { nome: d.nome.trim(), escopo: d.escopo, subsetor: d.escopo === 'subsetor' ? d.subsetor : null, nivel: d.escopo === 'subsetor' ? (d.nivel || null) : null, funcionario_id: d.escopo === 'colaborador' ? d.funcionario_id : null,
+        tipo_remuneracao: d.tipo_remuneracao, valor_remuneracao: Number(d.valor_remuneracao) || 0, vigencia_inicio: d.vigencia_inicio || null, vigencia_fim: d.vigencia_fim || null, observacao: d.observacao || null, atualizado_em: agora };
+      if (pl) Object.assign(pl, campos); else { pl = { id: ++db.seq.mplano, criado_por_nome: exigir().nome, criado_em: agora, ...campos }; db.metaPlanos.push(pl); }
+      const manter = new Set();
+      d.indicadores.forEach((ind, i) => {
+        let x = ind.id ? db.metaInd.find(y => y.id === ind.id && y.plano_id === pl.id) : null;
+        const c = { nome: ind.nome.trim(), unidade: ind.unidade, casas: Number(ind.casas) || 0, direcao: ind.direcao, base: ind.base || 'proprio', peso: Number(ind.peso), ordem: i + 1 };
+        if (x) Object.assign(x, c); else { x = { id: ++db.seq.mind, plano_id: pl.id, ...c }; db.metaInd.push(x); }
+        manter.add(x.id); db.metaFaixas = db.metaFaixas.filter(f => f.indicador_id !== x.id);
+        (ind.faixas || []).forEach(f => db.metaFaixas.push({ id: ++db.seq.mfaixa, indicador_id: x.id, limite: Number(f.limite), atingimento: Number(f.atingimento) }));
+      });
+      const fora = db.metaInd.filter(i => i.plano_id === pl.id && !manter.has(i.id)).map(i => i.id);
+      db.metaInd = db.metaInd.filter(i => !fora.includes(i.id)); db.metaFaixas = db.metaFaixas.filter(f => !fora.includes(f.indicador_id)); db.metaRes = db.metaRes.filter(r => !fora.includes(r.indicador_id));
+      salvar(); return wait(pl.id);
+    },
+    async excluirMetaPlano(id) {
+      admin(); const ids = db.metaInd.filter(i => i.plano_id === id).map(i => i.id);
+      db.metaRes = db.metaRes.filter(r => !ids.includes(r.indicador_id)); db.metaFaixas = db.metaFaixas.filter(f => !ids.includes(f.indicador_id));
+      db.metaInd = db.metaInd.filter(i => i.plano_id !== id); db.metaPlanos = db.metaPlanos.filter(x => x.id !== id); salvar(); return wait();
+    },
+    async salvarResultados(itens) {
+      admin(); let n = 0; const mud = {};
+      (itens || []).forEach(it => {
+        const ind = db.metaInd.find(i => i.id === it.indicador_id); if (!ind) throw new Error('Indicador não encontrado');
+        const mes = String(it.mes).slice(0, 7) + '-01', i0 = db.metaRes.findIndex(r => r.funcionario_id === it.funcionario_id && r.indicador_id === ind.id && r.mes === mes);
+        const v = it.valor === null || it.valor === '' || it.valor === undefined ? null : Number(it.valor);
+        if (v === null) { if (i0 >= 0) db.metaRes.splice(i0, 1); return; }
+        if (i0 >= 0 && db.metaRes[i0].valor === v) return;
+        if (i0 >= 0) db.metaRes[i0].valor = v; else db.metaRes.push({ id: ++db.seq.mres, funcionario_id: it.funcionario_id, indicador_id: ind.id, mes, valor: v });
+        n++; (mud[it.funcionario_id + '|' + mes] = mud[it.funcionario_id + '|' + mes] || []).push(`${ind.nome}: ${fmtValor(ind.unidade, ind.casas, v)}`);
+      });
+      Object.entries(mud).forEach(([k, txt]) => { const [fid, mes] = k.split('|'), pf = db.perfis.find(x => x.funcionario_id === Number(fid));
+        if (pf) notificar(pf.id, 'meta_resultado', `Seus resultados de ${rotuloMes(mes)} foram registrados`, txt.join(' · '), { mes: mes.slice(0, 7), funcionario_id: Number(fid) }); });
+      salvar(); return wait(n);
+    },
+    async emailStatus() { admin(); return { ativo: false, configurado: false, site_url: '', ultimos: [], demo: true }; },
+    async emailSalvar() { throw new Error('O envio de e-mails só funciona com o Supabase conectado (veja o README).'); },
+    async emailTestar() { throw new Error('O envio de e-mails só funciona com o Supabase conectado (veja o README).'); },
+    async convitesLote(ids) {
+      admin(); const out = [];
+      ids.forEach(id => { const p = db.perfis.find(x => x.id === id); if (!p) return;
+        if (p.user_id) { out.push({ perfil_id: p.id, nome: p.nome, email: p.email, codigo: null, enviado: false, ja_tem_acesso: true }); return; }
+        db.convites = db.convites.filter(c => c.perfil_id !== id); const cod = gerarCodigo(); db.convites.push({ perfil_id: id, hash: cod, expira: new Date(Date.now() + 7 * 864e5).toISOString() });
+        out.push({ perfil_id: p.id, nome: p.nome, email: p.email, codigo: cod, enviado: false, ja_tem_acesso: false }); });
+      salvar(); return wait(out);
+    },
+    resetarDemo() { db = seed(); completarDemo(); completarV10(); completarV11(); salvar(); sessionStorage.removeItem(SESS); },
+    contasDemo: [['Administrador', 'admin@demo.com'], ['Supervisora Ana', 'ana@demo.com'], ['Supervisor Bruno', 'bruno@demo.com'], ['Colaboradora Carla', 'colab@demo.com']]
   };
 }
 
@@ -921,6 +1078,12 @@ function criarApiSupabase(sb) {
   };
   const registroDemanda = d => ({ demanda: String(d.demanda).trim(), time_nome: d.time_nome || null, responsavel_id: d.responsavel_id, status: d.status, prioridade: d.prioridade,
     data_inicio: d.data_inicio || null, data_conclusao: d.data_conclusao || null, previsao_atualizacao: d.previsao_atualizacao || null, setores: d.setores || [], links: String(d.links || '').trim() || null });
+  const cfgCom = (comunicado_id, comentario_id) => ({ bucket: 'comunicados-anexos', pasta: 'com', id: comunicado_id, tabela: 'comunicado_anexos', campos: { comunicado_id, comentario_id } });
+  const registroComunicado = (d, edicao) => {
+    const r = { titulo: String(d.titulo || '').trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : (d.vigencia_inicio || null), vigencia_fim: d.fixo ? null : (d.vigencia_fim || null) };
+    if (d.alcance) { r.alcance = d.alcance; r.subsetor = d.alcance === 'subsetor' ? (d.subsetor || null) : null; }
+    return r;
+  };
   const COL_PERFIL = 'id,user_id,email,nome,papel,funcionario_id';
   return {
     modo: 'supabase',
@@ -1206,13 +1369,62 @@ function criarApiSupabase(sb) {
       const r = await sb.storage.from('fotos-colaboradores').createSignedUrls(caminhos, 3600); if (r.error) throw r.error;
       const m = {}; (r.data || []).forEach(x => { if (x.signedUrl && x.path) m[x.path] = x.signedUrl; }); return m;
     },
+    /* ----- ATUALIZAÇÃO 11: Comunicação e Alinhamentos, Metas e indicadores, e-mail e convites em lote ----- */
+    async carregarV11() {
+      const vazio = { comunicados: [], comComentarios: [], comAnexos: [], metaPlanos: [], metaInd: [], metaFaixas: [], metaRes: [] };
+      try {
+        const [comunicados, comComentarios, comAnexos, metaPlanos, metaInd, metaFaixas, metaRes] = await Promise.all([
+          paginado(() => sb.from('comunicados').select('*').order('id', { ascending: false })),
+          paginado(() => sb.from('comunicado_comentarios').select('*').order('criado_em').order('id')),
+          paginado(() => sb.from('comunicado_anexos').select('*').order('criado_em').order('id')),
+          paginado(() => sb.from('meta_planos').select('*').order('id')),
+          paginado(() => sb.from('meta_indicadores').select('*').order('plano_id').order('ordem')),
+          paginado(() => sb.from('meta_faixas').select('*').order('indicador_id').order('limite')),
+          paginado(() => sb.from('meta_resultados').select('*').order('id'))
+        ]);
+        return { comunicados, comComentarios, comAnexos, metaPlanos, metaInd, metaFaixas, metaRes, v11Indisponivel: false };
+      } catch (e) {
+        if (TABELA_AUSENTE.test(String(e && e.message || e))) return { ...vazio, v11Indisponivel: true };
+        throw e;
+      }
+    },
+    async criarComunicado(d, arquivos) {
+      const r = ok(await sb.from('comunicados').insert(registroComunicado(d)).select('id')); const id = r && r[0] ? r[0].id : null;
+      return { id, falhas: id ? await enviarGen(cfgCom(id, null), arquivos) : (arquivos || []).map(f => `${f.name}: não foi possível localizar o tópico criado`) };
+    },
+    async editarComunicado(id, d) { const r = ok(await sb.from('comunicados').update(registroComunicado(d, true)).eq('id', id).select('id')); if (!r.length) throw new Error('Você não tem permissão para esta ação.'); },
+    async excluirComunicado(id) {
+      const ax = ok(await sb.from('comunicado_anexos').select('caminho').eq('comunicado_id', id));
+      await removido(sb.from('comunicados').delete().eq('id', id));
+      if (ax && ax.length) { try { await sb.storage.from('comunicados-anexos').remove(ax.map(a => a.caminho)); } catch { /* ok */ } }
+    },
+    async pessoasComunicado(id) { return (ok(await sb.rpc('pessoas_do_comunicado', { p_com: id })) || []).map(x => ({ id: x.perfil_id, nome: x.nome, papel: x.papel })); },
+    async criarComentarioCom(comunicado_id, texto, arquivos) {
+      const r = ok(await sb.from('comunicado_comentarios').insert({ comunicado_id, texto: texto || null }).select('id')); const id = r && r[0] ? r[0].id : null;
+      return { id, falhas: id ? await enviarGen(cfgCom(comunicado_id, id), arquivos) : (arquivos || []).map(f => `${f.name}: não foi possível localizar o comentário criado`) };
+    },
+    async excluirComentarioCom(id) {
+      const ax = ok(await sb.from('comunicado_anexos').select('caminho').eq('comentario_id', id));
+      await removido(sb.from('comunicado_comentarios').delete().eq('id', id));
+      if (ax && ax.length) { try { await sb.storage.from('comunicados-anexos').remove(ax.map(a => a.caminho)); } catch { /* ok */ } }
+    },
+    async anexarAoComunicado(id, arquivos) { return enviarGen(cfgCom(id, null), arquivos); },
+    async excluirAnexoCom(a) { await removido(sb.from('comunicado_anexos').delete().eq('id', a.id)); try { await sb.storage.from('comunicados-anexos').remove([a.caminho]); } catch { /* ok */ } },
+    async urlAnexoCom(a, baixar) { return urlAssinada('comunicados-anexos', a, baixar); },
+    async salvarMetaPlano(d) { return ok(await sb.rpc('salvar_meta_plano', { p: d })); },
+    async excluirMetaPlano(id) { await removido(sb.from('meta_planos').delete().eq('id', id)); },
+    async salvarResultados(itens) { return ok(await sb.rpc('salvar_resultados', { p_itens: itens })); },
+    async emailStatus() { return ok(await sb.rpc('email_config_status')); },
+    async emailSalvar(url, ativo, site) { ok(await sb.rpc('email_config_salvar', { p_url: url, p_ativo: !!ativo, p_site: site || '' })); },
+    async emailTestar() { return ok(await sb.rpc('email_testar')); },
+    async convitesLote(ids, site, enviar) { return ok(await sb.rpc('convites_gerar_lote', { p_perfil_ids: ids, p_site: site || '', p_enviar: !!enviar })) || []; },
     async atualizarFuncionario(id, patch) {
       const dados = ok(await sb.from('funcionarios').update(patch).eq('id', id).select('id'));
       if (!dados.length) throw new Error('Você não tem permissão para esta ação.');
     },
     async criarFuncionario(d) {
       const linha = { nome: String(d.nome || '').trim(), matricula: d.matricula || null, cargo: d.cargo || null, subsetor: d.subsetor || null, nivel: d.nivel || null, admissao: d.admissao || null,
-        horario_trabalho: d.horario_trabalho || null, horario_almoco: d.horario_almoco || null, regime: d.regime || null, vaga: !!d.vaga, superior_id: d.superior_id ?? null, gestor_nome: d.gestor_nome || null, cor_equipe: d.cor_equipe || null };
+        horario_trabalho: d.horario_trabalho || null, horario_almoco: d.horario_almoco || null, regime: d.regime || null, modalidade: d.modalidade || null, vaga: !!d.vaga, superior_id: d.superior_id ?? null, gestor_nome: d.gestor_nome || null, cor_equipe: d.cor_equipe || null };
       const r = ok(await sb.from('funcionarios').insert(linha).select('id'));
       return r && r[0] ? r[0].id : null;
     },
@@ -1225,7 +1437,7 @@ let api;
 const estadoV10 = () => ({ papeis: [], pdis: [], pdiTopicos: [], pdiComent: [], pdiAnexos: [], fbReg: [], nineBox: [], v10Indisponivel: false, fotoUrl: {}, fotosEm: 0,
   pdiUI: { estado: 'andamento', dono: '', busca: '' }, fbUI: { visao: 'lista', busca: '', sub: '' } });
 const S = {
-  ...estadoV10(),
+  ...estadoV10(), ...estadoV11(),
   perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [],
   aba: 'avisos', carregadoEm: 0, ultimoConvite: null, painelAdmin: 'gestores', buscaFunc: '',
   fAv: { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false },
@@ -1234,7 +1446,7 @@ const S = {
   lugares: [], lugaresIndisponivel: false, colabIndisponivel: false, mapa: { modo: 'lugar', sel: null },
   topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' },
   ...estadoDemNotif(),
-  org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true },
+  org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true },
   visao: 'cartoes', cal: { ano: new Date().getFullYear(), mes: new Date().getMonth() }, calPend: false
 };
 const ui = {};
@@ -1264,6 +1476,8 @@ async function recarregar() {
   S.colabIndisponivel = S.funcionarios.length > 0 && !('vaga' in S.funcionarios[0]);
   const v = await api.carregarV10();
   S.papeis = v.papeis || []; S.pdis = v.pdis || []; S.pdiTopicos = v.pdiTopicos || []; S.pdiComent = v.pdiComent || []; S.pdiAnexos = v.pdiAnexos || []; S.fbReg = v.fbReg || []; S.nineBox = v.nineBox || []; S.v10Indisponivel = !!v.v10Indisponivel;
+  aplicarV11(await api.carregarV11());
+  if (S.perfil && S.perfil.papel === 'colaborador') limparParaColaborador();
   if (S.perfil) { const eu = S.perfis.find(x => x.id === S.perfil.id); if (eu) S.perfil = { ...S.perfil, ...eu }; }
   await carregarFotos();
   S.carregadoEm = Date.now();
@@ -1272,7 +1486,7 @@ async function acao(fn, okMsg) {
   try { await fn(); if (okMsg) toast(okMsg); return true; }
   catch (e) { toast(erroAmigavel(e), true); return false; }
 }
-async function atualizarDepois() { await recarregar(); atualizarAvisos(); atualizarAnalises(); atualizarBadge(); if (typeof preencherDia === 'function') preencherDia(); if (typeof atualizarMapa === 'function') atualizarMapa(); if (typeof atualizarOrg === 'function') atualizarOrg(); atualizarGerencia(); desenharTopico(); desenharAviso(); desenharAnexosAnalise(); atualizarDemandas(); desenharDemanda(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks(); desenharPdiTopico(); desenharFeedback(); }
+async function atualizarDepois() { await recarregar(); atualizarComunicados(); atualizarMetas(); atualizarAvisos(); atualizarAnalises(); atualizarBadge(); if (typeof preencherDia === 'function') preencherDia(); if (typeof atualizarMapa === 'function') atualizarMapa(); if (typeof atualizarOrg === 'function') atualizarOrg(); atualizarGerencia(); desenharTopico(); desenharAviso(); desenharAnexosAnalise(); atualizarDemandas(); desenharDemanda(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks(); desenharPdiTopico(); desenharFeedback(); }
 
 /* ================= modal ================= */
 function modal({ titulo, corpo, rodape, largo }) {
@@ -1364,8 +1578,8 @@ function renderLogin(msgInicial) {
   $('#app').classList.remove('layout-menu'); ui.sidebar = null;
   const temaLogin = h('button', { class: 'tema-toggle-login', type: 'button', id: 'btn-tema-login', onclick: () => { alternarTema(); temaLogin.textContent = temaAtual() === 'escuro' ? 'Modo claro' : 'Modo noturno'; } }, temaAtual() === 'escuro' ? 'Modo claro' : 'Modo noturno');
   subst($('#app'), temaLogin, h('div', { class: 'login-wrap' }, h('div', { class: 'login' },
-    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'CS'), 'Gestão CS'),
-    h('p', { class: 'sub' }, 'Quadro de avisos e análise de atendimentos'), caixa, demo)));
+    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'CS'), 'Sucesso do Cliente'),
+    h('p', { class: 'sub' }, 'Comunicação, metas e gestão do time'), caixa, demo)));
 }
 
 function renderNovaSenha() {
@@ -1382,12 +1596,12 @@ function renderNovaSenha() {
     h('div', { class: 'field' }, h('label', { for: 'ns2', text: 'Repita a nova senha' }), h('input', { id: 'ns2', type: 'password', autocomplete: 'new-password' })),
     erro, h('button', { class: 'btn primary', type: 'submit' }, 'Salvar nova senha'));
   subst($('#app'), h('div', { class: 'login-wrap' }, h('div', { class: 'login' },
-    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'CS'), 'Gestão CS'), h('p', { class: 'sub' }, 'Crie uma nova senha'), f)));
+    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'CS'), 'Sucesso do Cliente'), h('p', { class: 'sub' }, 'Crie uma nova senha'), f)));
 }
 
 function renderSemAcesso() {
   subst($('#app'), centro(h('h2', { text: 'Sem acesso' }),
-    h('p', { text: 'Seu login existe, mas ainda não está liberado no Gestão CS. Peça ao administrador para cadastrar o seu e-mail.' }),
+    h('p', { text: 'Seu login existe, mas ainda não está liberado no Sucesso do Cliente. Peça ao administrador para cadastrar o seu e-mail.' }),
     h('button', { class: 'btn', type: 'button', onclick: sair }, 'Sair')));
 }
 
@@ -1408,7 +1622,7 @@ async function silencioso() {
   if (!S.perfil || document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
   try {
     const maiorAntes = maiorNotifId();
-    await recarregar(); atualizarAvisos(); atualizarAnalises(); atualizarBadge(); atualizarMapa(); atualizarOrg(); atualizarGerencia(); atualizarDemandas(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks();
+    await recarregar(); atualizarComunicados(); atualizarMetas(); atualizarAvisos(); atualizarAnalises(); atualizarBadge(); atualizarMapa(); atualizarOrg(); atualizarGerencia(); atualizarDemandas(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks();
     avisarNovasNotificacoes(maiorAntes);
   } catch { /* tenta de novo no próximo ciclo */ }
 }
@@ -1416,7 +1630,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 async function sair() {
   clearInterval(timer); await api.sair();
-  Object.assign(S, { ...estadoDemNotif(), ...estadoV10(), perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [], lugares: [], lugaresIndisponivel: false, topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' }, mapa: { modo: 'lugar', sel: null }, org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true }, aba: 'avisos', anLimite: 200, ultimoConvite: null, buscaFunc: '', visao: 'cartoes', calPend: false,
+  Object.assign(S, { ...estadoDemNotif(), ...estadoV10(), ...estadoV11(), perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [], lugares: [], lugaresIndisponivel: false, topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' }, mapa: { modo: 'lugar', sel: null }, org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true }, aba: 'avisos', anLimite: 200, ultimoConvite: null, buscaFunc: '', visao: 'cartoes', calPend: false,
     fAv: { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false },
     fAn: { id: '', atendente: '', resumo: '', avaliacao: '', pontos: '', canal: '', de: '', ate: '', gestor: '' } });
   renderLogin();
@@ -1447,6 +1661,8 @@ const ICONES = {
   demandas: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
   pdi: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
   feedbacks: '<rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/>',
+  comunicados: '<path d="M4 11v2a1 1 0 001 1h2l5 4V6L7 10H5a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+  metas: '<path d="M4 20h16M7 20v-8M12 20V5M17 20v-5"/>',
   notificacoes: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
   admin: '<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
   sair: '<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',
@@ -1469,15 +1685,17 @@ const PERMS_SUPERVISOR = {
   'org.acesso': true, 'org.editar': false,
   'demandas.acesso': true,
   'pdi.acesso': true, 'pdi.criar': false, 'pdi.ver_todos': false,
-  'feedbacks.acesso': true, 'feedbacks.escopo': 'time', 'feedbacks.registrar': true
+  'feedbacks.acesso': true, 'feedbacks.escopo': 'time', 'feedbacks.registrar': true,
+  'comunicados.acesso': true, 'comunicados.criar': true, 'metas.acesso': true
 };
 const PAPEIS_PADRAO = [
   { id: -1, chave: 'admin', nome: 'Administrador', sistema: true, permissoes: {} },
-  { id: -2, chave: 'supervisor', nome: 'Supervisor', sistema: true, permissoes: PERMS_SUPERVISOR }
+  { id: -2, chave: 'supervisor', nome: 'Supervisor', sistema: true, permissoes: PERMS_SUPERVISOR },
+  { id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true } }
 ];
 /* Catálogo mostrado na tela "Perfis e permissões". tipo "bool" = liga/desliga; "escopo" = lista de níveis. */
 const MODULOS_PERM = [
-  { id: 'avisos', nome: 'Quadro de avisos', itens: [
+  { id: 'avisos', nome: 'Quadro de avisos (Gestão)', itens: [
     { k: 'avisos.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
     { k: 'avisos.criar', t: 'Criar avisos (do próprio time)', tipo: 'bool' }] },
   { id: 'analises', nome: 'Análise de atendimentos', itens: [
@@ -1486,6 +1704,10 @@ const MODULOS_PERM = [
     { k: 'analises.ver', t: 'Quais registros enxerga', tipo: 'escopo', opcoes: [['proprio', 'Só os que ela mesma registrou'], ['todos', 'Todos os registros']] },
     { k: 'analises.excluir', t: 'Excluir registros', tipo: 'bool' }] },
   { id: 'mapa', nome: 'Mapa de lugares', itens: [{ k: 'mapa.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true }] },
+  { id: 'comunicados', nome: 'Comunicação e Alinhamentos', itens: [
+    { k: 'comunicados.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
+    { k: 'comunicados.criar', t: 'Criar tópicos (visíveis aos próprios liderados)', tipo: 'bool' }] },
+  { id: 'metas', nome: 'Metas e indicadores', itens: [{ k: 'metas.acesso', t: 'Acessar a aba (consulta: vê só o que é seu e do seu time)', tipo: 'bool', acesso: true }] },
   { id: 'org', nome: 'Colaboradores e Organização', itens: [
     { k: 'org.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
     { k: 'org.editar', t: 'Editar colaboradores, vagas, fotos e organograma', tipo: 'bool' }] },
@@ -1573,9 +1795,11 @@ async function removerFotoColab(f) {
 
 /* ---- menu lateral ---- */
 const ABAS = [
-  { id: 'avisos', rot: 'Quadro de avisos', ic: 'avisos', ok: () => pode('avisos.acesso') },
+  { id: 'avisos', rot: 'Quadro de avisos (Gestão)', ic: 'avisos', ok: () => pode('avisos.acesso') },
   { id: 'analises', rot: 'Análise de atendimentos', ic: 'analises', ok: () => pode('analises.acesso') },
   { id: 'mapa', rot: 'Mapa de lugares', ic: 'mapa', ok: () => pode('mapa.acesso') },
+  { id: 'comunicados', rot: 'Comunicação e Alinhamentos', ic: 'comunicados', ok: () => pode('comunicados.acesso') },
+  { id: 'metas', rot: 'Metas e indicadores', ic: 'metas', ok: () => pode('metas.acesso') },
   { id: 'org', rot: 'Colaboradores e Organização', ic: 'org', ok: () => pode('org.acesso') },
   { id: 'gerencia', rot: 'Gerência & Coordenação', ic: 'gerencia', ok: () => ehAdmin() },
   { id: 'demandas', rot: 'Gestão de Demandas', ic: 'demandas', ok: () => pode('demandas.acesso') },
@@ -1584,7 +1808,7 @@ const ABAS = [
   { id: 'notificacoes', rot: 'Notificações', ic: 'notificacoes', ok: () => true }
 ];
 const abaPermitida = id => { const a = ABAS.find(x => x.id === id); return !!a && a.ok(); };
-const primeiraAba = () => (ABAS.find(a => a.ok()) || ABAS[ABAS.length - 1]).id;
+const primeiraAba = () => (S.perfil && S.perfil.papel === 'colaborador' && abaPermitida('comunicados') ? 'comunicados' : (ABAS.find(a => a.ok()) || ABAS[ABAS.length - 1]).id);
 const chaveMenu = () => `${S.perfil.id}|${S.perfil.papel}|${JSON.stringify(papelDe(S.perfil.papel).permissoes)}`;
 function fecharMenu() { if (ui.sidebar) ui.sidebar.classList.remove('aberto'); if (ui.sbFundo) ui.sbFundo.classList.remove('aberto'); }
 function construirMenu() {
@@ -1605,7 +1829,7 @@ function construirMenu() {
   const iniciais = String(p.nome || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
   ui.sidebar = h('aside', { class: 'sidebar', id: 'sidebar', 'aria-label': 'Menu principal' },
     h('div', { class: 'sb-brand' }, h('span', { class: 'sb-mark', 'aria-hidden': 'true' }, 'CS'),
-      h('span', { class: 'sb-marca' }, h('img', { class: 'brand-logo', src: LOGO_FIT, alt: 'FIT Energia', width: '134', height: '40' }), h('span', { class: 'brand-sep', 'aria-hidden': 'true' }), h('span', { class: 'brand-nome', text: 'Gestão CS' }))),
+      h('span', { class: 'sb-marca' }, h('img', { class: 'brand-logo', src: LOGO_FIT, alt: 'FIT Energia', width: '134', height: '40' }), h('span', { class: 'brand-sep', 'aria-hidden': 'true' }), h('span', { class: 'brand-nome', text: 'Sucesso do Cliente' }))),
     h('nav', { class: 'sb-nav', role: 'tablist', 'aria-orientation': 'vertical' }, ABAS.filter(a => a.ok()).map(aba)),
     h('div', { class: 'sb-foot' },
       ehAdmin() ? rodapeBtn('btn-admin', 'admin', 'Administração', () => { fecharMenu(); abrirAdmin(); }) : null,
@@ -1627,6 +1851,8 @@ function viewAtual() {
     case 'avisos': return viewAvisos();
     case 'analises': return viewAnalises();
     case 'mapa': return viewMapa();
+    case 'comunicados': return viewComunicados();
+    case 'metas': return viewMetas();
     case 'gerencia': return viewGerencia();
     case 'demandas': return viewDemandas();
     case 'pdi': return viewPdi();
@@ -1635,12 +1861,12 @@ function viewAtual() {
     default: return viewOrg();
   }
 }
-const ABAS_LARGAS = ['org', 'demandas', 'analises', 'feedbacks'];
+const ABAS_LARGAS = ['org', 'demandas', 'analises', 'feedbacks', 'metas'];
 
 function render() {
   if (!abaPermitida(S.aba)) S.aba = primeiraAba();
   const app = $('#app');
-  const main = h('main', { class: ABAS_LARGAS.includes(S.aba) ? 'largo' : '' }, viewAtual(), h('footer', { class: 'rodape', id: 'rodape-versao', text: `Gestão CS · versão ${VERSAO}` }));
+  const main = h('main', { class: ABAS_LARGAS.includes(S.aba) ? 'largo' : '' }, viewAtual(), h('footer', { class: 'rodape', id: 'rodape-versao', text: `Sucesso do Cliente · versão ${VERSAO}` }));
   const reaproveita = ui.sidebar && app.contains(ui.sidebar) && ui.menuChave === chaveMenu();
   if (reaproveita) {
     atualizarMenu();
@@ -1651,7 +1877,7 @@ function render() {
   }
   aplicarTema(temaAtual());
   atualizarBadge();
-  atualizarAvisos(); atualizarAnalises(); atualizarMapa(); atualizarOrg(true); atualizarGerencia(); atualizarDemandas(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks();
+  atualizarAvisos(); atualizarAnalises(); atualizarMapa(); atualizarOrg(true); atualizarGerencia(); atualizarDemandas(); atualizarNotificacoes(); atualizarPdi(); atualizarFeedbacks(); atualizarComunicados(); atualizarMetas();
   const abaAtiva = ui.abaBtns && ui.abaBtns[S.aba]; if (abaAtiva && abaAtiva.scrollIntoView) abaAtiva.scrollIntoView({ block: 'nearest' });
 }
 
@@ -1696,7 +1922,7 @@ function viewAvisos() {
   ui.lista = h('div', { id: 'avisos-lista' });
   return h('div', {},
     h('div', { class: 'page-head' },
-      h('div', {}, h('h1', { text: 'Quadro de avisos' }), h('p', { text: ehAdmin() ? 'Aprove os avisos enviados pelos supervisores e acompanhe a rotina do setor.' : 'Ausências, férias, atestados e outras informações que afetam a rotina do setor.' })),
+      h('div', {}, h('h1', { text: 'Quadro de avisos (Gestão)' }), h('p', { text: ehAdmin() ? 'Aprove os avisos enviados pelos supervisores e acompanhe a rotina do setor.' : 'Ausências, férias, atestados e outras informações que afetam a rotina do setor.' })),
       h('div', { class: 'head-acoes' },
         h('div', { class: 'seg seg-btn', role: 'group', 'aria-label': 'Forma de visualizar' },
           h('button', { type: 'button', id: 'vis-cartoes', 'aria-pressed': String(!cal), onclick: alternar('cartoes') }, 'Cartões'),
@@ -2379,7 +2605,7 @@ function painelMapa() {
     if (!adm) return h('div', {}, h('h3', { id: 'mp-titulo', text: rotuloLugar(sel) }), atual, h('p', { class: 'hint', text: 'Somente o administrador altera o mapa.' }));
     const opc = h('select', { id: 'mp-opcao' }, h('option', { value: '' }, 'Selecione...'),
       h('optgroup', { label: 'Setores' }, setores.map(x => h('option', { value: 's:' + x }, x))),
-      h('optgroup', { label: 'Pessoas' }, pessoas().sort(byNome).map(p => h('option', { value: 'p:' + p.id }, `${p.nome}${p.subsetor ? ' · ' + p.subsetor : ''}${ocupa[p.id] && ocupa[p.id] !== sel ? ` (hoje: ${rotuloLugar(ocupa[p.id])})` : ''}`))));
+      h('optgroup', { label: 'Pessoas (presenciais)' }, pessoas().filter(p => ehPresencial(p) || (a && a.funcionario_id === p.id)).sort(byNome).map(p => h('option', { value: 'p:' + p.id }, `${p.nome}${p.subsetor ? ' · ' + p.subsetor : ''}${ocupa[p.id] && ocupa[p.id] !== sel ? ` (hoje: ${rotuloLugar(ocupa[p.id])})` : ''}`))));
     opc.value = a ? (a.tipo === 'pessoa' ? 'p:' + a.funcionario_id : 's:' + a.setor) : '';
     const aplicar = async () => {
       const v = opc.value; if (!v) return toast('Escolha um setor ou uma pessoa na lista.', true);
@@ -2437,7 +2663,7 @@ function atualizarMapa() {
     h('span', { class: 'hint' }, 'Contorno escuro = pessoa específica'));
   // resumo por setor
   const setoresF = [...new Set(pessoas().map(f => f.subsetor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  const linhasRes = setoresF.map(x => { const p = pessoas().filter(f => f.subsetor === x).length, l = cont(x), saldo = l - p;
+  const linhasRes = setoresF.map(x => { const p = pessoas().filter(f => f.subsetor === x && ehPresencial(f)).length, l = cont(x), saldo = l - p;
     return h('tr', { 'data-setor': x }, h('td', {}, h('i', { class: 'sw-cor', style: `--c:${corSetorMapa(x)}` }), ' ', x), h('td', { class: 'c', text: p }), h('td', { class: 'c', text: l }),
       h('td', { class: 'c ' + (saldo < 0 ? 'neg' : saldo > 0 ? 'pos' : ''), text: saldo > 0 ? `+${saldo}` : String(saldo) })); });
   const designados = LUGARES.map(l => ({ l, a: lugarAtual(l.id) })).filter(x => x.a);
@@ -2448,8 +2674,8 @@ function atualizarMapa() {
       h('div', { class: 'card mapa-card' }, desenharMapa(), legenda),
       h('div', { class: 'card panel mapa-painel', id: 'mapa-painel' }, painelMapa())),
     h('div', { class: 'card panel', style: 'margin-top:16px' }, h('h2', { style: 'font-size:17px;margin-bottom:10px', text: 'Lugares por setor' }),
-      h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table', id: 'mapa-resumo' }, h('thead', {}, h('tr', {}, ['Setor', 'Pessoas', 'Lugares designados', 'Saldo'].map((c, i) => h('th', { class: i ? 'c' : '', text: c })))),
-        h('tbody', {}, linhasRes))), h('p', { class: 'hint', style: 'margin:8px 0 0', text: 'Saldo = lugares designados menos pessoas do setor. Negativo significa que faltam lugares.' })),
+      h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table', id: 'mapa-resumo' }, h('thead', {}, h('tr', {}, ['Setor', 'Pessoas (presenciais)', 'Lugares designados', 'Saldo'].map((c, i) => h('th', { class: i ? 'c' : '', text: c })))),
+        h('tbody', {}, linhasRes))), h('p', { class: 'hint', style: 'margin:8px 0 0', text: 'Só contam as pessoas em regime Presencial.' + foraDaConta() + ' Saldo = lugares designados menos pessoas presenciais do setor. Negativo significa que faltam lugares.' })),
     h('details', { class: 'card panel', style: 'margin-top:16px', id: 'mapa-lista' }, h('summary', { text: `Lista de lugares designados (${designados.length} de ${LUGARES.length})` }),
       designados.length ? h('div', { class: 'table-wrap', style: 'margin-top:10px' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Ilha', 'Lugar', 'Designação'].map(c => h('th', { text: c })))),
         h('tbody', {}, designados.map(({ l, a }) => h('tr', { 'data-lugar-linha': l.id }, h('td', { text: `Ilha ${l.ilha}` }), h('td', { text: l.n }), h('td', { text: descLugar(a) })))))) : h('p', { class: 'hint', text: 'Nenhum lugar designado ainda.' })));
@@ -2466,9 +2692,10 @@ const COLS_ORG = [
   { k: 'gestor', t: 'Gestor', tipo: 'gestor' },
   { k: 'horario_trabalho', t: 'Horário de trabalho', tipo: 'horario' },
   { k: 'horario_almoco', t: 'Horário de almoço', tipo: 'horario' },
-  { k: 'regime', t: 'Regime de trabalho', tipo: 'lista' }
+  { k: 'regime', t: 'Regime de trabalho', tipo: 'lista' },
+  { k: 'modalidade', t: 'Modalidade de trabalho', tipo: 'modalidade' }
 ];
-const LARG_COLS = { matricula: 6, nome: 14, cargo: 15, subsetor: 8, nivel: 8, admissao: 7, gestor: 10, horario_trabalho: 9, horario_almoco: 9, regime: 9 };
+const LARG_COLS = { matricula: 5, nome: 13, cargo: 13, subsetor: 8, nivel: 8, admissao: 7, gestor: 9, horario_trabalho: 8, horario_almoco: 8, regime: 8, modalidade: 8 };
 const PAL_EQUIPE = ['#B5E6A2', '#FF99CC', '#66FFFF', '#F1A983', '#FFC000', '#FFFF00', '#CCECFF', '#CC99FF', '#D0D0D0', '#E97132', '#9FD4A3', '#F4B6C2', '#B9D7EA', '#D7BDE2'];
 /* cor da linha = cor da equipe do gestor da pessoa (como na planilha original); sem gestor na planilha, branca */
 const corEquipeDe = f => { const sup = f.superior_id != null ? S.funcionarios.find(x => x.id === f.superior_id) : null; return (sup && sup.cor_equipe) || '#FFFFFF'; };
@@ -2498,6 +2725,7 @@ function filtrarOrg() {
     if (o.sub && (f.subsetor || '') !== o.sub) return false;
     if (o.nivel && (f.nivel || '') !== o.nivel) return false;
     if (o.regime && (f.regime || '') !== o.regime) return false;
+    if (o.modalidade && (f.modalidade || '') !== o.modalidade) return false;
     if (o.gestor && gestorTexto(f) !== o.gestor) return false;
     if (t && !norm(`${f.nome} ${f.matricula || ''} ${f.cargo || ''} ${f.subsetor || ''} ${gestorTexto(f)}`).includes(t)) return false;
     return true;
@@ -2552,6 +2780,12 @@ function iniciarEdicao(td, f, col) {
     };
     ed.addEventListener('change', () => fim(true));
     ed.addEventListener('blur', () => setTimeout(() => fim(false), 150));
+  } else if (col.tipo === 'modalidade') {
+    ed = h('select', { class: 'cel-edit', 'aria-label': col.t }, h('option', { value: '' }, '(não informado)'), MODALIDADES.map(m => h('option', { value: m }, m)));
+    ed.value = f.modalidade || '';
+    enviar = () => salvarCelula(f, col, ed.value);
+    ed.addEventListener('change', () => fim(true));
+    ed.addEventListener('blur', () => setTimeout(() => fim(false), 150));
   } else {
     const atual = col.k === 'admissao' ? (f.admissao ? String(f.admissao).slice(0, 10) : '') : (f[col.k] == null ? '' : String(f[col.k]));
     const attrs = { class: 'cel-edit', type: col.tipo === 'data' ? 'date' : 'text', value: atual, maxlength: '200', 'aria-label': col.t };
@@ -2585,6 +2819,7 @@ function abrirFormColab({ modo, f = null, superior = null }) {
   sGest.addEventListener('change', () => boxOutro.classList.toggle('hidden', sGest.value !== '__outro'));
   const iHor = inp('fc-horario', v('horario_trabalho'), { list: 'dl-fc-hor', placeholder: '08:00 às 18:00 ou -' }), iAlm = inp('fc-almoco', v('horario_almoco'), { list: 'dl-fc-hor', placeholder: '12:00 às 13:12 ou -' });
   const iReg = inp('fc-regime', v('regime'), { list: 'dl-fc-reg' });
+  const iMod = h('select', { id: 'fc-modalidade' }, h('option', { value: '' }, 'Selecione...'), MODALIDADES.map(m => h('option', { value: m }, m))); iMod.value = f && f.modalidade ? f.modalidade : '';
   let corMexida = false, corLimpa = false;
   const iCor = h('input', { id: 'fc-cor', type: 'color', value: (f && f.cor_equipe) || '#ffffff', oninput: () => { corMexida = true; corLimpa = false; } });
   const limparCor = h('button', { class: 'linkbtn', type: 'button', id: 'fc-cor-limpar', onclick: () => { iCor.value = '#ffffff'; corLimpa = true; corMexida = false; } }, 'Sem cor');
@@ -2597,13 +2832,14 @@ function abrirFormColab({ modo, f = null, superior = null }) {
     const falhas = [];
     if (!nome || (modo === 'preencher' && nome.toLowerCase() === 'vaga aberta')) falhas.push('informe o nome da pessoa');
     if ((modo === 'vaga' || ehVaga) && (!iCargo.value.trim() || !iSub.value.trim())) falhas.push('informe cargo e subsetor da vaga');
+    if (!ehVaga && modo !== 'vaga' && !iMod.value) falhas.push('escolha a modalidade de trabalho (Home Office, Presencial ou Híbrido)');
     if (hor && !RE_HORARIO.test(hor)) falhas.push('horário de trabalho no formato 08:00 às 18:00 (ou -)');
     if (alm && !RE_HORARIO.test(alm)) falhas.push('horário de almoço no formato 12:00 às 13:12 (ou -)');
     if (sGest.value === '__outro' && !iOutro.value.trim()) falhas.push('informe o nome do gestor');
     if (falhas.length) { erro.textContent = 'Verifique: ' + falhas.join('; ') + '.'; erro.classList.remove('hidden'); return; }
     const sup = sGest.value && sGest.value !== '__outro' ? S.funcionarios.find(x => x.id === Number(sGest.value)) : null;
     const dados = { nome, matricula: iMat.value.trim() || null, cargo: iCargo.value.trim() || null, subsetor: iSub.value.trim() || null, nivel: iNivel.value.trim() || null,
-      admissao: iAdm.value || null, horario_trabalho: hor || null, horario_almoco: alm || null, regime: iReg.value.trim() || null,
+      admissao: iAdm.value || null, horario_trabalho: hor || null, horario_almoco: alm || null, regime: iReg.value.trim() || null, modalidade: iMod.value || null,
       superior_id: sup ? sup.id : null, gestor_nome: sup ? nomeExibicao(sup) : (sGest.value === '__outro' ? iOutro.value.trim() : null) };
     if (corLimpa) dados.cor_equipe = null; else if (corMexida) dados.cor_equipe = iCor.value.toUpperCase();
     const b = $('#fc-salvar'); b.disabled = true;
@@ -2618,7 +2854,7 @@ function abrirFormColab({ modo, f = null, superior = null }) {
     h('div', { class: 'form-grid' },
       campo('fc-nome', ehVaga ? 'Nome' : 'Nome', iNome, 'span-all'), campo('fc-matricula', 'Matrícula', iMat), campo('fc-admissao', 'Admissão', iAdm),
       campo('fc-cargo', 'Cargo', iCargo), campo('fc-subsetor', 'Subsetor', iSub), campo('fc-nivel', 'Nível de atuação', iNivel), campo('fc-gestor', 'Gestor', sGest), boxOutro,
-      campo('fc-horario', 'Horário de trabalho', iHor), campo('fc-almoco', 'Horário de almoço', iAlm), campo('fc-regime', 'Regime de trabalho', iReg),
+      campo('fc-horario', 'Horário de trabalho', iHor), campo('fc-almoco', 'Horário de almoço', iAlm), campo('fc-regime', 'Regime de trabalho', iReg), campo('fc-modalidade', 'Modalidade de trabalho', iMod),
       ehVaga ? null : h('div', { class: 'field' }, h('label', { for: 'fc-cor', text: 'Cor da equipe que esta pessoa lidera' }), h('div', { class: 'cor-linha' }, iCor, limparCor), h('small', { text: 'Pinta, na planilha, as linhas de quem tem esta pessoa como gestor.' }))),
     dl('dl-fc-cargo', 'cargo'), dl('dl-fc-sub', 'subsetor'), dl('dl-fc-nivel', 'nivel'), dl('dl-fc-reg', 'regime'),
     h('datalist', { id: 'dl-fc-hor' }, [...new Set([...unicosOrg('horario_trabalho'), ...unicosOrg('horario_almoco')])].map(x => h('option', { value: x }))), erro);
@@ -2676,8 +2912,9 @@ function viewOrg() {
         o.visao === 'planilha' ? sel('of-nivel', 'Nível', 'nivel', unicosOrg('nivel')) : null,
         o.visao === 'planilha' ? sel('of-gestor', 'Gestor', 'gestor', gestoresTxt) : null,
         o.visao === 'planilha' ? sel('of-regime', 'Regime', 'regime', unicosOrg('regime')) : null,
+        o.visao === 'planilha' ? sel('of-modalidade', 'Modalidade', 'modalidade', MODALIDADES) : null,
         o.visao === 'planilha' ? h('div', { class: 'field' }, h('label', { for: 'of-tipo', text: 'Mostrar' }), tipo) : null),
-      h('div', { class: 'filters-foot' }, o.visao === 'planilha' ? h('button', { class: 'linkbtn', type: 'button', onclick: () => { Object.assign(o, { busca: '', sub: '', nivel: '', gestor: '', regime: '', tipo: 'todos' }); render(); } }, 'Limpar filtros') : h('span', { class: 'hint', text: 'A busca localiza e destaca a pessoa no organograma.' }))) : null,
+      h('div', { class: 'filters-foot' }, o.visao === 'planilha' ? h('button', { class: 'linkbtn', type: 'button', onclick: () => { Object.assign(o, { busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos' }); render(); } }, 'Limpar filtros') : h('span', { class: 'hint', text: 'A busca localiza e destaca a pessoa no organograma.' }))) : null,
     S.colabIndisponivel ? h('div', { class: 'err', id: 'org-indisponivel', style: 'margin:12px 0', text: 'O banco de dados ainda não tem as colunas desta aba (horários, regime, vagas e gestor por pessoa). Rode o arquivo atualizacao_05_colaboradores.sql no Supabase (veja o README) e recarregue a página.' }) : null,
     ui.org);
 }
@@ -3150,6 +3387,10 @@ const candidatosDem = d => d ? S.perfis.filter(p => p.id !== S.perfil.id && (p.p
 
 /* ================= NOTIFICAÇÕES ================= */
 const TIPOS_NOTIF = {
+  comunicado_novo: { cor: '#0369a1', glifo: '✉', aba: 'comunicados' },
+  mencao_comunicado: { cor: '#be185d', glifo: '@', aba: 'comunicados' },
+  comentario_comunicado: { cor: '#0369a1', glifo: '✎', aba: 'comunicados' },
+  meta_resultado: { cor: '#0f766e', glifo: '★', aba: 'metas' },
   aviso_aprovado: { cor: '#16a34a', glifo: '✓', aba: 'avisos' },
   aviso_recusado: { cor: '#dc2626', glifo: '✕', aba: 'avisos' },
   analise_editada: { cor: '#d97706', glifo: '✎', aba: 'analises' },
@@ -3245,7 +3486,9 @@ async function abrirNotif(n) {
   await marcarLida(n);
   const d = n.dados || {};
   if (t.aba === 'gerencia' && !ehAdmin()) return;
+  if (n.tipo === 'meta_resultado' && d.mes) S.metas.mes = String(d.mes).slice(0, 7);
   S.aba = t.aba; render();
+  if (n.tipo === 'comunicado_novo' || n.tipo === 'mencao_comunicado' || n.tipo === 'comentario_comunicado') { if (S.comunicados.some(x => x.id === d.comunicado_id)) abrirComunicado(d.comunicado_id); else toast('Este tópico não está mais disponível.', true); }
   if (n.tipo === 'mencao_topico') { if (S.topicos.some(x => x.id === d.topico_id)) abrirTopico(d.topico_id); else toast('Este tópico não está mais disponível.', true); }
   if (n.tipo === 'mencao_aviso' || n.tipo === 'comentario_aviso') { if (S.avisos.some(x => x.id === d.aviso_id)) abrirAviso(d.aviso_id); else toast('Este aviso não está mais disponível.', true); }
   if (n.tipo === 'mencao_demanda') { if (S.demandas.some(x => x.id === d.demanda_id)) abrirDemanda(d.demanda_id); else toast('Esta demanda não está mais disponível para você.', true); }
@@ -3649,20 +3892,20 @@ function abrirAdmin(aba) {
   if (aba) S.painelAdmin = aba;
   corpoAdmin = h('div');
   dlgAdmin = modal({ titulo: 'Administração', corpo: corpoAdmin, largo: true });
-  dlgAdmin.addEventListener('close', () => { dlgAdmin = null; corpoAdmin = null; S.ultimoConvite = null; render(); });
+  dlgAdmin.addEventListener('close', () => { S.emailStatus = null; S.loteResultado = null; dlgAdmin = null; corpoAdmin = null; S.ultimoConvite = null; render(); });
   desenharAdmin();
 }
 function desenharAdmin() {
   if (!corpoAdmin) return;
   const sub = (id, rot) => h('button', { class: 'subtab', role: 'tab', id: 'sub-' + id, 'aria-selected': String(S.painelAdmin === id), onclick: () => { S.painelAdmin = id; desenharAdmin(); } }, rot);
-  subst(corpoAdmin, h('div', { class: 'subtabs', role: 'tablist' }, sub('gestores', 'Gestores'), sub('perfis', 'Perfis de acesso'), sub('naturezas', 'Natureza dos avisos')),
-    S.painelAdmin === 'naturezas' ? painelNaturezas() : S.painelAdmin === 'perfis' ? painelPerfis() : painelGestores());
+  subst(corpoAdmin, h('div', { class: 'subtabs', role: 'tablist' }, sub('gestores', 'Acessos'), sub('perfis', 'Perfis de acesso'), sub('naturezas', 'Natureza dos avisos'), sub('email', 'E-mail das notificações')),
+    S.painelAdmin === 'email' ? painelEmail() : S.painelAdmin === 'naturezas' ? painelNaturezas() : S.painelAdmin === 'perfis' ? painelPerfis() : painelGestores());
 }
 async function adminAcao(fn, msg) { const ok = await acao(fn, msg); if (ok) { await recarregar(); desenharAdmin(); } return ok; }
 
 function mensagemConvite(c) {
   const url = location.origin + location.pathname;
-  return `Olá, ${c.nome.split(' ')[0]}! Seu acesso ao Gestão CS foi criado.\nSite: ${url}\nE-mail: ${c.email}\nCódigo de primeiro acesso: ${fmtCodigo(c.codigo)} (vale por 7 dias)\nNo site, abra a aba "Primeiro acesso", informe o e-mail e o código e crie a sua senha.`;
+  return `Olá, ${c.nome.split(' ')[0]}! Seu acesso ao Sucesso do Cliente foi criado.\nSite: ${url}\nE-mail: ${c.email}\nCódigo de primeiro acesso: ${fmtCodigo(c.codigo)} (vale por 7 dias)\nNo site, abra a aba "Primeiro acesso", informe o e-mail e o código e crie a sua senha.`;
 }
 function caixaConvite(c) {
   if (!c) return null;
@@ -3692,6 +3935,7 @@ function painelGestores() {
   const linhas = S.perfis.slice().sort(byNome).map(p => {
     const eu = p.id === S.perfil.id;
     return h('tr', { 'data-perfil': p.id },
+      h('td', { class: 'c' }, h('input', { type: 'checkbox', class: 'lote-chk', 'data-chk': p.id, checked: S.selLote.has(p.id), 'aria-label': `Selecionar ${p.nome} para enviar o código`, onchange: e => { if (e.target.checked) S.selLote.add(p.id); else S.selLote.delete(p.id); atualizarLoteBtn(); } })),
       h('td', {}, p.nome, eu ? h('span', { class: 'pill', style: 'margin-left:6px', text: 'você' }) : null), h('td', { text: p.email }),
       h('td', { text: nomePapel(p.papel) }),
       h('td', {}, p.user_id ? h('span', { class: 'chip aprovado', text: 'Ativo' }) : h('span', { class: 'chip pendente', text: 'Aguardando primeiro acesso' })),
@@ -3711,9 +3955,10 @@ function painelGestores() {
   });
   return h('div', {},
     caixaConvite(S.ultimoConvite),
-    h('h3', { style: 'margin:6px 0 10px', text: 'Adicionar gestor' }), form,
-    h('h3', { style: 'margin:22px 0 10px', text: `Gestores com acesso (${S.perfis.length})` }),
-    h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Nome', 'E-mail', 'Perfil', 'Situação', 'Time', ''].map(c => h('th', { text: c })))), h('tbody', {}, linhas))));
+    h('h3', { style: 'margin:6px 0 10px', text: 'Adicionar acesso' }), form,
+    painelLote(),
+    h('h3', { style: 'margin:22px 0 10px', text: `Pessoas com acesso (${S.perfis.length})` }),
+    h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Lote', 'Nome', 'E-mail', 'Perfil', 'Situação', 'Time', ''].map(c => h('th', { text: c })))), h('tbody', {}, linhas))));
 }
 
 function abrirEditarGestor(p) {
@@ -4297,6 +4542,590 @@ function abrirFormPapel(existente) {
   iNome.focus();
 }
 
+
+/* ================= ATUALIZAÇÃO 11 · Sucesso do Cliente: base, Comunicação e Alinhamentos, Metas e indicadores ================= */
+const MODALIDADES = ['Home Office', 'Presencial', 'Híbrido'];
+const ehPresencial = f => !!f && !f.vaga && f.modalidade === 'Presencial';
+function foraDaConta() {
+  const p = pessoas(), ho = p.filter(f => f.modalidade === 'Home Office').length, hi = p.filter(f => f.modalidade === 'Híbrido').length, sem = p.filter(f => !f.modalidade).length;
+  const partes = [ho ? `${ho} em Home Office` : null, hi ? `${hi} em regime Híbrido` : null, sem ? `${sem} sem modalidade informada` : null].filter(Boolean);
+  return partes.length ? ` Fora da conta: ${partes.join(', ')}.` : '';
+}
+const MESES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const rotuloMes = m => { const [y, mm] = String(m).slice(0, 7).split('-'); return `${MESES_ABREV[Number(mm) - 1]}/${y}`; };
+const nomeMes = m => { const [y, mm] = String(m).slice(0, 7).split('-'); return `${MESES_NOME[Number(mm) - 1]} de ${y}`; };
+function mesHoje() { return hojeISO().slice(0, 7); }
+const somaMes7 = (m, n) => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 1 + n, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const numBr = (v, casas = 2) => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: casas });
+function fmtTempo(s) { s = Math.round(Number(s)); if (s < 60) return `${s} s`; const m = Math.floor(s / 60), r = s % 60; return r ? `${m} min ${r} s` : `${m} min`; }
+function fmtValor(un, casas, v) {
+  if (v == null || v === '' || Number.isNaN(Number(v))) return '—';
+  v = Number(v);
+  if (un === 'tempo') return fmtTempo(v);
+  const s = v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  return un === 'percentual' ? s + '%' : s;
+}
+/* texto que aparece dentro de um campo de digitação */
+function fmtEntrada(un, casas, v) {
+  if (v == null || v === '') return '';
+  v = Number(v);
+  if (un === 'tempo') return String(Math.round(v));
+  return v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: Math.max(casas, 2), useGrouping: false });
+}
+/* lê o que a pessoa digitou: vazio = null, inválido = NaN. Tempo aceita 20, 20s, 2min, 2min 30s ou 2:30 (tudo vira segundos). */
+function parseValor(un, txt) {
+  let t = String(txt == null ? '' : txt).trim().toLowerCase(); if (!t) return null;
+  if (un === 'tempo') {
+    let m = /^(\d+):(\d{1,2})$/.exec(t); if (m) return Number(m[1]) * 60 + Number(m[2]);
+    m = /^(?:(\d+(?:[.,]\d+)?)\s*(?:min|m)\w*)?\s*(?:(\d+(?:[.,]\d+)?)\s*(?:s|seg)\w*)?$/.exec(t);
+    if (m && (m[1] || m[2])) return Number((m[1] || '0').replace(',', '.')) * 60 + Number((m[2] || '0').replace(',', '.'));
+  }
+  t = t.replace('%', '').replace(/\s/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
+  t = t.replace(',', '.'); const n = Number(t); return Number.isFinite(n) ? n : NaN;
+}
+const UNIDADES = [['numero', 'Número (ex.: nota)'], ['percentual', 'Percentual (%)'], ['tempo', 'Tempo (segundos)']];
+const nomeUnidade = u => (UNIDADES.find(x => x[0] === u) || [u, u])[1];
+
+/* ---- perfis ---- */
+const PERMS_COLABORADOR = { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true };
+const ehColaborador = () => !!S.perfil && S.perfil.papel === 'colaborador';
+
+/* ---- estado ---- */
+function estadoV11() {
+  return { comunicados: [], comComentarios: [], comAnexos: [], metaPlanos: [], metaInd: [], metaFaixas: [], metaRes: [], v11Indisponivel: false,
+    com: { aba: 'vigentes', natureza: '', periodo: '', de: '', ate: '', busca: '' },
+    metas: { aba: 'resultados', mes: mesHoje(), plano: '' }, selLote: new Set(), loteResultado: null, emailStatus: null };
+}
+function aplicarV11(v) {
+  S.comunicados = v.comunicados || []; S.comComentarios = v.comComentarios || []; S.comAnexos = v.comAnexos || [];
+  S.metaPlanos = v.metaPlanos || []; S.metaInd = v.metaInd || []; S.metaFaixas = v.metaFaixas || []; S.metaRes = v.metaRes || []; S.v11Indisponivel = !!v.v11Indisponivel;
+}
+/* o colaborador só consulta: o que não é dele fica vazio (no Supabase o próprio banco já bloqueia) */
+function limparParaColaborador() {
+  S.avisos = []; S.analises = []; S.topicos = []; S.comentarios = []; S.anexos = []; S.demandas = []; S.demAndamento = []; S.demAnexos = [];
+  S.avComentarios = []; S.avAnexos = []; S.anAnexos = []; S.pdis = []; S.pdiTopicos = []; S.pdiComent = []; S.pdiAnexos = []; S.fbReg = []; S.nineBox = [];
+}
+const podeVerFunc = f => !!f && !!S.perfil && (ehAdmin() || f.id === S.perfil.funcionario_id || f.gestor_id === S.perfil.id);
+async function refrescarV11() {
+  try { await recarregar(); } catch (e) { toast(erroAmigavel(e), true); return; }
+  atualizarComunicados(); desenharComunicado(); atualizarMetas(); atualizarBadge(); atualizarNotificacoes();
+}
+
+/* ================= COMUNICAÇÃO E ALINHAMENTOS ================= */
+const COR_NAT_COM = { 'Novo Processo': '#0369a1', 'Alinhamento': '#7e3ff2', 'Comunicado': '#16a34a' };
+const NATUREZAS_COM = Object.keys(COR_NAT_COM);
+const comExpirado = c => !c.fixo && !!c.vigencia_fim && c.vigencia_fim < hojeISO();
+const comFutura = c => !c.fixo && !!c.vigencia_inicio && c.vigencia_inicio > hojeISO();
+const comPeriodoTxt = c => c.fixo ? 'Tópico fixo' : `${fmtData(c.vigencia_inicio)} a ${fmtData(c.vigencia_fim)}`;
+const comAlcanceTxt = c => c.alcance === 'todos' ? 'Todo o setor' : c.alcance === 'subsetor' ? `Subsetor: ${c.subsetor || '—'}` : `Time de ${c.criado_por_nome || 'supervisor'}`;
+const comComentariosDe = id => S.comComentarios.filter(c => c.comunicado_id === id).sort((a, b) => a.criado_em.localeCompare(b.criado_em) || a.id - b.id);
+const comAnexosDe = (id, comentarioId = null) => S.comAnexos.filter(a => a.comunicado_id === id && (a.comentario_id ?? null) === comentarioId);
+const souAutorOuAdmin = c => !!c && !!S.perfil && (ehAdmin() || c.criado_por === S.perfil.id);
+
+function filtrarComunicados() {
+  const f = S.com, t = norm(f.busca), hist = f.aba === 'historico';
+  return S.comunicados.filter(c => {
+    if (comExpirado(c) !== hist) return false;
+    if (f.natureza && c.natureza !== f.natureza) return false;
+    if (f.periodo === 'fixo' && !c.fixo) return false;
+    if (f.periodo === 'definido') {
+      if (c.fixo) return false;
+      if (f.de && c.vigencia_fim < f.de) return false;
+      if (f.ate && c.vigencia_inicio > f.ate) return false;
+    }
+    if (t && !norm(`${c.titulo} ${c.corpo || ''} ${c.criado_por_nome || ''}`).includes(t)) return false;
+    return true;
+  }).sort((a, b) => hist ? (b.vigencia_fim || '').localeCompare(a.vigencia_fim || '') : (Number(b.fixo) - Number(a.fixo)) || (a.vigencia_fim || '9999').localeCompare(b.vigencia_fim || '9999') || b.id - a.id);
+}
+
+function viewComunicados() {
+  const f = S.com, pode_ = pode('comunicados.criar');
+  ui.comLista = h('div', { id: 'com-lista' });
+  const nVig = S.comunicados.filter(c => !comExpirado(c)).length, nHist = S.comunicados.length - nVig;
+  const aba = (id, rot, n) => h('button', { type: 'button', id: 'com-v-' + id, 'aria-pressed': String(f.aba === id), onclick: () => { if (f.aba !== id) { f.aba = id; render(); } } }, `${rot} (${n})`);
+  const selNat = h('select', { id: 'cf-natureza', onchange: e => { f.natureza = e.target.value; atualizarComunicados(); } }, h('option', { value: '' }, 'Todas'), NATUREZAS_COM.map(n => h('option', { value: n }, n))); selNat.value = f.natureza;
+  const de = h('input', { id: 'cf-de', type: 'date', value: f.de, onchange: e => { f.de = e.target.value; atualizarComunicados(); } });
+  const ate = h('input', { id: 'cf-ate', type: 'date', value: f.ate, onchange: e => { f.ate = e.target.value; atualizarComunicados(); } });
+  const caixaDatas = h('div', { class: 'cf-datas' + (f.periodo === 'definido' ? '' : ' hidden'), id: 'cf-datas' },
+    h('div', { class: 'field' }, h('label', { for: 'cf-de', text: 'Vigente a partir de' }), de), h('div', { class: 'field' }, h('label', { for: 'cf-ate', text: 'Vigente até' }), ate));
+  const selPer = h('select', { id: 'cf-periodo', onchange: e => { f.periodo = e.target.value; caixaDatas.classList.toggle('hidden', f.periodo !== 'definido'); atualizarComunicados(); } },
+    h('option', { value: '' }, 'Todos'), h('option', { value: 'fixo' }, 'Tópico fixo'), h('option', { value: 'definido' }, 'Período definido (calendário)')); selPer.value = f.periodo;
+  const busca = h('input', { id: 'cf-busca', type: 'search', placeholder: 'Título, texto ou autor...', autocomplete: 'off', value: f.busca, oninput: e => { f.busca = e.target.value; atualizarComunicados(); } });
+  return h('div', {},
+    h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Comunicação e Alinhamentos' }),
+      h('p', { text: ehAdmin() ? 'Publique novos processos, alinhamentos e comunicados para todo o setor ou para um subsetor.' : pode_ ? 'Publique alinhamentos para o seu time e acompanhe os comunicados do setor.' : 'Consulte os novos processos, alinhamentos e comunicados e tire dúvidas nos comentários.' })),
+      h('div', { class: 'head-acoes' },
+        h('div', { class: 'seg seg-btn', role: 'group', 'aria-label': 'Vigentes ou histórico' }, aba('vigentes', 'Vigentes', nVig), aba('historico', 'Histórico', nHist)),
+        pode_ ? h('button', { class: 'btn primary', id: 'com-novo', type: 'button', onclick: () => abrirFormComunicado() }, '+ Novo tópico') : null)),
+    S.v11Indisponivel ? h('div', { class: 'err', id: 'v11-indisponivel', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem as tabelas desta aba. Rode o arquivo atualizacao_11_sucesso_do_cliente.sql no Supabase (veja o README) e recarregue a página.' }) : null,
+    h('div', { class: 'card panel' }, h('div', { class: 'filters' },
+      h('div', { class: 'field' }, h('label', { for: 'cf-busca', text: 'Buscar' }), busca),
+      h('div', { class: 'field' }, h('label', { for: 'cf-natureza', text: 'Natureza do aviso' }), selNat),
+      h('div', { class: 'field' }, h('label', { for: 'cf-periodo', text: 'Período de vigência' }), selPer), caixaDatas,
+      h('div', { class: 'field' }, h('label', { text: ' ' }), h('button', { class: 'linkbtn', type: 'button', onclick: () => { Object.assign(f, { natureza: '', periodo: '', de: '', ate: '', busca: '' }); render(); } }, 'Limpar filtros')))),
+    ui.comLista);
+}
+
+function cartaoComunicado(c) {
+  const nc = comComentariosDe(c.id).length, na = comAnexosDe(c.id).length;
+  return h('article', { class: 'card com-card', 'data-com': c.id, style: `--cor:${COR_NAT_COM[c.natureza] || '#64748b'}`, tabindex: '0', role: 'button', 'aria-label': `Abrir o tópico ${c.titulo}`,
+    onclick: () => abrirComunicado(c.id), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirComunicado(c.id); } } },
+    h('div', { class: 'det-tags' }, h('span', { class: 'tag', text: c.natureza }), c.fixo ? h('span', { class: 'chip aprovado', text: 'Fixo' }) : null,
+      comFutura(c) ? h('span', { class: 'chip pendente', text: `Começa em ${fmtData(c.vigencia_inicio)}` }) : null, comExpirado(c) ? h('span', { class: 'chip recusado', text: 'Encerrado' }) : null),
+    h('h3', { class: 'com-titulo', text: c.titulo }),
+    h('div', { class: 'meta', text: [comPeriodoTxt(c), comAlcanceTxt(c), `Por ${c.criado_por_nome || '—'}`].join(' · ') }),
+    c.corpo ? h('p', { class: 'com-corpo', text: textoPlano(c.corpo) }) : null,
+    h('div', { class: 'com-rodape' }, h('small', { text: `${plural(nc, 'comentário', 'comentários')}${na ? ` · ${plural(na, 'anexo', 'anexos')}` : ''}` }), h('span', { class: 'linkbtn', text: 'Abrir' })));
+}
+function atualizarComunicados() {
+  if (!ui.comLista || !document.body.contains(ui.comLista)) return;
+  const lista = filtrarComunicados(), hist = S.com.aba === 'historico';
+  subst(ui.comLista, h('p', { class: 'meta-line', id: 'com-total', text: `${plural(lista.length, 'tópico', 'tópicos')}${hist ? ' no histórico (vigência encerrada)' : ' vigentes'}` }),
+    lista.length ? h('div', { class: 'com-grid' }, lista.map(cartaoComunicado)) : h('div', { class: 'empty', text: hist ? 'Nenhum tópico encerrado com esses filtros.' : 'Nenhum tópico vigente com esses filtros.' }));
+}
+
+/* ---- formulário do tópico ---- */
+function abrirFormComunicado(c = null) {
+  const adm = ehAdmin(), edit = !!c;
+  const iTitulo = h('input', { id: 'cm-titulo', type: 'text', maxlength: '140', required: true, value: c ? c.titulo : '', placeholder: 'Título do tópico' });
+  const sNat = h('select', { id: 'cm-natureza' }, NATUREZAS_COM.map(n => h('option', { value: n }, n))); sNat.value = c ? c.natureza : 'Comunicado';
+  const tCorpo = h('textarea', { id: 'cm-corpo', rows: '7', maxlength: '8000', placeholder: 'Escreva o texto do tópico...' }); tCorpo.value = c && c.corpo ? c.corpo : '';
+  const kFixo = h('input', { id: 'cm-fixo', type: 'checkbox', checked: !!(c && c.fixo), onchange: () => { caixaDatas.classList.toggle('hidden', kFixo.checked); } });
+  const iDe = h('input', { id: 'cm-de', type: 'date', value: c && c.vigencia_inicio ? c.vigencia_inicio : hojeISO() });
+  const iAte = h('input', { id: 'cm-ate', type: 'date', value: c && c.vigencia_fim ? c.vigencia_fim : '' });
+  const caixaDatas = h('div', { class: 'form-grid' + (c && c.fixo ? ' hidden' : ''), id: 'cm-datas' },
+    h('div', { class: 'field' }, h('label', { for: 'cm-de', text: 'Vigência: de' }), iDe), h('div', { class: 'field' }, h('label', { for: 'cm-ate', text: 'Vigência: até' }), iAte));
+  const subs = [...new Set(S.funcionarios.map(f => f.subsetor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const sAlc = h('select', { id: 'cm-alcance', onchange: () => caixaSub.classList.toggle('hidden', sAlc.value !== 'subsetor') }, h('option', { value: 'todos' }, 'Todos os colaboradores do setor'), h('option', { value: 'subsetor' }, 'Somente um subsetor'));
+  sAlc.value = c && c.alcance === 'subsetor' ? 'subsetor' : 'todos';
+  const sSub = h('select', { id: 'cm-subsetor' }, h('option', { value: '' }, 'Selecione...'), subs.map(x => h('option', { value: x }, x))); sSub.value = c && c.subsetor ? c.subsetor : '';
+  const caixaSub = h('div', { class: 'field' + (sAlc.value === 'subsetor' ? '' : ' hidden'), id: 'cm-sub-box' }, h('label', { for: 'cm-subsetor', text: 'Subsetor' }), sSub);
+  const arq = edit ? null : seletorArquivos('Anexar arquivos');
+  const erro = h('div', { class: 'err hidden', role: 'alert' });
+  const form = h('form', { id: 'form-comunicado', novalidate: true, onsubmit: async ev => {
+    ev.preventDefault(); erro.classList.add('hidden');
+    const falhas = [];
+    if (!iTitulo.value.trim()) falhas.push('informe o título');
+    if (!kFixo.checked && (!iDe.value || !iAte.value)) falhas.push('informe o período de vigência ou marque "Tópico fixo"');
+    else if (!kFixo.checked && iAte.value < iDe.value) falhas.push('a data final não pode ser anterior à inicial');
+    if (adm && sAlc.value === 'subsetor' && !sSub.value) falhas.push('escolha o subsetor');
+    if (falhas.length) { erro.textContent = 'Verifique: ' + falhas.join('; ') + '.'; erro.classList.remove('hidden'); return; }
+    const d = { titulo: iTitulo.value.trim(), natureza: sNat.value, corpo: tCorpo.value.trim() || null, fixo: kFixo.checked, vigencia_inicio: kFixo.checked ? null : iDe.value, vigencia_fim: kFixo.checked ? null : iAte.value };
+    if (adm) { d.alcance = sAlc.value; d.subsetor = sAlc.value === 'subsetor' ? sSub.value : null; }
+    const b = $('#cm-salvar'); b.disabled = true; let res = null;
+    const ok = await acao(async () => { res = edit ? await api.editarComunicado(c.id, d) : await api.criarComunicado(d, arq.arquivos()); }, null);
+    if (!ok) { b.disabled = false; return; }
+    if (res && res.falhas && res.falhas.length) toast('Tópico publicado, mas alguns anexos falharam: ' + res.falhas.join(' · '), true); else toast(edit ? 'Tópico atualizado.' : 'Tópico publicado.');
+    dlg.close(); await refrescarV11();
+  } },
+    h('div', { class: 'form-grid' }, h('div', { class: 'field span-all' }, h('label', { for: 'cm-titulo', text: 'Título do tópico' }), iTitulo), h('div', { class: 'field' }, h('label', { for: 'cm-natureza', text: 'Natureza' }), sNat)),
+    h('div', { class: 'field', style: 'margin-top:12px' }, h('label', { for: 'cm-corpo', text: 'Corpo do texto' }), tCorpo),
+    h('fieldset', { class: 'cm-vig' }, h('legend', { text: 'Período de vigência' }), h('label', { class: 'check' }, kFixo, 'Tópico fixo (sem data de término: fica sempre em "Vigentes")'), caixaDatas,
+      h('small', { class: 'hint', text: 'Quando a vigência termina, o tópico vai sozinho para o Histórico.' })),
+    adm ? h('fieldset', { class: 'cm-vig' }, h('legend', { text: 'Quem vê este tópico' }), h('div', { class: 'form-grid' }, h('div', { class: 'field' }, h('label', { for: 'cm-alcance', text: 'Público' }), sAlc), caixaSub))
+      : h('p', { class: 'hint', text: `Este tópico fica visível apenas para os seus liderados (${meuTime().length}) e para os administradores.` }),
+    arq ? h('div', { style: 'margin-top:12px' }, arq.el) : null, erro);
+  const dlg = modal({ titulo: edit ? 'Editar tópico' : 'Novo tópico', corpo: form, largo: true,
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'cm-salvar', type: 'submit', form: 'form-comunicado' }, edit ? 'Salvar alterações' : 'Publicar tópico')] });
+}
+
+/* ---- tópico aberto: texto, anexos e comentários ---- */
+let dlgCom = null, comAbertoId = null, comPessoas = [];
+function abrirComunicado(id) {
+  const c0 = S.comunicados.find(x => x.id === id); if (!c0) { toast('Este tópico não está mais disponível.', true); return; }
+  comAbertoId = id; comPessoas = [];
+  api.pessoasComunicado(id).then(r => { if (comAbertoId === id) comPessoas = r || []; }).catch(() => { /* sem sugestões de @ */ });
+  ui.comA = h('div', { id: 'com-a' }); ui.comB = h('div', { id: 'com-b' });
+  const btnEnviarA = h('button', { class: 'btn sm primary hidden', type: 'button', id: 'com-enviar-anexos', onclick: async () => {
+    const arqs = selA.arquivos(); if (!arqs.length) return;
+    btnEnviarA.disabled = true; let falhas = [];
+    const ok = await acao(async () => { falhas = await api.anexarAoComunicado(comAbertoId, arqs); }, null);
+    btnEnviarA.disabled = false; if (!ok) return;
+    selA.limpar(); if (falhas.length) toast('Alguns anexos falharam: ' + falhas.join(' · '), true); else toast('Anexos enviados.');
+    await refrescarV11();
+  } }, 'Enviar anexos');
+  const selA = seletorArquivos('Anexar ao tópico', n => btnEnviarA.classList.toggle('hidden', n === 0));
+  const mc = campoMencao({ id: 'cmc-texto', maxlength: '4000', placeholder: 'Escreva um comentário ou uma dúvida... use @ para mencionar alguém (Ctrl+Enter para enviar)', 'aria-label': 'Novo comentário' }, () => comPessoas);
+  const btnCom = h('button', { class: 'btn primary', type: 'button', id: 'cmc-enviar', onclick: enviarComentario }, 'Comentar');
+  const selCom = seletorArquivos('Anexar arquivos');
+  mc.ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); enviarComentario(); } });
+  async function enviarComentario() {
+    const texto = mc.valor().trim(), arqs = selCom.arquivos();
+    if (!texto && !arqs.length) { toast('Escreva um comentário ou anexe um arquivo.', true); return; }
+    btnCom.disabled = true; let res = null;
+    const ok = await acao(async () => { res = await api.criarComentarioCom(comAbertoId, texto, arqs); }, null);
+    btnCom.disabled = false; if (!ok) return;
+    mc.ta.value = ''; selCom.limpar();
+    if (res && res.falhas && res.falhas.length) toast('Comentário publicado, mas alguns anexos falharam: ' + res.falhas.join(' · '), true); else toast('Comentário publicado.');
+    await refrescarV11(); const sc = dlgCom && dlgCom.querySelector('.dlg-body'); if (sc) sc.scrollTop = sc.scrollHeight;
+  }
+  const corpo = h('div', { id: 'com-detalhe' }, ui.comA, souAutorOuAdmin(c0) ? h('div', { class: 'det-anexar' }, selA.el, btnEnviarA) : null, ui.comB,
+    h('div', { class: 'coment-form' }, mc.el, h('div', { class: 'coment-form-foot' }, selCom.el, btnCom)));
+  dlgCom = modal({ titulo: 'Comunicação e Alinhamentos', corpo, largo: true });
+  dlgCom.addEventListener('close', () => { dlgCom = null; comAbertoId = null; ui.comA = ui.comB = null; });
+  desenharComunicado();
+}
+function desenharComunicado() {
+  if (!dlgCom || !ui.comA) return;
+  const c = S.comunicados.find(x => x.id === comAbertoId); if (!c) { dlgCom.close(); return; }
+  const anexosC = comAnexosDe(c.id), coments = comComentariosDe(c.id);
+  const opcoes = { urlFn: (x, baixar) => api.urlAnexoCom(x, baixar), excluirFn: x => api.excluirAnexoCom(x), depois: refrescarV11 };
+  subst(ui.comA,
+    h('div', { class: 'det-head', style: `--cor:${COR_NAT_COM[c.natureza] || '#64748b'}` },
+      h('div', { class: 'det-tags' }, h('span', { class: 'tag', text: c.natureza }), c.fixo ? h('span', { class: 'chip aprovado', text: 'Tópico fixo' }) : null, comExpirado(c) ? h('span', { class: 'chip recusado', text: 'Encerrado' }) : null),
+      h('h3', { class: 'det-titulo', text: c.titulo }),
+      h('div', { class: 'meta', text: [`Vigência: ${comPeriodoTxt(c)}`, comAlcanceTxt(c)].join(' · ') }),
+      h('div', { class: 'meta', text: `Publicado por ${c.criado_por_nome || '—'} em ${fmtDataHora(c.criado_em)}` })),
+    c.corpo ? h('div', { class: 'obs det-desc', text: c.corpo }) : null,
+    souAutorOuAdmin(c) ? h('div', { class: 'det-acoes' },
+      h('button', { class: 'btn sm', type: 'button', 'data-acao': 'editar-com', onclick: () => { dlgCom.close(); abrirFormComunicado(c); } }, 'Editar tópico'),
+      h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'excluir-com', onclick: async () => {
+        if (!confirm(`Excluir o tópico "${c.titulo}", com os comentários e anexos? Não é possível desfazer.`)) return;
+        if (await acao(() => api.excluirComunicado(c.id), 'Tópico excluído.')) { dlgCom && dlgCom.close(); await refrescarV11(); }
+      } }, 'Excluir tópico')) : null,
+    h('h4', { class: 'det-sub', text: `Anexos do tópico (${anexosC.length})` }),
+    anexosC.length ? h('ul', { class: 'anexos' }, anexosC.map(x => linhaAnexoGen(x, opcoes))) : h('div', { class: 'hint', text: 'Nenhum arquivo anexado ao tópico.' }));
+  if (!ui.comB) return;
+  subst(ui.comB, h('h4', { class: 'det-sub', text: `Comentários (${coments.length})` }),
+    coments.length ? h('ul', { class: 'coments' }, coments.map(k => {
+      const ax = comAnexosDe(c.id, k.id);
+      return h('li', { class: 'coment', 'data-coment': k.id },
+        h('div', { class: 'coment-head' }, h('strong', { text: k.criado_por_nome || '—' }), h('small', { text: fmtDH(k.criado_em) }),
+          podeApagarItem(k) ? h('button', { type: 'button', class: 'linkbtn danger-link', 'data-acao': 'excluir-comentario', onclick: async () => {
+            if (!confirm('Excluir este comentário e os anexos dele? Não é possível desfazer.')) return;
+            if (await acao(() => api.excluirComentarioCom(k.id), 'Comentário excluído.')) await refrescarV11();
+          } }, 'Excluir') : null),
+        k.texto ? h('div', { class: 'coment-texto' }, textoComMencoes(k.texto)) : null,
+        ax.length ? h('ul', { class: 'anexos' }, ax.map(x => linhaAnexoGen(x, opcoes))) : null);
+    })) : h('div', { class: 'hint', text: 'Ainda não há comentários. Use o campo abaixo para tirar dúvidas.' }));
+}
+
+/* ================= METAS E INDICADORES ================= */
+const planoVigente = (p, mes) => (!p.vigencia_inicio || String(p.vigencia_inicio).slice(0, 7) <= mes) && (!p.vigencia_fim || String(p.vigencia_fim).slice(0, 7) >= mes);
+const indsDe = id => S.metaInd.filter(i => i.plano_id === id).sort((a, b) => a.ordem - b.ordem || a.id - b.id);
+const faixasDe = id => S.metaFaixas.filter(f => f.indicador_id === id).sort((a, b) => Number(a.limite) - Number(b.limite));
+let _idxRef = null, _idx = null;
+function resultadoDe(fid, indId, mes) {
+  if (_idxRef !== S.metaRes) { _idxRef = S.metaRes; _idx = new Map(S.metaRes.map(r => [`${r.funcionario_id}|${r.indicador_id}|${String(r.mes).slice(0, 7)}`, Number(r.valor)])); }
+  const v = _idx.get(`${fid}|${indId}|${mes}`); return v === undefined ? null : v;
+}
+const planoAplica = (p, f) => p.escopo === 'colaborador' ? p.funcionario_id === f.id : (norm(p.subsetor) === norm(f.subsetor) && (!p.nivel || norm(p.nivel) === norm(f.nivel)));
+/* meta individual vale no lugar da meta do subsetor */
+function planosDaPessoa(f, mes) {
+  const v = S.metaPlanos.filter(p => planoVigente(p, mes) && planoAplica(p, f)), ind = v.filter(p => p.escopo === 'colaborador');
+  return ind.length ? ind : v;
+}
+const pessoasDoPlano = (p, mes) => pessoas().filter(f => podeVerFunc(f) && planosDaPessoa(f, mes).some(x => x.id === p.id));
+function mediaDoTime(ind, f, mes) {
+  const vals = [];
+  S.funcionarios.filter(x => !x.vaga && x.superior_id === f.id).forEach(l => planosDaPessoa(l, mes).forEach(pl => indsDe(pl.id).filter(i => norm(i.nome) === norm(ind.nome)).forEach(i => { const v = resultadoDe(l.id, i.id, mes); if (v != null) vals.push(v); })));
+  return vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : null;
+}
+function atingimentoDe(ind, v) {
+  if (v == null) return null;
+  const fx = faixasDe(ind.id), e = 1e-9; if (!fx.length) return 0;
+  if (ind.direcao === 'menor') { const c = fx.filter(f => Number(f.limite) >= v - e); return c.length ? Number(c[0].atingimento) : 0; }
+  const c = fx.filter(f => Number(f.limite) <= v + e); return c.length ? Number(c[c.length - 1].atingimento) : 0;
+}
+/* o coração da calculadora: valor final = remuneração × soma(peso do indicador × atingimento) */
+function calcular(plano, getV) {
+  const linhas = indsDe(plano.id).map(ind => { const v = getV(ind), a = atingimentoDe(ind, v); return { ind, v, a, contrib: a == null ? 0 : Number(ind.peso) * a / 100 }; });
+  const pend = linhas.filter(l => l.v == null).length, pct = linhas.reduce((s, l) => s + l.contrib, 0);
+  return { linhas, pend, pct, total: Number(plano.valor_remuneracao || 0) * pct / 100, vazio: pend === linhas.length };
+}
+const fmtRem = p => p.tipo_remuneracao === 'percentual' ? `${numBr(p.valor_remuneracao)}% do salário` : brl(p.valor_remuneracao);
+const fmtTotal = (p, t) => p.tipo_remuneracao === 'percentual' ? `${numBr(t)}% do salário` : brl(t);
+const alvoPlano = p => p.escopo === 'subsetor' ? `Subsetor ${p.subsetor}${p.nivel ? ` · nível ${p.nivel}` : ''}` : `Colaborador: ${((S.funcionarios.find(f => f.id === p.funcionario_id) || {}).nome) || '—'}`;
+const vigPlanoTxt = p => !p.vigencia_inicio && !p.vigencia_fim ? 'Sem prazo definido' : `${p.vigencia_inicio ? 'de ' + rotuloMes(p.vigencia_inicio) : ''}${p.vigencia_fim ? ' até ' + rotuloMes(p.vigencia_fim) : ''}`.trim();
+const corAting = a => a == null ? 'var(--muted)' : a >= 80 ? 'var(--ok)' : a >= 40 ? 'var(--warn)' : 'var(--danger)';
+
+function viewMetas() {
+  const adm = ehAdmin(), m = S.metas;
+  ui.metasCorpo = h('div', { id: 'metas-corpo' });
+  return h('div', {},
+    h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Metas e indicadores' }),
+      h('p', { text: adm ? 'Defina as metas por subsetor ou colaborador, registre os resultados de cada mês e veja o valor final calculado.' : ehColaborador() ? 'Acompanhe os seus resultados e o valor da sua meta em cada mês.' : 'Veja as metas e os resultados dos seus subsetores e liderados.' })),
+      h('div', { class: 'head-acoes' }, adm ? h('button', { class: 'btn primary', id: 'meta-nova', type: 'button', onclick: () => abrirFormMeta() }, '+ Nova meta') : null)),
+    S.v11Indisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem as tabelas desta aba. Rode o arquivo atualizacao_11_sucesso_do_cliente.sql no Supabase (veja o README) e recarregue a página.' }) : null,
+    ui.metasCorpo);
+}
+function atualizarMetas(forcar) {
+  if (!ui.metasCorpo || !document.body.contains(ui.metasCorpo)) return;
+  if (!forcar && document.activeElement && ui.metasCorpo.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;   // não derruba o que está sendo digitado
+  const m = S.metas;
+  const aba = (id, rot) => h('button', { type: 'button', id: 'meta-v-' + id, 'aria-pressed': String(m.aba === id), onclick: () => { if (m.aba !== id) { m.aba = id; atualizarMetas(true); } } }, rot);
+  const nav = m.aba === 'resultados' ? h('div', { class: 'mes-nav' },
+    h('button', { class: 'btn sm', type: 'button', id: 'mes-ant', 'aria-label': 'Mês anterior', onclick: () => { m.mes = somaMes7(m.mes, -1); atualizarMetas(true); } }, '‹'),
+    h('input', { type: 'month', id: 'meta-mes', value: m.mes, 'aria-label': 'Mês de referência', onchange: e => { if (e.target.value) { m.mes = e.target.value; atualizarMetas(true); } } }),
+    h('button', { class: 'btn sm', type: 'button', id: 'mes-prox', 'aria-label': 'Próximo mês', onclick: () => { m.mes = somaMes7(m.mes, 1); atualizarMetas(true); } }, '›'),
+    h('button', { class: 'linkbtn', type: 'button', onclick: () => { m.mes = mesHoje(); atualizarMetas(true); } }, 'Mês atual')) : null;
+  subst(ui.metasCorpo,
+    h('div', { class: 'metas-barra' }, h('div', { class: 'seg seg-btn', role: 'group', 'aria-label': 'Seção' }, aba('resultados', 'Resultados'), aba('metas', 'Metas'), aba('simulador', 'Simulador')), nav),
+    m.aba === 'metas' ? painelMetasLista() : m.aba === 'simulador' ? painelSimulador() : painelResultados());
+}
+
+/* ---- Resultados do mês ---- */
+function painelResultados() {
+  const mes = S.metas.mes, adm = ehAdmin();
+  const planos = S.metaPlanos.filter(p => planoVigente(p, mes) && (adm || pessoasDoPlano(p, mes).length)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const minha = cardMinhaMeta(mes);
+  return h('div', {}, h('h2', { class: 'metas-mes', text: nomeMes(mes).replace(/^./, c => c.toUpperCase()) }), minha,
+    planos.length ? planos.map(p => cartaoResultados(p, mes))
+      : h('div', { class: 'empty', id: 'metas-vazio', text: adm ? 'Nenhuma meta vigente neste mês. Crie uma em "+ Nova meta" ou escolha outro mês.' : 'Não há metas ou resultados para você neste mês.' }));
+}
+function cardMinhaMeta(mes) {
+  const f = S.perfil && S.funcionarios.find(x => x.id === S.perfil.funcionario_id); if (!f) return null;
+  const planos = planosDaPessoa(f, mes); if (!planos.length) return null;
+  return h('div', { class: 'minha-meta', id: 'minha-meta' }, planos.map(p => {
+    const c = calcular(p, ind => ind.base === 'media_time' ? mediaDoTime(ind, f, mes) : resultadoDe(f.id, ind.id, mes));
+    return h('section', { class: 'card panel mm-card' },
+      h('div', { class: 'mm-topo' }, h('div', {}, h('h3', { text: `Minha meta: ${p.nome}` }), h('small', { class: 'hint', text: `Remuneração da meta: ${fmtRem(p)}` })),
+        h('div', { class: 'mm-total' }, h('strong', { id: 'mm-valor', text: c.vazio ? '—' : fmtTotal(p, c.total) }), h('small', { text: c.vazio ? 'Aguardando os resultados do mês' : `${numBr(c.pct, 1)}% da meta${c.pend ? ' (parcial)' : ''}` }))),
+      tabelaDetalhe(c));
+  }));
+}
+function tabelaDetalhe(c) {
+  return h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Indicador', 'Resultado', 'Atingimento', 'Peso na meta', 'Contribuição'].map((t, i) => h('th', { class: i ? 'c' : '', text: t })))),
+    h('tbody', {}, c.linhas.map(l => h('tr', {}, h('td', { text: l.ind.nome }), h('td', { class: 'c', text: fmtValor(l.ind.unidade, l.ind.casas, l.v) }),
+      h('td', { class: 'c', style: `color:${corAting(l.a)};font-weight:700`, text: l.a == null ? '—' : `${numBr(l.a, 1)}%` }), h('td', { class: 'c', text: `${numBr(l.ind.peso, 1)}%` }), h('td', { class: 'c', text: l.a == null ? '—' : `${numBr(l.contrib, 1)}%` }))))));
+}
+function cartaoResultados(p, mes) {
+  const adm = ehAdmin(), inds = indsDe(p.id), pess = pessoasDoPlano(p, mes).sort(byNome), rasc = new Map();
+  const chave = (f, ind) => `${f.id}|${ind.id}`;
+  const getV = (f, ind) => {
+    if (ind.base === 'media_time') return mediaDoTime(ind, f, mes);
+    const k = chave(f, ind); if (rasc.has(k)) { const n = parseValor(ind.unidade, rasc.get(k)); return Number.isNaN(n) ? null : n; }
+    return resultadoDe(f.id, ind.id, mes);
+  };
+  const linhas = pess.map(f => {
+    const tdA = h('td', { class: 'c res-ating' }), tdT = h('td', { class: 'c res-total' });
+    const recalc = () => { const c = calcular(p, ind => getV(f, ind)); tdA.textContent = c.vazio ? '—' : `${numBr(c.pct, 1)}%`; tdT.textContent = c.vazio ? '—' : fmtTotal(p, c.total) + (c.pend ? ' (parcial)' : ''); };
+    const cels = inds.map(ind => {
+      if (!adm || ind.base === 'media_time') return h('td', { class: 'c', title: ind.base === 'media_time' ? 'Média dos resultados dos liderados' : null, text: fmtValor(ind.unidade, ind.casas, getV(f, ind)) + (ind.base === 'media_time' ? ' (média do time)' : '') });
+      const salvo = resultadoDe(f.id, ind.id, mes);
+      const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'res-in', 'data-res': '1', 'data-f': f.id, 'data-i': ind.id, 'data-orig': salvo == null ? '' : String(salvo), value: fmtEntrada(ind.unidade, ind.casas, salvo), autocomplete: 'off',
+        'aria-label': `${ind.nome} de ${f.nome}`, oninput: () => { rasc.set(chave(f, ind), inp.value); inp.classList.toggle('inv', Number.isNaN(parseValor(ind.unidade, inp.value))); recalc(); } });
+      return h('td', { class: 'c' }, inp);
+    });
+    recalc();
+    return h('tr', { 'data-func': f.id }, h('td', {}, h('strong', { text: nomeExibicao(f) }), h('small', { class: 'hint', text: ` ${f.cargo ? cargoCurto(f.cargo) : ''}` })), cels, tdA, tdT);
+  });
+  const salvar = async () => {
+    const itens = [];
+    for (const inp of ui.metasCorpo.querySelectorAll(`#res-${p.id} input[data-res]`)) {
+      const ind = inds.find(i => i.id === Number(inp.dataset.i)), n = parseValor(ind.unidade, inp.value);
+      if (Number.isNaN(n)) { toast(`Valor inválido em "${ind.nome}" (${inp.getAttribute('aria-label').split(' de ').pop()}).`, true); inp.focus(); return; }
+      const orig = inp.dataset.orig === '' ? null : Number(inp.dataset.orig);
+      if (n !== orig) itens.push({ funcionario_id: Number(inp.dataset.f), indicador_id: ind.id, mes: mes + '-01', valor: n });
+    }
+    if (!itens.length) { toast('Nenhuma alteração para salvar.'); return; }
+    let n = 0; const ok = await acao(async () => { n = await api.salvarResultados(itens); }, null);
+    if (!ok) return; toast(`Resultados de ${rotuloMes(mes)} salvos${typeof n === 'number' ? ` (${plural(n, 'registro alterado', 'registros alterados')})` : ''}. Os colaboradores foram avisados.`);
+    await refrescarV11();
+  };
+  return h('section', { class: 'card panel res-card', id: 'res-' + p.id },
+    h('div', { class: 'res-topo' }, h('div', {}, h('h3', { text: p.nome }), h('small', { class: 'hint', text: `${alvoPlano(p)} · Remuneração: ${fmtRem(p)}` })),
+      adm ? h('button', { class: 'btn primary sm', type: 'button', 'data-acao': 'salvar-resultados', onclick: salvar }, `Salvar resultados de ${rotuloMes(mes)}`) : null),
+    pess.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'res-tabela' },
+      h('thead', {}, h('tr', {}, h('th', { text: 'Colaborador' }), inds.map(i => h('th', { class: 'c' }, i.nome, h('small', { class: 'th-sub', text: `peso ${numBr(i.peso, 1)}% · ${i.direcao === 'menor' ? 'menor é melhor' : 'maior é melhor'}` })), ), h('th', { class: 'c', text: 'Atingimento' }), h('th', { class: 'c', text: 'Valor da meta' }))),
+      h('tbody', {}, linhas)))
+      : h('div', { class: 'hint', text: 'Nenhum colaborador se encaixa nesta meta neste mês.' }),
+    adm && pess.length ? h('p', { class: 'hint', style: 'margin:8px 0 0', text: 'Digite o resultado de cada indicador (tempo: segundos, 2:30 ou 2min 30s; deixe em branco para apagar). O valor final é calculado na hora.' }) : null);
+}
+
+/* ---- Metas cadastradas ---- */
+function painelMetasLista() {
+  const adm = ehAdmin(), lista = S.metaPlanos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  if (!lista.length) return h('div', { class: 'empty', id: 'metas-vazio', text: adm ? 'Nenhuma meta cadastrada. Use "+ Nova meta" para começar.' : 'Nenhuma meta disponível para você.' });
+  return h('div', { class: 'metas-lista' }, lista.map(p => h('section', { class: 'card panel meta-card', 'data-plano': p.id },
+    h('div', { class: 'res-topo' }, h('div', {}, h('h3', { text: p.nome }), h('small', { class: 'hint', text: `${alvoPlano(p)} · Remuneração: ${fmtRem(p)} · ${vigPlanoTxt(p)}` })),
+      adm ? h('div', { class: 'acoes' }, h('button', { class: 'btn sm', type: 'button', 'data-acao': 'editar-meta', onclick: () => abrirFormMeta(p) }, 'Editar'),
+        h('button', { class: 'btn sm', type: 'button', 'data-acao': 'duplicar-meta', onclick: () => abrirFormMeta(p, true) }, 'Duplicar'),
+        h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'excluir-meta', onclick: async () => {
+          if (!confirm(`Excluir a meta "${p.nome}"? Os resultados já registrados nos indicadores dela também serão apagados. Não é possível desfazer.`)) return;
+          if (await acao(() => api.excluirMetaPlano(p.id), 'Meta excluída.')) await refrescarV11();
+        } }, 'Excluir')) : null),
+    p.observacao ? h('p', { class: 'obs', text: p.observacao }) : null,
+    h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Indicador', 'Peso na meta', 'Melhor é', 'Faixas de atingimento'].map((t, i) => h('th', { class: i === 1 ? 'c' : '', text: t })))),
+      h('tbody', {}, indsDe(p.id).map(i => h('tr', {}, h('td', {}, h('strong', { text: i.nome }), h('small', { class: 'hint', text: ` ${nomeUnidade(i.unidade)}${i.base === 'media_time' ? ' · média do time' : ''}` })), h('td', { class: 'c', text: `${numBr(i.peso, 1)}%` }),
+        h('td', { text: i.direcao === 'menor' ? 'Menor valor' : 'Maior valor' }),
+        h('td', { class: 'faixas-txt' }, faixasDe(i.id).map(f => h('span', { class: 'faixa-chip', text: `${i.direcao === 'menor' ? '≤' : '≥'} ${fmtValor(i.unidade, i.casas, f.limite)} → ${numBr(f.atingimento, 1)}%` })))))))))));
+}
+
+/* ---- Simulador ---- */
+function painelSimulador() {
+  const m = S.metas, planos = S.metaPlanos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  if (!planos.length) return h('div', { class: 'empty', text: 'Não há metas para simular.' });
+  if (!planos.some(p => String(p.id) === String(m.plano))) m.plano = String(planos[0].id);
+  const p = planos.find(x => String(x.id) === String(m.plano)), inds = indsDe(p.id), vals = new Map();
+  const sel = h('select', { id: 'sim-plano', onchange: e => { m.plano = e.target.value; atualizarMetas(true); } }, planos.map(x => h('option', { value: String(x.id) }, `${x.nome} · ${alvoPlano(x)}`))); sel.value = String(p.id);
+  const saida = h('div', { class: 'sim-saida', id: 'sim-saida' });
+  const recalc = () => {
+    const c = calcular(p, ind => { const n = parseValor(ind.unidade, vals.get(ind.id)); return n == null || Number.isNaN(n) ? null : n; });
+    subst(saida, h('div', { class: 'mm-total' }, h('strong', { id: 'sim-valor', text: c.vazio ? '—' : fmtTotal(p, c.total) }), h('small', { text: c.vazio ? 'Preencha os indicadores para calcular' : `${numBr(c.pct, 1)}% da meta${c.pend ? ' (indicadores em branco contam como 0%)' : ''}` })), c.vazio ? null : tabelaDetalhe(c));
+  };
+  const campos = inds.map(ind => h('div', { class: 'field' }, h('label', { for: 'sim-i' + ind.id, text: `${ind.nome} (peso ${numBr(ind.peso, 1)}%)` }),
+    h('input', { id: 'sim-i' + ind.id, type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: ind.unidade === 'tempo' ? 'ex.: 20, 2:30 ou 2min' : ind.unidade === 'percentual' ? 'ex.: 92' : 'ex.: 4,5', oninput: e => { vals.set(ind.id, e.target.value); recalc(); } }),
+    h('small', { class: 'hint', text: `${nomeUnidade(ind.unidade)} · ${ind.direcao === 'menor' ? 'menor é melhor' : 'maior é melhor'}` })));
+  recalc();
+  return h('div', { class: 'card panel' }, h('p', { class: 'hint', text: 'Simule quanto a meta pagaria para valores que ainda não aconteceram. Nada do que você digitar aqui é salvo.' }),
+    h('div', { class: 'field', style: 'max-width:560px;margin-bottom:12px' }, h('label', { for: 'sim-plano', text: 'Meta' }), sel),
+    h('div', { class: 'form-grid' }, campos), saida);
+}
+
+/* ---- Formulário da meta (somente administrador) ---- */
+function abrirFormMeta(p = null, copia = false) {
+  const novoInd = () => ({ id: null, nome: '', unidade: 'numero', casas: 1, direcao: 'maior', base: 'proprio', peso: '', faixasTxt: '' });
+  const inds0 = p ? indsDe(p.id) : [];
+  const st = { id: p && !copia ? p.id : null, nome: p ? (copia ? `${p.nome} (cópia)` : p.nome) : '', escopo: p ? p.escopo : 'subsetor', subsetor: (p && p.subsetor) || '', nivel: (p && p.nivel) || '', funcionario_id: (p && p.funcionario_id) || '',
+    tipo_remuneracao: p ? p.tipo_remuneracao : 'valor', valor_remuneracao: p ? String(p.valor_remuneracao).replace('.', ',') : '', vigencia_inicio: (p && p.vigencia_inicio) || '', vigencia_fim: (p && p.vigencia_fim) || '', observacao: (p && p.observacao) || '',
+    indicadores: inds0.length ? inds0.map(i => ({ id: copia ? null : i.id, nome: i.nome, unidade: i.unidade, casas: i.casas, direcao: i.direcao, base: i.base, peso: String(i.peso).replace('.', ','),
+      faixasTxt: faixasDe(i.id).map(f => `${fmtEntrada(i.unidade, i.casas, f.limite)} = ${numBr(f.atingimento)}`).join('\n') })) : [novoInd()] };
+  const subs = [...new Set(S.funcionarios.map(f => f.subsetor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')), niveis = unicosOrg('nivel');
+  const inp = (id, k, extra = {}) => h('input', { id, type: 'text', autocomplete: 'off', value: st[k], oninput: e => { st[k] = e.target.value; }, ...extra });
+  const sel = (id, k, ops, extra = {}) => { const s = h('select', { id, onchange: e => { st[k] = e.target.value; if (extra.refaz) extra.refaz(); } }, ops.map(([v, t]) => h('option', { value: v }, t))); s.value = st[k]; return s; };
+  const boxSub = h('div', { class: 'form-grid', id: 'mf-box-sub' }), boxCol = h('div', { class: 'field', id: 'mf-box-col' });
+  const refazEscopo = () => { boxSub.classList.toggle('hidden', st.escopo !== 'subsetor'); boxCol.classList.toggle('hidden', st.escopo !== 'colaborador'); };
+  subst(boxSub, h('div', { class: 'field' }, h('label', { for: 'mf-subsetor', text: 'Subsetor' }), sel('mf-subsetor', 'subsetor', [['', 'Selecione...'], ...subs.map(x => [x, x])])),
+    h('div', { class: 'field' }, h('label', { for: 'mf-nivel', text: 'Nível de atuação (opcional)' }), sel('mf-nivel', 'nivel', [['', 'Todos os níveis'], ...niveis.map(x => [x, x])])));
+  subst(boxCol, h('label', { for: 'mf-colab', text: 'Colaborador' }), sel('mf-colab', 'funcionario_id', [['', 'Selecione...'], ...pessoas().sort(byNome).map(f => [String(f.id), `${f.nome}${f.subsetor ? ' · ' + f.subsetor : ''}`])]),
+    h('small', { class: 'hint', text: 'A meta individual vale no lugar da meta do subsetor para esta pessoa.' }));
+  const caixaInds = h('div', { id: 'mf-inds' }), somaEl = h('div', { class: 'mf-soma', id: 'mf-soma' });
+  const somaPesos = () => st.indicadores.reduce((s, i) => { const n = parseValor('numero', i.peso); return s + (Number.isFinite(n) ? n : 0); }, 0);
+  const refazSoma = () => { const s = somaPesos(), okk = Math.abs(s - 100) < 0.01; somaEl.textContent = `Soma dos pesos: ${numBr(s, 2)}% ${okk ? '✓' : '(precisa fechar em 100%)'}`; somaEl.className = 'mf-soma ' + (okk ? 'ok' : 'erro'); };
+  function blocoInd(ind, i) {
+    const f = (id, rot, el, extra = '') => h('div', { class: 'field ' + extra }, h('label', { for: id, text: rot }), el);
+    const nome = h('input', { id: `mi-nome-${i}`, type: 'text', maxlength: '80', value: ind.nome, placeholder: 'Ex.: CSAT', oninput: e => { ind.nome = e.target.value; } });
+    const peso = h('input', { id: `mi-peso-${i}`, type: 'text', inputmode: 'decimal', value: ind.peso, placeholder: 'Ex.: 30', oninput: e => { ind.peso = e.target.value; refazSoma(); } });
+    const un = h('select', { id: `mi-un-${i}`, onchange: e => { ind.unidade = e.target.value; ajuda.textContent = textoAjuda(); } }, UNIDADES.map(([v, t]) => h('option', { value: v }, t))); un.value = ind.unidade;
+    const casas = h('select', { id: `mi-casas-${i}`, onchange: e => { ind.casas = Number(e.target.value); } }, [0, 1, 2, 3].map(n => h('option', { value: n }, `${n} ${n === 1 ? 'casa decimal' : 'casas decimais'}`))); casas.value = String(ind.casas);
+    const dir = h('select', { id: `mi-dir-${i}`, onchange: e => { ind.direcao = e.target.value; ajuda.textContent = textoAjuda(); } }, h('option', { value: 'maior' }, 'Maior é melhor (ex.: CSAT)'), h('option', { value: 'menor' }, 'Menor é melhor (ex.: SLA, TMA)')); dir.value = ind.direcao;
+    const base = h('select', { id: `mi-base-${i}`, onchange: e => { ind.base = e.target.value; } }, h('option', { value: 'proprio' }, 'Resultado digitado por colaborador'), h('option', { value: 'media_time' }, 'Média dos liderados (automático)')); base.value = ind.base;
+    const textoAjuda = () => `Uma faixa por linha, no formato  valor = % de atingimento  (ex.: ${ind.unidade === 'tempo' ? '120 = 100' : '4,1 = 10'}). ${ind.direcao === 'menor' ? 'Menor é melhor: o colaborador atinge a faixa de menor valor que cobre o seu resultado (ex.: 20 = 100 vale para quem fez até 20).' : 'Maior é melhor: vale a maior faixa que o resultado alcança (ex.: 4,2 = 20 vale para quem fez 4,2 ou mais).'} ${ind.unidade === 'tempo' ? 'Tempo em segundos (ou 2:30).' : ''}`;
+    const ajuda = h('small', { class: 'hint', text: textoAjuda() });
+    const fx = h('textarea', { id: `mi-faixas-${i}`, rows: '6', placeholder: ind.unidade === 'tempo' ? '20 = 100\n30 = 70\n45 = 40' : '4,1 = 10\n4,2 = 20\n4,3 = 40', oninput: e => { ind.faixasTxt = e.target.value; } }); fx.value = ind.faixasTxt;
+    return h('fieldset', { class: 'mf-ind', 'data-ind': i }, h('legend', { text: `Indicador ${i + 1}` }),
+      h('div', { class: 'form-grid' }, f(`mi-nome-${i}`, 'Nome do indicador', nome), f(`mi-peso-${i}`, 'Peso dentro da meta (%)', peso), f(`mi-un-${i}`, 'Tipo de valor', un), f(`mi-casas-${i}`, 'Casas decimais', casas), f(`mi-dir-${i}`, 'Qual resultado é melhor', dir), f(`mi-base-${i}`, 'De onde vem o resultado', base)),
+      h('div', { class: 'field', style: 'margin-top:10px' }, h('label', { for: `mi-faixas-${i}`, text: 'Níveis de atingimento' }), fx, ajuda),
+      st.indicadores.length > 1 ? h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'remover-ind', onclick: () => { st.indicadores.splice(i, 1); desenharInds(); } }, 'Remover indicador') : null);
+  }
+  function desenharInds() { subst(caixaInds, st.indicadores.map(blocoInd)); refazSoma(); }
+  const erro = h('div', { class: 'err hidden', role: 'alert' });
+  const form = h('form', { id: 'form-meta', novalidate: true, onsubmit: async ev => {
+    ev.preventDefault(); erro.classList.add('hidden');
+    const falhas = [], vRem = parseValor('numero', st.valor_remuneracao);
+    if (!st.nome.trim()) falhas.push('informe o nome da meta');
+    if (st.escopo === 'subsetor' && !st.subsetor) falhas.push('escolha o subsetor');
+    if (st.escopo === 'colaborador' && !st.funcionario_id) falhas.push('escolha o colaborador');
+    if (vRem == null || !Number.isFinite(vRem) || vRem < 0) falhas.push('informe o valor da remuneração pela meta');
+    if (st.vigencia_inicio && st.vigencia_fim && st.vigencia_fim < st.vigencia_inicio) falhas.push('a vigência final não pode ser anterior à inicial');
+    const inds = [];
+    st.indicadores.forEach((ind, i) => {
+      const rot = ind.nome.trim() ? `indicador "${ind.nome.trim()}"` : `indicador ${i + 1}`, peso = parseValor('numero', ind.peso);
+      if (!ind.nome.trim()) falhas.push(`${rot}: informe o nome`);
+      if (peso == null || !Number.isFinite(peso) || peso < 0 || peso > 100) falhas.push(`${rot}: peso entre 0 e 100`);
+      const faixas = [];
+      String(ind.faixasTxt || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+        const m = /^(.+?)\s*(?:=|:|;|→|->)\s*([\d.,]+)\s*%?$/.exec(l); const lim = m ? parseValor(ind.unidade, m[1]) : NaN, at = m ? parseValor('numero', m[2]) : NaN;
+        if (!m || lim == null || !Number.isFinite(lim) || !Number.isFinite(at) || at < 0 || at > 100) falhas.push(`${rot}: faixa inválida "${l}"`); else faixas.push({ limite: lim, atingimento: at });
+      });
+      if (!faixas.length) falhas.push(`${rot}: informe ao menos uma faixa de atingimento`);
+      inds.push({ id: ind.id, nome: ind.nome.trim(), unidade: ind.unidade, casas: ind.casas, direcao: ind.direcao, base: ind.base, peso, faixas });
+    });
+    if (Math.abs(somaPesos() - 100) >= 0.01) falhas.push('a soma dos pesos precisa ser 100%');
+    if (falhas.length) { erro.textContent = 'Verifique: ' + falhas.join('; ') + '.'; erro.classList.remove('hidden'); return; }
+    const d = { id: st.id, nome: st.nome.trim(), escopo: st.escopo, subsetor: st.escopo === 'subsetor' ? st.subsetor : null, nivel: st.escopo === 'subsetor' ? (st.nivel || null) : null, funcionario_id: st.escopo === 'colaborador' ? Number(st.funcionario_id) : null,
+      tipo_remuneracao: st.tipo_remuneracao, valor_remuneracao: vRem, vigencia_inicio: st.vigencia_inicio || null, vigencia_fim: st.vigencia_fim || null, observacao: st.observacao.trim() || null, indicadores: inds };
+    const b = $('#mf-salvar'); b.disabled = true;
+    const ok = await acao(() => api.salvarMetaPlano(d), 'Meta salva.');
+    if (!ok) { b.disabled = false; return; }
+    dlg.close(); S.metas.aba = 'metas'; await refrescarV11();
+  } },
+    h('div', { class: 'form-grid' },
+      h('div', { class: 'field span-all' }, h('label', { for: 'mf-nome', text: 'Nome da meta' }), inp('mf-nome', 'nome', { maxlength: '120', placeholder: 'Ex.: Meta Atendimento N1' })),
+      h('div', { class: 'field' }, h('label', { for: 'mf-escopo', text: 'A meta vale para' }), sel('mf-escopo', 'escopo', [['subsetor', 'Um subsetor (todo o time)'], ['colaborador', 'Um colaborador específico']], { refaz: refazEscopo }))),
+    boxSub, boxCol,
+    h('fieldset', { class: 'mf-ind' }, h('legend', { text: 'Remuneração pela meta' }), h('div', { class: 'form-grid' },
+      h('div', { class: 'field' }, h('label', { for: 'mf-tipo', text: 'Forma de pagamento' }), sel('mf-tipo', 'tipo_remuneracao', [['valor', 'Valor fixo (R$)'], ['percentual', 'Percentual do salário (%)']])),
+      h('div', { class: 'field' }, h('label', { for: 'mf-valor', text: 'Valor da remuneração pela meta' }), inp('mf-valor', 'valor_remuneracao', { inputmode: 'decimal', placeholder: 'Ex.: 500 ou 20' })),
+      h('div', { class: 'field' }, h('label', { for: 'mf-vi', text: 'Vigência: a partir de (opcional)' }), inp('mf-vi', 'vigencia_inicio', { type: 'date' })),
+      h('div', { class: 'field' }, h('label', { for: 'mf-vf', text: 'Vigência: até (opcional)' }), inp('mf-vf', 'vigencia_fim', { type: 'date' }))),
+      h('small', { class: 'hint', text: 'O site não guarda salários: para metas em % do salário, o resultado é mostrado como percentual do salário (ex.: 18,8% do salário).' })),
+    h('h3', { style: 'margin:16px 0 8px', text: 'Indicadores da meta' }), caixaInds, somaEl,
+    h('div', { style: 'margin:8px 0' }, h('button', { class: 'btn', type: 'button', id: 'mf-add-ind', onclick: () => { st.indicadores.push(novoInd()); desenharInds(); } }, '+ Incluir indicador')),
+    h('div', { class: 'field' }, h('label', { for: 'mf-obs', text: 'Observação (opcional)' }), inp('mf-obs', 'observacao', { maxlength: '300' })), erro);
+  refazEscopo(); desenharInds();
+  const dlg = modal({ titulo: st.id ? 'Editar meta' : copia ? 'Duplicar meta' : 'Nova meta', corpo: form, largo: true,
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'mf-salvar', type: 'submit', form: 'form-meta' }, 'Salvar meta')] });
+}
+
+/* ================= ADMINISTRAÇÃO: envio de códigos em lote e e-mail das notificações ================= */
+function atualizarLoteBtn() {
+  const n = S.selLote.size, b = $('#lote-gerar'), c = $('#lote-contagem');
+  if (b) { b.disabled = n === 0; b.textContent = n ? `Gerar código para ${plural(n, 'pessoa', 'pessoas')}` : 'Gerar códigos'; }
+  if (c) c.textContent = n ? `${plural(n, 'pessoa selecionada', 'pessoas selecionadas')}` : 'Marque as pessoas na tabela abaixo.';
+}
+function painelLote() {
+  const pendentes = S.perfis.filter(p => !p.user_id), enviar = h('input', { type: 'checkbox', id: 'lote-enviar', checked: true });
+  const res = S.loteResultado;
+  const gerar = async () => {
+    const ids = [...S.selLote]; if (!ids.length) return;
+    const b = $('#lote-gerar'); if (b) b.disabled = true;
+    let itens = [];
+    const ok = await acao(async () => { itens = await api.convitesLote(ids, location.origin + location.pathname, enviar.checked); }, null);
+    if (!ok) { atualizarLoteBtn(); return; }
+    S.loteResultado = { itens, enviar: enviar.checked }; S.selLote.clear(); await recarregar(); desenharAdmin();
+  };
+  const box = res ? (() => {
+    const novos = res.itens.filter(i => i.codigo), env = res.itens.filter(i => i.enviado).length, ja = res.itens.filter(i => i.ja_tem_acesso).length;
+    const msgs = () => novos.map(i => mensagemConvite(i)).join('\n\n---\n\n');
+    return h('div', { class: 'invite', id: 'lote-resultado' },
+      h('strong', { text: `${plural(novos.length, 'código gerado', 'códigos gerados')}${res.enviar ? ` · ${plural(env, 'e-mail enviado', 'e-mails enviados')}` : ''}${ja ? ` · ${plural(ja, 'pessoa já tinha acesso', 'pessoas já tinham acesso')}` : ''}` }),
+      res.enviar && novos.length > env ? h('div', { class: 'hint', text: 'Alguns e-mails não foram enviados (o envio por e-mail ainda não está configurado ou falhou). Copie as mensagens abaixo e envie manualmente.' }) : null,
+      h('div', { class: 'table-wrap', style: 'margin:8px 0' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Nome', 'E-mail', 'Código', 'Situação'].map(c => h('th', { text: c })))),
+        h('tbody', {}, res.itens.map(i => h('tr', {}, h('td', { text: i.nome }), h('td', { text: i.email }), h('td', {}, i.codigo ? h('code', { text: fmtCodigo(i.codigo) }) : '—'), h('td', { text: i.ja_tem_acesso ? 'Já tem acesso' : i.enviado ? 'E-mail enviado' : 'Código gerado' })))))),
+      h('div', { class: 'acoes' }, novos.length ? h('button', { class: 'btn sm', type: 'button', id: 'lote-copiar', onclick: async () => { try { await navigator.clipboard.writeText(msgs()); toast('Mensagens copiadas.'); } catch { prompt('Copie as mensagens:', msgs()); } } }, 'Copiar todas as mensagens') : null,
+        h('button', { class: 'btn sm', type: 'button', onclick: () => { S.loteResultado = null; desenharAdmin(); } }, 'Fechar'),
+        h('span', { class: 'hint', text: 'Os códigos só aparecem aqui, uma vez. Cada um vale 7 dias e só pode ser usado uma vez.' })));
+  })() : null;
+  return h('div', { class: 'lote' },
+    h('h3', { style: 'margin:6px 0 6px', text: 'Enviar código de cadastro para várias pessoas' }),
+    h('p', { class: 'hint', style: 'margin:0 0 8px', text: 'Marque as pessoas na tabela de acessos e gere os códigos de uma vez. Quem já fez o primeiro acesso é ignorado.' }),
+    h('div', { class: 'lote-barra' },
+      h('button', { class: 'btn sm', type: 'button', id: 'lote-pendentes', onclick: () => { pendentes.forEach(p => S.selLote.add(p.id)); desenharAdmin(); } }, `Marcar quem ainda não acessou (${pendentes.length})`),
+      h('button', { class: 'btn sm', type: 'button', id: 'lote-limpar', onclick: () => { S.selLote.clear(); desenharAdmin(); } }, 'Limpar seleção'),
+      h('label', { class: 'check' }, enviar, 'Enviar também por e-mail'),
+      h('button', { class: 'btn primary sm', type: 'button', id: 'lote-gerar', disabled: S.selLote.size === 0, onclick: gerar }, S.selLote.size ? `Gerar código para ${plural(S.selLote.size, 'pessoa', 'pessoas')}` : 'Gerar códigos'),
+      h('small', { class: 'hint', id: 'lote-contagem', text: S.selLote.size ? plural(S.selLote.size, 'pessoa selecionada', 'pessoas selecionadas') : 'Marque as pessoas na tabela abaixo.' })),
+    box);
+}
+function painelEmail() {
+  if (!S.emailStatus && !S.emailCarregando) {
+    S.emailCarregando = true;
+    api.emailStatus().then(r => { S.emailStatus = r; }).catch(e => { S.emailStatus = { erro: erroAmigavel(e) }; }).finally(() => { S.emailCarregando = false; if (corpoAdmin && S.painelAdmin === 'email') desenharAdmin(); });
+  }
+  const st = S.emailStatus; if (!st) return h('p', { class: 'hint', text: 'Carregando...' });
+  if (st.erro) return h('div', { class: 'err', text: st.erro });
+  if (st.demo) return h('div', { class: 'invite' }, h('strong', { text: 'E-mail das notificações' }), h('div', { class: 'hint', text: 'No modo demonstração nenhum e-mail é enviado. Com o Supabase conectado, esta tela liga o envio pelo Power Automate (veja power-automate/LEIA-ME.md).' }));
+  const url = h('input', { id: 'em-url', type: 'text', autocomplete: 'off', placeholder: st.configurado ? 'Já configurado. Cole um novo endereço apenas para trocar.' : 'Cole aqui o endereço (URL) do fluxo do Power Automate' });
+  const site = h('input', { id: 'em-site', type: 'text', autocomplete: 'off', value: st.site_url || (location.origin + location.pathname) });
+  const ativo = h('input', { id: 'em-ativo', type: 'checkbox', checked: !!st.ativo });
+  const salvar = async rem => { if (await acao(() => api.emailSalvar(rem ? '' : (url.value.trim() || null), rem ? false : ativo.checked, site.value.trim()), rem ? 'Endereço removido e envio desligado.' : 'Configuração salva.')) { S.emailStatus = null; desenharAdmin(); } };
+  const ult = (st.ultimos || []).slice(0, 5);
+  return h('div', {},
+    h('p', { class: 'hint', text: 'Cada notificação que aparece no site também é enviada por e-mail à pessoa, por meio de um fluxo do Power Automate (gatilho "Quando uma solicitação HTTP for recebida").' }),
+    h('div', { class: 'meta-line', id: 'em-status', text: `Endereço do fluxo: ${st.configurado ? 'configurado' : 'não configurado'} · Envio: ${st.ativo ? 'ligado' : 'desligado'}` }),
+    h('div', { class: 'form-grid' }, h('div', { class: 'field span-all' }, h('label', { for: 'em-url', text: 'Endereço (URL) do fluxo' }), url, h('small', { class: 'hint', text: 'Trate este endereço como senha: quem o tem consegue disparar e-mails.' })),
+      h('div', { class: 'field span-all' }, h('label', { for: 'em-site', text: 'Endereço do site (vai no botão do e-mail)' }), site)),
+    h('label', { class: 'check', style: 'margin:10px 0' }, ativo, 'Enviar e-mails das notificações'),
+    h('div', { class: 'acoes' }, h('button', { class: 'btn primary', id: 'em-salvar', type: 'button', onclick: () => salvar(false) }, 'Salvar'),
+      h('button', { class: 'btn', id: 'em-testar', type: 'button', disabled: !st.configurado, onclick: async () => { if (await acao(async () => { const r = await api.emailTestar(); if (r === false) throw new Error('O envio de teste não foi aceito. Confira o endereço do fluxo.'); }, 'Teste enviado para o seu e-mail.')) { S.emailStatus = null; setTimeout(desenharAdmin, 2500); } } }, 'Enviar e-mail de teste'),
+      st.configurado ? h('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Remover o endereço do fluxo e desligar o envio de e-mails?')) salvar(true); } }, 'Remover endereço') : null),
+    ult.length ? h('p', { class: 'hint', style: 'margin-top:12px', text: 'Últimas respostas do fluxo: ' + ult.map(u => `${u.status} (${fmtDH(u.quando)})`).join(' · ') + '. (202 e 200 indicam que o Power Automate aceitou.)' }) : null);
+}
 
 /* ================= início ================= */
 async function boot() {
