@@ -451,18 +451,25 @@ function criarApiDemo() {
   /* ATUALIZAÇÃO 12 (demo): equipes dos supervisores e escala de trabalho */
   const regimeEscalaDemo = r => ['5x2 (escala)', '12x36 diurno', '12x36 noturno'].includes(norm(r));
   const ehLiderDemo = p => !!p && p.papel !== 'admin' && p.papel !== 'colaborador';
-  const supsGrupoDemo = (sub, niv) => db.perfis.filter(p => ehLiderDemo(p) && p.subsetor && p.nivel && norm(p.subsetor) === norm(sub) && norm(p.nivel) === norm(niv));
-  const noGrupoDemo = (f, sub, niv) => !f.vaga && f.subsetor && f.nivel && norm(f.subsetor) === norm(sub) && norm(f.nivel) === norm(niv);
+  const nivelVazioD = n => !String(n == null ? '' : n).trim();
+  const supsGrupoDemo = (sub, niv) => {
+    const doSub = db.perfis.filter(p => ehLiderDemo(p) && p.subsetor && norm(p.subsetor) === norm(sub));
+    if (nivelVazioD(niv)) return doSub.filter(p => nivelVazioD(p.nivel));
+    const ex = doSub.filter(p => !nivelVazioD(p.nivel) && norm(p.nivel) === norm(niv));
+    return ex.length ? ex : doSub.filter(p => nivelVazioD(p.nivel));
+  };
+  const noGrupoDemo = (f, sub, niv) => !f.vaga && f.subsetor && norm(f.subsetor) === norm(sub) && (nivelVazioD(niv) || (f.nivel && norm(f.nivel) === norm(niv)));
   function reatribuirGrupoDemo(sub, niv) {
-    if (!sub || !niv) return 0;
-    const sups = supsGrupoDemo(sub, niv); if (!sups.length) return 0;
-    const membros = db.funcionarios.filter(f => noGrupoDemo(f, sub, niv));
-    if (sups.length === 1) { membros.forEach(f => { if (f.id !== sups[0].funcionario_id) f.gestor_id = sups[0].id; }); return 0; }
-    const ids = new Set(sups.map(s => s.id)), donos = new Set(sups.map(s => s.funcionario_id));
-    return membros.filter(f => !donos.has(f.id) && !ids.has(f.gestor_id)).length;
+    if (!sub) return 0;
+    let pend = 0;
+    db.funcionarios.filter(f => noGrupoDemo(f, sub, niv)).forEach(f => {
+      const sups = supsGrupoDemo(f.subsetor, f.nivel); if (!sups.length || sups.some(s => s.funcionario_id === f.id)) return;
+      if (sups.length === 1) f.gestor_id = sups[0].id; else if (!sups.some(s => s.id === f.gestor_id)) pend++;
+    });
+    return pend;
   }
   function autoEquipeDemo(f) {
-    if (!f || f.vaga || !f.subsetor || !f.nivel) return;
+    if (!f || f.vaga || !f.subsetor) return;
     const sups = supsGrupoDemo(f.subsetor, f.nivel);
     if (sups.length === 1 && f.id !== sups[0].funcionario_id) f.gestor_id = sups[0].id;
   }
@@ -1041,9 +1048,9 @@ function criarApiDemo() {
     async definirEquipeGestor(perfil_id, sub, niv) {
       admin(); const p = db.perfis.find(x => x.id === perfil_id); if (!p) throw new Error('Perfil não encontrado');
       if (!ehLiderDemo(p)) { p.subsetor = null; p.nivel = null; salvar(); return wait({ multiplos: false, pendentes: 0 }); }
-      sub = String(sub || '').trim(); niv = String(niv || '').trim();
-      if (!sub || !niv) throw new Error('Informe o subsetor e o nível de atuação do supervisor');
-      const mudou = p.subsetor && p.nivel && (norm(p.subsetor) !== norm(sub) || norm(p.nivel) !== norm(niv)), velho = [p.subsetor, p.nivel];
+      sub = String(sub || '').trim(); niv = String(niv || '').trim() || null;
+      if (!sub) throw new Error('Informe o subsetor do supervisor');
+      const mudou = p.subsetor && (norm(p.subsetor) !== norm(sub) || norm(p.nivel) !== norm(niv)), velho = [p.subsetor, p.nivel];
       if (mudou) db.funcionarios.forEach(f => { if (f.gestor_id === p.id && noGrupoDemo(f, velho[0], velho[1])) f.gestor_id = null; });
       p.subsetor = sub; p.nivel = niv;
       if (mudou) reatribuirGrupoDemo(velho[0], velho[1]);
@@ -5229,15 +5236,24 @@ function painelEmail() {
 /* ================= EQUIPES DOS SUPERVISORES (subsetor + nível) ================= */
 const ehPerfilLider = p => !!p && p.papel !== 'admin' && p.papel !== 'colaborador';
 const mesmoTxt = (a, b) => norm(a) === norm(b);
-const supervisoresDoGrupo = (sub, niv) => S.perfis.filter(p => ehPerfilLider(p) && p.subsetor && p.nivel && mesmoTxt(p.subsetor, sub) && mesmoTxt(p.nivel, niv));
+const nivelVazio = n => !String(n == null ? '' : n).trim();
+const rotNivel = n => nivelVazio(n) ? 'todos os níveis' : n;
+/* quem supervisiona o grupo: nível igual; se ninguém tiver esse nível, vale quem ficou com "todos os níveis" do subsetor */
+function supervisoresDoGrupo(sub, niv) {
+  const doSub = S.perfis.filter(p => ehPerfilLider(p) && p.subsetor && mesmoTxt(p.subsetor, sub));
+  if (nivelVazio(niv)) return doSub.filter(p => nivelVazio(p.nivel));
+  const exatos = doSub.filter(p => !nivelVazio(p.nivel) && mesmoTxt(p.nivel, niv));
+  return exatos.length ? exatos : doSub.filter(p => nivelVazio(p.nivel));
+}
 function colaboradoresDoGrupo(sub, niv) {
-  const donos = new Set(supervisoresDoGrupo(sub, niv).map(p => p.funcionario_id).filter(x => x != null));
-  return pessoas().filter(f => f.subsetor && f.nivel && mesmoTxt(f.subsetor, sub) && mesmoTxt(f.nivel, niv) && !donos.has(f.id)).sort(byNome);
+  const donos = new Set(supervisoresDoGrupo(sub, niv).map(p => p.funcionario_id).filter(x => x != null)), todosN = nivelVazio(niv);
+  return pessoas().filter(f => f.subsetor && mesmoTxt(f.subsetor, sub) && !donos.has(f.id)
+    && (todosN ? !S.perfis.some(p => ehPerfilLider(p) && p.subsetor && mesmoTxt(p.subsetor, sub) && !nivelVazio(p.nivel) && f.nivel && mesmoTxt(p.nivel, f.nivel)) : (f.nivel && mesmoTxt(f.nivel, niv)))).sort(byNome);
 }
 function pendentesDoGrupo(sub, niv) { const ids = new Set(supervisoresDoGrupo(sub, niv).map(p => p.id)); return colaboradoresDoGrupo(sub, niv).filter(f => !ids.has(f.gestor_id)); }
 function gruposComVariosSupervisores() {
   const m = new Map();
-  S.perfis.filter(p => ehPerfilLider(p) && p.subsetor && p.nivel).forEach(p => { const k = norm(p.subsetor) + '|' + norm(p.nivel); if (!m.has(k)) m.set(k, { sub: p.subsetor, niv: p.nivel, sups: [] }); m.get(k).sups.push(p); });
+  S.perfis.filter(p => ehPerfilLider(p) && p.subsetor).forEach(p => { const k = norm(p.subsetor) + '|' + norm(p.nivel); if (!m.has(k)) m.set(k, { sub: p.subsetor, niv: nivelVazio(p.nivel) ? null : p.nivel, sups: [] }); m.get(k).sups.push(p); });
   return [...m.values()].filter(g => g.sups.length > 1);
 }
 
@@ -5245,27 +5261,27 @@ function gruposComVariosSupervisores() {
 function campoEquipe(pre, papelSel, p) {
   const opcoes = (k, atual) => { const v = unicosOrg(k); if (atual && !v.includes(atual)) v.push(atual); return v.map(x => h('option', { value: x }, x)); };
   const sub = h('select', { id: pre + '-sub' }, h('option', { value: '' }, 'Escolha o subsetor'), opcoes('subsetor', p && p.subsetor));
-  const niv = h('select', { id: pre + '-niv' }, h('option', { value: '' }, 'Escolha o nível de atuação'), opcoes('nivel', p && p.nivel));
+  const niv = h('select', { id: pre + '-niv' }, h('option', { value: '' }, 'Todos os níveis do subsetor'), opcoes('nivel', p && p.nivel));
   if (p && p.subsetor) sub.value = p.subsetor;
   if (p && p.nivel) niv.value = p.nivel;
   const dica = h('small', { id: pre + '-equipe-dica' });
   const el = h('div', { class: 'equipe-box', id: pre + '-equipe' },
     h('div', { class: 'form-grid' },
       h('div', { class: 'field' }, h('label', { for: pre + '-sub', text: 'Subsetor do supervisor' }), sub),
-      h('div', { class: 'field' }, h('label', { for: pre + '-niv', text: 'Nível de atuação' }), niv)),
+      h('div', { class: 'field' }, h('label', { for: pre + '-niv', text: 'Nível de atuação (opcional)' }), niv)),
     dica);
   const ativo = () => ehPerfilLider({ papel: papelSel.value });
   const atualizar = () => {
     el.classList.toggle('hidden', !ativo());
-    if (!sub.value || !niv.value) { dica.textContent = 'Todos os colaboradores deste subsetor e nível passam a ser liderados por este supervisor.'; return; }
+    if (!sub.value) { dica.textContent = 'Os colaboradores do subsetor e nível escolhidos passam a ser liderados por este supervisor. Sem nível, valem todos os colaboradores do subsetor.'; return; }
     const n = colaboradoresDoGrupo(sub.value, niv.value).length, outros = supervisoresDoGrupo(sub.value, niv.value).filter(x => !p || x.id !== p.id);
-    dica.textContent = `${plural(n, 'colaborador', 'colaboradores')} de ${sub.value} · ${niv.value}.` + (outros.length ? ` Já existe ${outros.length === 1 ? 'outro supervisor' : 'outros supervisores'} nesta equipe (${outros.map(x => x.nome).join(', ')}): depois de salvar você escolhe quais colaboradores são de cada um.` : ' Eles passam a ser liderados deste supervisor automaticamente.');
+    dica.textContent = `${plural(n, 'colaborador', 'colaboradores')} de ${sub.value} · ${rotNivel(niv.value)}.` + (outros.length ? ` Já existe ${outros.length === 1 ? 'outro supervisor' : 'outros supervisores'} nesta equipe (${outros.map(x => x.nome).join(', ')}): depois de salvar você escolhe quais colaboradores são de cada um.` : ' Eles passam a ser liderados deste supervisor automaticamente.');
   };
   papelSel.addEventListener('change', atualizar); sub.addEventListener('change', atualizar); niv.addEventListener('change', atualizar); atualizar();
   return { el, valores() {
     if (!ativo()) return { ativo: false, sub: null, niv: null };
-    if (!sub.value || !niv.value) return { ativo: true, erro: 'Escolha o subsetor e o nível de atuação do supervisor.' };
-    return { ativo: true, sub: sub.value, niv: niv.value };
+    if (!sub.value) return { ativo: true, erro: 'Escolha o subsetor do supervisor.' };
+    return { ativo: true, sub: sub.value, niv: niv.value || null };
   } };
 }
 
@@ -5280,7 +5296,7 @@ async function finalizarEquipe(pid, email, eq) {
         try { await recarregar(); } catch { /* ok */ }
         const n = colaboradoresDoGrupo(eq.sub, eq.niv).filter(f => f.gestor_id === pid).length;
         if (r && r.multiplos) { desenharAdmin(); abrirDistribuicao(eq.sub, eq.niv); return; }
-        toast(n ? `Equipe definida: ${plural(n, 'colaborador passou', 'colaboradores passaram')} a ser liderado${n === 1 ? '' : 's'} por este supervisor.` : 'Equipe definida. Ainda não há colaboradores neste subsetor e nível.');
+        toast(n ? `Equipe definida: ${plural(n, 'colaborador passou', 'colaboradores passaram')} a ser liderado${n === 1 ? '' : 's'} por este supervisor.` : 'Equipe definida. Ainda não há colaboradores nesta equipe.');
       }
     }
   }
@@ -5289,24 +5305,24 @@ async function finalizarEquipe(pid, email, eq) {
 
 function celulaEquipe(p) {
   if (!ehPerfilLider(p)) return h('span', { class: 'hint', text: '—' });
-  if (!p.subsetor || !p.nivel) return h('span', { class: 'chip pendente', text: 'Equipe não definida' });
+  if (!p.subsetor) return h('span', { class: 'chip pendente', text: 'Equipe não definida' });
   const varios = supervisoresDoGrupo(p.subsetor, p.nivel).length > 1;
-  return h('span', {}, `${p.subsetor} · ${p.nivel}`, varios ? h('button', { class: 'btn sm', type: 'button', style: 'margin-left:6px', 'data-acao': 'distribuir', onclick: () => abrirDistribuicao(p.subsetor, p.nivel) }, 'Distribuir') : null);
+  return h('span', {}, `${p.subsetor} · ${rotNivel(p.nivel)}`, varios ? h('button', { class: 'btn sm', type: 'button', style: 'margin-left:6px', 'data-acao': 'distribuir', onclick: () => abrirDistribuicao(p.subsetor, p.nivel) }, 'Distribuir') : null);
 }
 function avisoEquipes() {
-  const sem = S.perfis.filter(p => ehPerfilLider(p) && (!p.subsetor || !p.nivel));
+  const sem = S.perfis.filter(p => ehPerfilLider(p) && !p.subsetor);
   const pend = gruposComVariosSupervisores().filter(g => pendentesDoGrupo(g.sub, g.niv).length);
   if (!sem.length && !pend.length) return null;
   return h('div', { class: 'aviso-equipes', id: 'aviso-equipes' },
     sem.length ? h('p', {}, h('strong', { text: `${plural(sem.length, 'supervisor sem equipe definida', 'supervisores sem equipe definida')}: ` }), sem.map(p => p.nome).join(', '), '. Use "Editar" para vincular cada um a um subsetor e nível de atuação.') : null,
-    ...pend.map(g => h('p', {}, h('strong', { text: `${g.sub} · ${g.niv}: ` }), `${plural(pendentesDoGrupo(g.sub, g.niv).length, 'colaborador ainda não está', 'colaboradores ainda não estão')} com nenhum dos ${g.sups.length} supervisores (${g.sups.map(x => x.nome).join(', ')}). `,
+    ...pend.map(g => h('p', {}, h('strong', { text: `${g.sub} · ${rotNivel(g.niv)}: ` }), `${plural(pendentesDoGrupo(g.sub, g.niv).length, 'colaborador ainda não está', 'colaboradores ainda não estão')} com nenhum dos ${g.sups.length} supervisores (${g.sups.map(x => x.nome).join(', ')}). `,
       h('button', { class: 'btn sm', type: 'button', 'data-acao': 'distribuir', onclick: () => abrirDistribuicao(g.sub, g.niv) }, 'Distribuir agora'))));
 }
 
 /* pop-up: o administrador escolhe quais colaboradores são de cada supervisor do grupo */
 function abrirDistribuicao(sub, niv) {
   const sups = supervisoresDoGrupo(sub, niv), lista = colaboradoresDoGrupo(sub, niv), ids = new Set(sups.map(s => s.id));
-  if (!sups.length) return toast('Nenhum supervisor está vinculado a este subsetor e nível.', true);
+  if (!sups.length) return toast('Nenhum supervisor está vinculado a esta equipe.', true);
   const sels = new Map();
   const marca = (tr, s) => tr.classList.toggle('pend', !s.value);
   const linhas = lista.map(f => {
@@ -5324,13 +5340,13 @@ function abrirDistribuicao(sub, niv) {
     p.forEach((f, i) => { const s = sels.get(f.id); s.value = String(modo === 'dividir' ? sups[i % sups.length].id : lote.value); s.dispatchEvent(new Event('change')); });
   };
   const erro = h('div', { class: 'err hidden', role: 'alert' });
-  const dlg = modal({ titulo: `Equipe ${sub} · ${niv}: quem é de quem?`, largo: true,
+  const dlg = modal({ titulo: `Equipe ${sub} · ${rotNivel(niv)}: quem é de quem?`, largo: true,
     corpo: h('div', {},
-      h('p', { class: 'hint', text: `Há ${sups.length} supervisores neste subsetor e nível (${sups.map(x => x.nome).join(', ')}). Escolha, para cada colaborador, o supervisor responsável. Cada supervisor passa a ver apenas a escala e os dados dos seus liderados.` }),
+      h('p', { class: 'hint', text: `Há ${sups.length} supervisores nesta equipe (${sups.map(x => x.nome).join(', ')}). Escolha, para cada colaborador, o supervisor responsável. Cada supervisor passa a ver apenas a escala e os dados dos seus liderados.` }),
       h('div', { class: 'dist-lote' }, h('span', { text: 'Para quem está sem supervisor:' }), lote, h('button', { class: 'btn sm', type: 'button', id: 'dist-aplicar', onclick: () => aplicar('um') }, 'Atribuir todos a este'),
         h('button', { class: 'btn sm', type: 'button', id: 'dist-dividir', onclick: () => aplicar('dividir') }, 'Dividir igualmente')),
       lista.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table', id: 'dist-tab' }, h('thead', {}, h('tr', {}, ['Colaborador', 'Cargo', 'Supervisor'].map(c => h('th', { text: c })))), h('tbody', {}, linhas)))
-        : h('div', { class: 'empty', text: 'Nenhum colaborador cadastrado neste subsetor e nível.' }), erro),
+        : h('div', { class: 'empty', text: 'Nenhum colaborador cadastrado nesta equipe.' }), erro),
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', type: 'button', id: 'dist-salvar', onclick: async ev => {
       const itens = [];
       lista.forEach(f => { const v = sels.get(f.id).value, cur = f.gestor_id; if (v === '') { if (ids.has(cur)) itens.push({ funcionario_id: f.id, gestor_id: null }); } else if (Number(v) !== cur) itens.push({ funcionario_id: f.id, gestor_id: Number(v) }); });
