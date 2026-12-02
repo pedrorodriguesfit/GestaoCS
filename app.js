@@ -5516,27 +5516,33 @@ async function salvarEscalaTela() {
 /* ---- padrão (5x2 ou 12x36) para uma pessoa ou para todos os editáveis na tela ---- */
 function abrirPadraoEscala(f) {
   const e = S.escala, dias = diasDoMes(e.mes);
-  const tipo = h('select', { id: 'pd-tipo' }, h('option', { value: '5x2' }, '5x2: trabalha de segunda a sexta, folga sábado e domingo'), h('option', { value: '12x36' }, '12x36: trabalha dia sim, dia não'), h('option', { value: 'limpar' }, 'Limpar o mês'));
+  const tipo = h('select', { id: 'pd-tipo' }, h('option', { value: '5x2' }, '5x2: trabalha 5 dias e folga 2 dias na semana'), h('option', { value: '12x36' }, '12x36: trabalha dia sim, dia não'), h('option', { value: 'limpar' }, 'Limpar o mês'));
   tipo.value = /12x36/i.test(f.regime || '') ? '12x36' : '5x2';
   const ini = h('input', { id: 'pd-ini', type: 'date', value: `${e.mes}-01`, min: `${e.mes}-01`, max: dias[dias.length - 1].iso });
   const campoIni = h('div', { class: 'field' }, h('label', { for: 'pd-ini', text: 'Primeiro dia de trabalho do mês (12x36)' }), ini);
+  const DIAS_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const folgas = DIAS_SEM.map((rot, i) => h('input', { type: 'checkbox', value: String(i) }));
+  const campoFolga = h('div', { class: 'field', id: 'pd-folgas' }, h('label', { text: 'Dias de folga na semana (escolha 2)' }),
+    h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap' }, DIAS_SEM.map((rot, i) => h('label', { class: 'chk' }, folgas[i], ' ' + rot))));
   const manter = h('input', { type: 'checkbox', id: 'pd-manter', checked: true });
   const todos = h('input', { type: 'checkbox', id: 'pd-todos' });
   const editaveis = linhasEscala().filter(podeEditarEsc);
-  const ajusta = () => { campoIni.classList.toggle('hidden', tipo.value !== '12x36'); };
+  const ajusta = () => { campoIni.classList.toggle('hidden', tipo.value !== '12x36'); campoFolga.classList.toggle('hidden', tipo.value !== '5x2'); };
   tipo.addEventListener('change', ajusta); ajusta();
   const dlg = modal({ titulo: `Padrão de escala · ${f.nome}`,
-    corpo: h('div', {}, h('div', { class: 'field' }, h('label', { for: 'pd-tipo', text: 'Padrão' }), tipo), campoIni,
+    corpo: h('div', {}, h('div', { class: 'field' }, h('label', { for: 'pd-tipo', text: 'Padrão' }), tipo), campoFolga, campoIni,
       h('label', { class: 'chk' }, manter, ' Não sobrescrever férias e afastamentos'),
       editaveis.length > 1 ? h('label', { class: 'chk' }, todos, ` Aplicar também às outras ${editaveis.length - 1} pessoas editáveis que aparecem na tela`) : null,
       h('p', { class: 'hint', text: 'O padrão é só um ponto de partida: depois você ajusta os dias com o pincel e clica em "Salvar escala".' })),
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', type: 'button', id: 'pd-aplicar', onclick: () => {
+      const diasFolga = folgas.filter(c => c.checked).map(c => Number(c.value));
+      if (tipo.value === '5x2' && diasFolga.length !== 2) return toast('Escolha exatamente 2 dias de folga na semana.', true);
       const alvo = todos.checked ? editaveis : [f];
       const base = ini.value ? new Date(ini.value + 'T00:00:00') : new Date(dias[0].iso + 'T00:00:00');
       alvo.forEach(p => dias.forEach(d => {
         const atual = codEsc(p.id, d.iso); if (manter.checked && (atual === 'FE' || atual === 'AF')) return;
         let cod = '';
-        if (tipo.value === '5x2') cod = d.dow >= 1 && d.dow <= 5 ? 'T' : 'F';
+        if (tipo.value === '5x2') cod = diasFolga.includes(d.dow) ? 'F' : 'T';
         else if (tipo.value === '12x36') { const diff = Math.round((new Date(d.iso + 'T00:00:00') - base) / 864e5); cod = ((diff % 2) + 2) % 2 === 0 ? 'T' : 'F'; }
         pintarEsc(p.id, d.iso, cod);
       }));
