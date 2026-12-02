@@ -5428,7 +5428,7 @@ function atualizarEscala(carregar) {
 function desenharEscala() {
   const e = S.escala, ed = pessoasEscala().some(podeEditarEsc), base = pessoasEscala();
   const unicos = k => [...new Set(base.map(f => f[k]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'pt-BR'));
-  const sel = (id, rot, k, lista) => h('select', { id, 'aria-label': rot, onchange: ev => { e[k] = ev.target.value; desenharGradeEscala(); } }, h('option', { value: '' }, rot), lista.map(v => h('option', { value: v, selected: e[k] === v }, v)));
+  const sel = (id, rot, k, lista) => { const s = h('select', { id, onchange: ev => { e[k] = ev.target.value; desenharGradeEscala(); } }, h('option', { value: '' }, 'Todos'), lista.map(v => h('option', { value: v }, v))); s.value = e[k] || ''; return h('div', { class: 'field' }, h('label', { for: id, text: rot }), s); };
   const nav = h('div', { class: 'mes-nav' },
     h('button', { class: 'btn sm', type: 'button', id: 'esc-mes-ant', 'aria-label': 'Mês anterior', onclick: () => trocarMesEscala(somaMes7(e.mes, -1)) }, '‹'),
     h('input', { type: 'month', id: 'esc-mes', value: e.mes, 'aria-label': 'Mês da escala', onchange: ev => trocarMesEscala(ev.target.value) }),
@@ -5447,11 +5447,14 @@ function desenharEscala() {
     h('button', { type: 'button', class: 'esc-pb', id: 'esc-p-limpar', style: '--cor:#94a3b8', 'aria-pressed': String(e.pincel === ''), onclick: () => { e.pincel = ''; atualizarPincel(); } }, 'Limpar dia')) : h('div', { class: 'esc-pincel' }, ...CODIGOS_ESCALA.map(x => h('span', { class: 'esc-leg', style: `--cor:${x.cor}` }, `${x.c} · ${x.nome}`)));
   ui.escPincel = pincel;
   ui.escGrade = h('div', { id: 'esc-grade' });
-  const filtros = h('div', { class: 'esc-filtros' },
-    h('input', { type: 'search', id: 'esc-busca', placeholder: 'Buscar por nome ou matrícula', 'aria-label': 'Buscar', value: e.busca, oninput: ev => { e.busca = ev.target.value; desenharGradeEscala(); } }),
-    unicos('subsetor').length > 1 ? sel('esc-f-sub', 'Todos os subsetores', 'sub', unicos('subsetor')) : null,
-    unicos('nivel').length > 1 ? sel('esc-f-niv', 'Todos os níveis', 'nivel', unicos('nivel')) : null,
-    unicos('regime').length > 1 ? sel('esc-f-reg', 'Todos os regimes', 'regime', unicos('regime')) : null);
+  const filtros = h('div', { class: 'card panel' },
+    h('div', { class: 'filters' },
+      h('div', { class: 'field' }, h('label', { for: 'esc-busca', text: 'Buscar' }),
+        h('input', { type: 'search', id: 'esc-busca', placeholder: 'Nome ou matrícula', autocomplete: 'off', value: e.busca, oninput: ev => { e.busca = ev.target.value; desenharGradeEscala(); } })),
+      unicos('subsetor').length > 1 ? sel('esc-f-sub', 'Subsetor', 'sub', unicos('subsetor')) : null,
+      unicos('nivel').length > 1 ? sel('esc-f-niv', 'Nível', 'nivel', unicos('nivel')) : null,
+      unicos('regime').length > 1 ? sel('esc-f-reg', 'Regime', 'regime', unicos('regime')) : null),
+    h('div', { class: 'filters-foot' }, h('button', { class: 'linkbtn', type: 'button', onclick: () => { Object.assign(e, { busca: '', sub: '', nivel: '', regime: '' }); desenharEscala(); } }, 'Limpar filtros')));
   subst(ui.escalaCorpo,
     e.indisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem a tabela da escala. Rode o arquivo atualizacao_12_escala_e_equipes.sql no Supabase (veja o LEIA-ME) e recarregue a página.' }) : null,
     h('div', { class: 'metas-barra' }, nav, acoes), filtros, pincel, ui.escGrade);
