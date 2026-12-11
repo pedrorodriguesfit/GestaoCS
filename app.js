@@ -732,12 +732,12 @@ function criarApiDemo() {
       const eu_ = admin(); const alvo = db.perfis.find(p => p.id === id); if (!alvo) throw new Error('Gestor não encontrado');
       if (alvo.id === eu_.id) throw new Error('Você não pode excluir o seu próprio perfil');
       if (alvo.papel === 'admin' && db.perfis.filter(p => p.papel === 'admin').length <= 1) throw new Error('Não é possível excluir o único administrador');
-      /* avisos criados por ele ficam pendentes e sem gestor, para um admin vincular a outro gestor */
+      /* os avisos NÃO mudam: status, datas e o nome de quem criou continuam como estavam (só o vínculo com o perfil some).
+         O gestor mostrado é sempre o atual do colaborador. */
       let nAvisos = 0, nLiderados = 0;
       db.avisos.forEach(a => {
-        const criado = a.criado_por === id, dele = a.gestor_id === id;
-        if (criado) { a.status = 'pendente'; a.motivo_recusa = null; a.decidido_por = null; a.decidido_em = null; a.criado_por = null; nAvisos++; }
-        if (criado || dele) a.gestor_id = null;
+        if (a.criado_por === id) { a.criado_por_nome = a.criado_por_nome || alvo.nome; a.criado_por = null; nAvisos++; }
+        if (a.gestor_id === id) a.gestor_id = null;
       });
       /* as pessoas lideradas ficam sem gestor */
       db.funcionarios.forEach(f => {
@@ -746,8 +746,8 @@ function criarApiDemo() {
       db.analises.forEach(a => { if (a.gestor_id === id) a.gestor_id = null; });
       db.perfis = db.perfis.filter(p => p.id !== id);
       db.convites = db.convites.filter(c => c.perfil_id !== id);
-      if (nAvisos || nLiderados) db.perfis.filter(p => p.papel === 'admin').forEach(ad => notificar(ad.id, 'gestor_removido', 'Perfil de gestor excluído', `O perfil de ${alvo.nome} foi excluído: ${nAvisos} ${nAvisos === 1 ? 'aviso ficou pendente' : 'avisos ficaram pendentes'} e ${nLiderados} ${nLiderados === 1 ? 'pessoa ficou sem gestor' : 'pessoas ficaram sem gestor'}. Vincule a um novo gestor.`, { avisos: nAvisos, liderados: nLiderados }));
-      salvar(); return wait({ avisos_pendentes: nAvisos, liderados_sem_gestor: nLiderados });
+      if (nLiderados) db.perfis.filter(p => p.papel === 'admin').forEach(ad => notificar(ad.id, 'gestor_removido', 'Perfil de gestor excluído', `O perfil de ${alvo.nome} foi excluído: ${nLiderados} ${nLiderados === 1 ? 'pessoa ficou sem gestor' : 'pessoas ficaram sem gestor'}. Vincule a um novo gestor. Os avisos criados por ele continuam como estavam.`, { avisos: nAvisos, liderados: nLiderados }));
+      salvar(); return wait({ avisos_mantidos: nAvisos, avisos_pendentes: 0, liderados_sem_gestor: nLiderados });
     },
     async editarGestor(id, d) {
       const eu_ = admin(); const p = db.perfis.find(x => x.id === id); if (!p) throw new Error('Gestor não encontrado');
@@ -1543,6 +1543,11 @@ const ehAdmin = () => !!S.perfil && S.perfil.papel === 'admin';
 const byNome = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR');
 const nomeGestor = id => { const p = S.perfis.find(x => x.id === id); return p ? p.nome : ''; };
 const pessoas = () => S.funcionarios.filter(f => !f.vaga);
+/* Gestor ATUAL do colaborador do aviso: acompanha quem lidera a pessoa hoje (se ela mudou de gestor, o aviso muda junto);
+   se a pessoa estiver sem gestor, cai no gestor gravado no aviso. */
+const gestorIdAviso = a => { const f = S.funcionarios.find(x => x.id === a.funcionario_id); return f && f.gestor_id != null ? f.gestor_id : (a.gestor_id ?? null); };
+/* Quem criou o aviso. O nome fica gravado no próprio aviso, então continua aparecendo mesmo se o perfil for excluído. */
+const autorAviso = a => { const n = a.criado_por_nome || '—'; return a.criado_por == null && a.criado_por_nome ? `${n} (perfil excluído)` : n; };
 const nomeExibicao = f => (f && (f.apelido || nomeEnxuto(f.nome))) || '';
 const meuTime = () => pessoas().filter(f => f.gestor_id === S.perfil.id);
 
@@ -2045,7 +2050,7 @@ function viewAvisos() {
 }
 
 function passaFiltroAviso(a, f) {
-  if (f.gestor) { if (f.gestor === 'none') { if (a.gestor_id != null) return false; } else if (String(a.gestor_id) !== f.gestor) return false; }
+  if (f.gestor) { if (f.gestor === 'none') { if (gestorIdAviso(a) != null) return false; } else if (String(gestorIdAviso(a)) !== f.gestor) return false; }
   if (f.func && !norm(a.funcionario_nome).includes(norm(f.func))) return false;
   if (f.setor && (a.setor || '') !== f.setor) return false;
   if (f.natureza && a.natureza !== f.natureza) return false;
@@ -2058,7 +2063,7 @@ function passaFiltroAviso(a, f) {
 
 function cardAviso(a, { decidir = false } = {}) {
   const cor = corNatureza(a.natureza);
-  const gestor = nomeGestor(a.gestor_id) || 'Sem gestor definido';
+  const gestor = nomeGestor(gestorIdAviso(a)) || 'Sem gestor definido';
   const unico = a.data_inicio === a.data_fim;
   const quando = unico ? `${diaSemana(a.data_inicio)}, ${fmtData(a.data_inicio)}` : `${fmtCurta(a.data_inicio)} a ${fmtData(a.data_fim)}`;
   const acoes = [];
@@ -2073,7 +2078,7 @@ function cardAviso(a, { decidir = false } = {}) {
     const nCom = S.avComentarios.filter(c => c.aviso_id === a.id).length, nAx = S.avAnexos.filter(x => x.aviso_id === a.id).length;
     acoes.push(h('button', { class: 'btn sm', 'data-acao': 'comentarios', title: 'Comentários e anexos deste aviso', onclick: () => abrirAviso(a.id) }, `Comentários${nCom ? ` (${nCom})` : ''}${nAx ? ` 📎${nAx}` : ''}`));
   }
-  if (ehAdmin() && a.gestor_id == null) acoes.push(h('button', { class: 'btn sm', 'data-acao': 'vincular-gestor', onclick: () => abrirVincularAviso(a) }, 'Vincular gestor'));
+  if (ehAdmin() && gestorIdAviso(a) == null) acoes.push(h('button', { class: 'btn sm', 'data-acao': 'vincular-gestor', onclick: () => abrirVincularAviso(a) }, 'Vincular gestor'));
   if (podeEditarAviso(a)) acoes.push(h('button', { class: 'btn sm', 'data-acao': 'editar', onclick: () => abrirFormAviso(a) }, 'Editar'));
   if (podeExcluirAviso(a)) acoes.push(h('button', { class: 'btn sm danger', 'data-acao': 'excluir', onclick: () => {
     if (!confirm(`Excluir o aviso de ${a.funcionario_nome} (${a.natureza}, ${quando})?`)) return;
@@ -2081,15 +2086,15 @@ function cardAviso(a, { decidir = false } = {}) {
   } }, 'Excluir'));
   return h('article', { class: 'aviso' + (a.status === 'pendente' ? ' pend' : ''), style: `--cor:${cor}`, 'data-id': a.id },
     h('div', { class: 'topo' }, h('h3', { text: a.funcionario_nome }), h('span', { class: 'tag', text: a.natureza })),
-    h('div', { class: 'meta' }, [a.setor, 'Gestor: ' + gestor].filter(Boolean).join(' · ')),
+    h('div', { class: 'meta' }, [a.setor, 'Gestor atual: ' + gestor].filter(Boolean).join(' · ')),
     h('div', { class: 'when' }, h('span', { text: quando }), unico ? null : h('small', { text: `${diasEntre(a.data_inicio, a.data_fim)} dias` }),
       h('span', { class: 'chip ' + (diaInteiro(a) ? 'dia-todo' : 'horario'), 'data-horario': diaInteiro(a) ? 'dia' : 'periodo', text: textoHorario(a) }),
       a.status !== 'aprovado' ? h('span', { class: 'chip ' + a.status, text: a.status === 'pendente' ? 'Aguardando aprovação' : 'Recusado' }) : null,
-      ehAdmin() && a.gestor_id == null && a.status === 'pendente' ? h('span', { class: 'chip recusado', 'data-sem-gestor': '1', text: 'Sem gestor' }) : null),
+      ehAdmin() && gestorIdAviso(a) == null && a.status === 'pendente' ? h('span', { class: 'chip recusado', 'data-sem-gestor': '1', text: 'Sem gestor' }) : null),
     a.observacao ? h('div', { class: 'obs', text: a.observacao }) : null,
     a.status === 'pendente' ? avisoSobreposicao(a) : null,
     a.status === 'recusado' && a.motivo_recusa ? h('div', { class: 'motivo', text: 'Motivo: ' + a.motivo_recusa }) : null,
-    h('div', { class: 'foot' }, h('span', { text: `Enviado por ${a.criado_por_nome || '—'} em ${fmtDataHora(a.criado_em)}` }), acoes.length ? h('span', { class: 'acoes' }, acoes) : null));
+    h('div', { class: 'foot' }, h('span', { 'data-criador': '1', text: `Criado por ${autorAviso(a)} em ${fmtDataHora(a.criado_em)}` }), acoes.length ? h('span', { class: 'acoes' }, acoes) : null));
 }
 function secao(titulo, n, cls = '') { return h('div', { class: 'section ' + cls }, h('h2', { text: titulo }), h('span', { class: 'count', text: n })); }
 
@@ -2216,8 +2221,8 @@ function nomeCurto(nome) { const p = String(nome).trim().split(/\s+/); return p.
 
 /* Avisos pendentes: mostra se há aprovados do mesmo time no mesmo período */
 function sobreposicoes(a) {
-  if (a.gestor_id == null) return [];
-  return S.avisos.filter(b => b.id !== a.id && b.status === 'aprovado' && b.gestor_id === a.gestor_id && b.data_inicio <= a.data_fim && b.data_fim >= a.data_inicio && horariosConflitam(a, b));
+  const g = gestorIdAviso(a); if (g == null) return [];
+  return S.avisos.filter(b => b.id !== a.id && b.status === 'aprovado' && gestorIdAviso(b) === g && b.data_inicio <= a.data_fim && b.data_fim >= a.data_inicio && horariosConflitam(a, b));
 }
 function avisoSobreposicao(a) {
   const lista = sobreposicoes(a); if (!lista.length) return null;
@@ -2227,7 +2232,7 @@ function avisoSobreposicao(a) {
 
 function avisosDoDia(base, iso) { return base.filter(a => a.data_inicio <= iso && a.data_fim >= iso); }
 function gruposDoMesmoTime(lista) {
-  const por = {}; lista.forEach(a => { if (a.gestor_id != null) (por[a.gestor_id] ||= []).push(a); });
+  const por = {}; lista.forEach(a => { const g = gestorIdAviso(a); if (g != null) (por[g] ||= []).push(a); });
   return Object.values(por).filter(g => g.length >= 2 && g.some((x, i) => g.some((y, j) => j > i && horariosConflitam(x, y))));
 }
 function baseCalendario() {
@@ -2292,7 +2297,7 @@ function conteudoDia(iso) {
   const topo = [];
   if (lista.length) topo.push(resumoDoDia(lista));
   if (lista.length >= 2) topo.push(h('div', { class: 'dia-aviso multi', id: 'dia-multi', text: `${lista.length} avisos neste dia.` }));
-  grupos.forEach(g => topo.push(h('div', { class: 'dia-aviso time', 'data-time': '1', text: `Sobreposição no time de ${nomeGestor(g[0].gestor_id) || 'gestor não definido'}: ${g.map(a => a.funcionario_nome).join(', ')}.` })));
+  grupos.forEach(g => topo.push(h('div', { class: 'dia-aviso time', 'data-time': '1', text: `Sobreposição no time de ${nomeGestor(gestorIdAviso(g[0])) || 'gestor não definido'}: ${g.map(a => a.funcionario_nome).join(', ')}.` })));
   if (!lista.length) return h('div', { class: 'empty', text: 'Nenhum aviso neste dia.' });
   return h('div', {}, topo, h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:10px' }, lista.map(a => cardAviso(a, { decidir: ehAdmin() && a.status === 'pendente' }))));
 }
@@ -2395,8 +2400,8 @@ function desenharAviso() {
       h('div', { class: 'det-tags' }, h('span', { class: 'tag', text: a.natureza }),
         a.status !== 'aprovado' ? h('span', { class: 'chip ' + a.status, text: a.status === 'pendente' ? 'Aguardando aprovação' : 'Recusado' }) : null),
       h('h3', { class: 'det-titulo', text: a.funcionario_nome }),
-      h('div', { class: 'meta', text: [quando, textoHorario(a), a.setor, 'Gestor: ' + (nomeGestor(a.gestor_id) || 'Sem gestor definido')].filter(Boolean).join(' · ') }),
-      h('div', { class: 'meta', text: `Enviado por ${a.criado_por_nome || '—'} em ${fmtDataHora(a.criado_em)}` })),
+      h('div', { class: 'meta', text: [quando, textoHorario(a), a.setor, 'Gestor atual: ' + (nomeGestor(gestorIdAviso(a)) || 'Sem gestor definido')].filter(Boolean).join(' · ') }),
+      h('div', { class: 'meta', text: `Criado por ${autorAviso(a)} em ${fmtDataHora(a.criado_em)}` })),
     a.observacao ? h('div', { class: 'obs det-desc', text: a.observacao }) : null,
     h('h4', { class: 'det-sub', text: `Anexos do aviso (${anexosA.length})` }),
     anexosA.length ? h('ul', { class: 'anexos' }, anexosA.map(x => linhaAnexoGen(x, opcoesAnexo))) : h('div', { class: 'hint', text: 'Nenhum arquivo anexado ao aviso.' }));
@@ -4044,12 +4049,12 @@ function painelGestores() {
         !p.user_id ? h('button', { class: 'btn sm', 'data-acao': 'novo-codigo', onclick: async () => { let cod; const ok = await acao(async () => { cod = await api.novoCodigo(p.id); }); if (ok) { S.ultimoConvite = { nome: p.nome, email: p.email, codigo: cod, reativado: false }; desenharAdmin(); } } }, 'Novo código') : null,
         h('button', { class: 'btn sm', 'data-acao': 'editar-gestor', onclick: () => abrirEditarGestor(p) }, 'Editar'),
         h('button', { class: 'btn sm danger', 'data-acao': 'excluir-gestor', disabled: eu, title: eu ? 'Você não pode excluir o seu próprio perfil' : '', onclick: async () => {
-          if (!confirm(`Excluir o perfil de ${p.nome}? Ele perde o acesso ao site.\n\n• Os avisos criados por ele ficam pendentes, para você vincular a outro gestor.\n• As pessoas lideradas por ele ficam sem gestor, para você vincular a um novo.`)) return;
+          if (!confirm(`Excluir o perfil de ${p.nome}? Ele perde o acesso ao site.\n\n• Os avisos criados por ele continuam exatamente como estão (aprovados seguem aprovados), com o nome dele como criador.\n• As pessoas lideradas por ele ficam sem gestor, para você vincular a um novo.`)) return;
           let res = {};
           const ok = await adminAcao(async () => { res = (await api.excluirGestor(p.id)) || {}; }, null);
           if (!ok) return;
-          const na = res.avisos_pendentes || 0, nl = res.liderados_sem_gestor || 0;
-          toast('Perfil excluído.' + (na ? ` ${plural(na, 'aviso ficou pendente', 'avisos ficaram pendentes')} (vincule a outro gestor no Quadro de avisos).` : '') + (nl ? ` ${plural(nl, 'pessoa ficou sem gestor', 'pessoas ficaram sem gestor')} (vincule em Colaboradores).` : ''));
+          const nl = res.liderados_sem_gestor || 0;
+          toast('Perfil excluído. Os avisos criados por ele foram mantidos.' + (nl ? ` ${plural(nl, 'pessoa ficou sem gestor', 'pessoas ficaram sem gestor')} (vincule em Colaboradores).` : ''));
           try { await recarregar(); } catch { /* ok */ } atualizarBadge();
         } }, 'Excluir'))));
   });
