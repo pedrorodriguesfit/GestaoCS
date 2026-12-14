@@ -996,3 +996,39 @@ html[data-tema="escuro"] .org li:only-child::before,html[data-tema="escuro"] .or
 .esc-tab tfoot td{position:sticky;bottom:0;background:var(--card);font-weight:700;border-top:2px solid var(--line)}
 .esc-tab tfoot .esc-nome{z-index:4}
 .chk{display:flex;gap:8px;align-items:center;margin:8px 0}
+
+/* ===== Administração: lista de pessoas (v2026.12.14) ===== */
+dialog.admin-dlg{max-width:min(1240px,97vw)}
+.pessoas-filtros{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:0 0 10px}
+.pessoas-filtros .field{margin:0;min-width:200px}
+.pessoas-wrap{overflow:visible;max-width:100%}
+.pessoas-tab{width:100%;table-layout:auto}
+.pessoas-tab th{position:sticky;top:0;background:var(--card);z-index:2}
+.pessoas-tab td{vertical-align:middle}
+.pessoas-tab .col-lote{width:44px;text-align:center}
+.pessoa-nome{font-weight:700}
+.pessoa-email{display:block;color:var(--muted);word-break:break-all}
+.acoes-pessoa{display:flex;flex-wrap:wrap;gap:6px;min-width:230px}
+.acoes-pessoa .btn{white-space:nowrap}
+.tm-como{margin-top:16px}
+.tm-como ol{margin:8px 0 0 20px;line-height:1.6}
+.meta-line{margin:8px 0;font-weight:600}
+@media (max-width:900px){
+  .pessoas-tab thead{display:none}
+  .pessoas-tab,.pessoas-tab tbody,.pessoas-tab tr,.pessoas-tab td{display:block;width:100%}
+  .pessoas-tab tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:8px 10px;background:var(--card)}
+  .pessoas-tab td{border:0;padding:4px 0;text-align:left}
+  .pessoas-tab td[data-rot]::before{content:attr(data-rot) ": ";font-weight:700;color:var(--muted)}
+  .pessoas-tab .col-lote{width:auto;text-align:left}
+  .acoes-pessoa{min-width:0}
+}
+html[data-tema="escuro"] .pessoas-tab th{background:#27251c}
+html[data-tema="escuro"] .pessoas-tab tr{background:#27251c}
+
+/* ===== CS Comunica: quem leu ===== */
+.leituras{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.leituras-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.leituras-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.leituras-lista{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}
+.leituras-lista li{padding:4px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.leituras-grid{grid-template-columns:1fr}}
