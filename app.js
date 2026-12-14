@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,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'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.12.02-b';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.14-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -107,6 +107,8 @@ function erroAmigavel(e) {
   if (/dia_inteiro|hora_inicio|hora_fim/i.test(m) && !/avisos_horario_ck/.test(m)) return 'O banco de dados ainda não tem as colunas de horário do aviso. Rode o arquivo atualizacao_08_demandas_notificacoes.sql no Supabase e recarregue a página.';
   if (/avisos_horario_ck/.test(m)) return 'Informe a hora inicial e a final (a final precisa ser depois da inicial) ou marque "Dia inteiro".';
   if (/duplicate key|unique constraint/i.test(m)) return 'Essa opção já existe.';
+  if (/(teams_config|convites_enviar_teams|comunicado_leituras|marcar_comunicado_lido|teams_testar)/i.test(m) && /function|schema cache|does not exist|relation/i.test(m)) return 'O banco de dados ainda não tem a atualização do Teams e do CS Comunica. Rode o arquivo atualizacao_13_teams_leituras_colaborador.sql no Supabase e recarregue a página.';
+  if (/'nivel' column of 'comunicados'|comunicados\.nivel/i.test(m)) return 'O banco de dados ainda não tem o campo Nível nos tópicos. Rode o arquivo atualizacao_13_teams_leituras_colaborador.sql no Supabase e recarregue a página.';
   if (/Could not find the .* column|column .* does not exist/i.test(m)) return 'O banco de dados ainda não tem as colunas novas. Rode a atualização do Supabase indicada no README (atualizacao_05_colaboradores.sql) e recarregue a página.';
   if (/exceeded the maximum allowed size|payload too large|entity too large/i.test(m)) return 'O arquivo é maior que 10 MB.';
   if (/Bucket not found/i.test(m)) return 'O espaço de arquivos ainda não foi criado. Rode no Supabase o arquivo atualizacao_07_gerencia.sql (Gerência & Coordenação) ou atualizacao_08_demandas_notificacoes.sql (Gestão de Demandas) e recarregue a página.';
@@ -306,6 +308,8 @@ function criarApiDemo() {
     const sup = (db.papeis || []).find(r => r.chave === 'supervisor');
     if (sup) ['escala.acesso', 'escala.editar'].forEach(k => { if (!(k in sup.permissoes)) sup.permissoes[k] = true; });
     const col = (db.papeis || []).find(r => r.chave === 'colaborador'); if (col && !('escala.acesso' in col.permissoes)) col.permissoes['escala.acesso'] = true;
+    if (col && !('org.acesso' in col.permissoes)) { col.permissoes['org.acesso'] = true; col.permissoes['org.editar'] = false; }
+    if (!db.comLeituras) db.comLeituras = [];
     const ana = db.perfis.find(p => p.id === 2), bru = db.perfis.find(p => p.id === 3);
     if (ana && !('subsetor' in ana)) { ana.subsetor = 'Atendimento N1'; ana.nivel = 'N1'; }
     if (bru && !('subsetor' in bru)) { bru.subsetor = 'Atendimento N3'; bru.nivel = 'N3'; }
@@ -430,7 +434,7 @@ function criarApiDemo() {
   }
 
   /* regras de visibilidade e validação da atualização 11 (iguais às do banco) */
-  const audienciaComDemo = c => db.funcionarios.filter(f => !f.vaga && (c.alcance === 'todos' || (c.alcance === 'subsetor' && f.subsetor === c.subsetor) || (c.alcance === 'time' && f.gestor_id === c.criado_por))).map(f => f.id);
+  const audienciaComDemo = c => db.funcionarios.filter(f => !f.vaga && (c.alcance === 'todos' || (c.alcance === 'subsetor' && f.subsetor === c.subsetor && (!c.nivel || f.nivel === c.nivel)) || (c.alcance === 'time' && f.gestor_id === c.criado_por))).map(f => f.id);
   const perfilVeComDemo = (p, c) => p.papel === 'admin' || c.criado_por === p.id || audienciaComDemo(c).includes(p.funcionario_id) || db.funcionarios.some(f => f.gestor_id === p.id && audienciaComDemo(c).includes(f.id));
   const veComDemo = (p, c) => permD(p, 'comunicados.acesso') && perfilVeComDemo(p, c);
   const podeVerFDemo = (p, fid) => p.papel === 'admin' || fid === p.funcionario_id || (db.funcionarios.find(f => f.id === fid) || {}).gestor_id === p.id;
@@ -940,7 +944,7 @@ function criarApiDemo() {
     },
     async removerFoto(funcionario_id) { const f = db.funcionarios.find(x => x.id === funcionario_id); if (f) f.foto_path = null; delete db.fotos[funcionario_id]; salvar(); },
     async urlsFotos(caminhos) { const m = {}; caminhos.forEach(c => { const id = (c.match(/^demo\/foto\/(\d+)\//) || [])[1]; if (id && db.fotos[id]) m[c] = db.fotos[id]; }); return m; },
-    /* ----- ATUALIZAÇÃO 11: Comunicação e Alinhamentos, Metas e indicadores, convites em lote (demo) ----- */
+    /* ----- ATUALIZAÇÃO 11: CS Comunica, Metas e indicadores, convites em lote (demo) ----- */
     async carregarV11() {
       const p = exigir();
       const comunicados = db.comunicados.filter(c => veComDemo(p, c)), ids = new Set(comunicados.map(c => c.id));
@@ -954,11 +958,11 @@ function criarApiDemo() {
       validarComDemo(d);
       const adm = p.papel === 'admin', id = ++db.seq.com, agora = new Date().toISOString();
       const c = { id, titulo: d.titulo.trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : d.vigencia_inicio, vigencia_fim: d.fixo ? null : d.vigencia_fim,
-        alcance: adm ? (d.alcance === 'subsetor' ? 'subsetor' : 'todos') : 'time', subsetor: adm && d.alcance === 'subsetor' ? d.subsetor : null, criado_por: p.id, criado_por_nome: p.nome, criado_em: agora, atualizado_em: agora };
+        alcance: adm ? (d.alcance === 'subsetor' ? 'subsetor' : 'todos') : 'time', subsetor: adm && d.alcance === 'subsetor' ? d.subsetor : null, nivel: adm && d.alcance === 'subsetor' ? (d.nivel || null) : null, criado_por: p.id, criado_por_nome: p.nome, criado_em: agora, atualizado_em: agora };
       if (c.alcance === 'subsetor' && !c.subsetor) throw new Error('Escolha o subsetor do tópico');
       db.comunicados.push(c);
       const aud = new Set(audienciaComDemo(c));
-      db.perfis.forEach(pf => { if (pf.id !== p.id && aud.has(pf.funcionario_id)) notificar(pf.id, 'comunicado_novo', 'Novo tópico em Comunicação e Alinhamentos', `${p.nome} publicou "${c.titulo}" (${c.natureza}).`, { comunicado_id: id }); });
+      db.perfis.forEach(pf => { if (pf.id !== p.id && aud.has(pf.funcionario_id)) notificar(pf.id, 'comunicado_novo', 'Novo tópico em CS Comunica', `${p.nome} publicou "${c.titulo}" (${c.natureza}).`, { comunicado_id: id }); });
       salvar(); const falhas = (arquivos && arquivos.length) ? await anexarGenDemo('comAnexos', { comunicado_id: id, comentario_id: null }, 'coma', arquivos, p) : [];
       return wait({ id, falhas });
     },
@@ -966,12 +970,12 @@ function criarApiDemo() {
       const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Você não tem permissão para esta ação.');
       validarComDemo(d); const adm = p.papel === 'admin';
       Object.assign(c, { titulo: d.titulo.trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : d.vigencia_inicio, vigencia_fim: d.fixo ? null : d.vigencia_fim, atualizado_em: new Date().toISOString() });
-      if (adm) { c.alcance = d.alcance === 'subsetor' ? 'subsetor' : 'todos'; c.subsetor = c.alcance === 'subsetor' ? d.subsetor : null; if (c.alcance === 'subsetor' && !c.subsetor) throw new Error('Escolha o subsetor do tópico'); }
+      if (adm) { c.alcance = d.alcance === 'subsetor' ? 'subsetor' : 'todos'; c.subsetor = c.alcance === 'subsetor' ? d.subsetor : null; c.nivel = c.alcance === 'subsetor' ? (d.nivel || null) : null; if (c.alcance === 'subsetor' && !c.subsetor) throw new Error('Escolha o subsetor do tópico'); }
       salvar(); return wait();
     },
     async excluirComunicado(id) {
       const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Você não tem permissão para esta ação.');
-      db.comAnexos = db.comAnexos.filter(a => a.comunicado_id !== id); db.comComentarios = db.comComentarios.filter(k => k.comunicado_id !== id); db.comunicados = db.comunicados.filter(x => x.id !== id); salvar(); return wait();
+      db.comAnexos = db.comAnexos.filter(a => a.comunicado_id !== id); db.comComentarios = db.comComentarios.filter(k => k.comunicado_id !== id); db.comLeituras = (db.comLeituras || []).filter(l => l.comunicado_id !== id); db.comunicados = db.comunicados.filter(x => x.id !== id); salvar(); return wait();
     },
     async pessoasComunicado(id) {
       const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !veComDemo(p, c)) return [];
@@ -1033,9 +1037,26 @@ function criarApiDemo() {
         if (pf) notificar(pf.id, 'meta_resultado', `Seus resultados de ${rotuloMes(mes)} foram registrados`, txt.join(' · '), { mes: mes.slice(0, 7), funcionario_id: Number(fid) }); });
       salvar(); return wait(n);
     },
-    async emailStatus() { admin(); return { ativo: false, configurado: false, site_url: '', ultimos: [], demo: true }; },
-    async emailSalvar() { throw new Error('O envio de e-mails só funciona com o Supabase conectado (veja o README).'); },
-    async emailTestar() { throw new Error('O envio de e-mails só funciona com o Supabase conectado (veja o README).'); },
+    async teamsStatus() { admin(); return { ativo: false, configurado: false, site_url: '', ultimos: [], demo: true }; },
+    async teamsSalvar() { throw new Error('O envio pelo Teams só funciona com o Supabase conectado (veja o README).'); },
+    async teamsTestar() { throw new Error('O envio pelo Teams só funciona com o Supabase conectado (veja o README).'); },
+    async marcarComunicadoLido(id) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c || !veComDemo(p, c)) return wait();
+      if (!db.comLeituras) db.comLeituras = [];
+      if (!db.comLeituras.some(l => l.comunicado_id === id && l.perfil_id === p.id)) { db.comLeituras.push({ comunicado_id: id, perfil_id: p.id, lida_em: new Date().toISOString() }); salvar(); }
+      return wait();
+    },
+    async leiturasComunicado(id) {
+      const p = exigir(), c = db.comunicados.find(x => x.id === id); if (!c) return wait([]);
+      if (!(p.papel === 'admin' || c.criado_por === p.id)) throw new Error('Somente o administrador ou o autor do tópico vê quem leu');
+      const aud = new Set(audienciaComDemo(c)), lei = db.comLeituras || [];
+      const lista = db.perfis.filter(pf => pf.id !== c.criado_por && pf.papel !== 'admin' && (c.alcance === 'todos' || aud.has(pf.funcionario_id))).map(pf => {
+        const f = db.funcionarios.find(x => x.id === pf.funcionario_id) || {}, l = lei.find(x => x.comunicado_id === id && x.perfil_id === pf.id);
+        return { perfil_id: pf.id, nome: pf.nome, papel: pf.papel, subsetor: f.subsetor || null, nivel: f.nivel || null, acessou: !!pf.user_id, lida_em: l ? l.lida_em : null };
+      });
+      lista.sort((a, b) => (a.lida_em ? 0 : 1) - (b.lida_em ? 0 : 1) || String(a.lida_em || '').localeCompare(String(b.lida_em || '')) || a.nome.localeCompare(b.nome, 'pt-BR'));
+      return wait(clone(lista));
+    },
     async convitesLote(ids) {
       admin(); const out = [];
       ids.forEach(id => { const p = db.perfis.find(x => x.id === id); if (!p) return;
@@ -1160,7 +1181,7 @@ function criarApiSupabase(sb) {
   const cfgCom = (comunicado_id, comentario_id) => ({ bucket: 'comunicados-anexos', pasta: 'com', id: comunicado_id, tabela: 'comunicado_anexos', campos: { comunicado_id, comentario_id } });
   const registroComunicado = (d, edicao) => {
     const r = { titulo: String(d.titulo || '').trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : (d.vigencia_inicio || null), vigencia_fim: d.fixo ? null : (d.vigencia_fim || null) };
-    if (d.alcance) { r.alcance = d.alcance; r.subsetor = d.alcance === 'subsetor' ? (d.subsetor || null) : null; }
+    if (d.alcance) { r.alcance = d.alcance; r.subsetor = d.alcance === 'subsetor' ? (d.subsetor || null) : null; if (d.nivel || d.limparNivel) r.nivel = d.nivel || null; }
     return r;
   };
   const COL_PERFIL = 'id,user_id,email,nome,papel,funcionario_id';
@@ -1449,7 +1470,7 @@ function criarApiSupabase(sb) {
       const r = await sb.storage.from('fotos-colaboradores').createSignedUrls(caminhos, 3600); if (r.error) throw r.error;
       const m = {}; (r.data || []).forEach(x => { if (x.signedUrl && x.path) m[x.path] = x.signedUrl; }); return m;
     },
-    /* ----- ATUALIZAÇÃO 11: Comunicação e Alinhamentos, Metas e indicadores, e-mail e convites em lote ----- */
+    /* ----- ATUALIZAÇÃO 11: CS Comunica, Metas e indicadores, e-mail e convites em lote ----- */
     async carregarV11() {
       const vazio = { comunicados: [], comComentarios: [], comAnexos: [], metaPlanos: [], metaInd: [], metaFaixas: [], metaRes: [] };
       try {
@@ -1494,10 +1515,16 @@ function criarApiSupabase(sb) {
     async salvarMetaPlano(d) { return ok(await sb.rpc('salvar_meta_plano', { p: d })); },
     async excluirMetaPlano(id) { await removido(sb.from('meta_planos').delete().eq('id', id)); },
     async salvarResultados(itens) { return ok(await sb.rpc('salvar_resultados', { p_itens: itens })); },
-    async emailStatus() { return ok(await sb.rpc('email_config_status')); },
-    async emailSalvar(url, ativo, site) { ok(await sb.rpc('email_config_salvar', { p_url: url, p_ativo: !!ativo, p_site: site || '' })); },
-    async emailTestar() { return ok(await sb.rpc('email_testar')); },
-    async convitesLote(ids, site, enviar) { return ok(await sb.rpc('convites_gerar_lote', { p_perfil_ids: ids, p_site: site || '', p_enviar: !!enviar })) || []; },
+    async teamsStatus() { return ok(await sb.rpc('teams_config_status')); },
+    async teamsSalvar(url, ativo, site) { ok(await sb.rpc('teams_config_salvar', { p_url: url, p_ativo: !!ativo, p_site: site || '' })); },
+    async teamsTestar() { return ok(await sb.rpc('teams_testar')); },
+    /* enviar = true: gera o código novo e manda pelo Teams · enviar = false: só gera o código (para copiar e enviar à mão) */
+    async convitesLote(ids, site, enviar) {
+      const r = enviar ? await sb.rpc('convites_enviar_teams', { p_perfil_ids: ids, p_site: site || '' }) : await sb.rpc('convites_gerar_lote', { p_perfil_ids: ids, p_site: site || '', p_enviar: false });
+      return ok(r) || [];
+    },
+    async marcarComunicadoLido(id) { try { await sb.rpc('marcar_comunicado_lido', { p_id: id }); } catch { /* a leitura não é essencial */ } },
+    async leiturasComunicado(id) { return ok(await sb.rpc('comunicado_leituras_status', { p_id: id })) || []; },
     /* ----- ATUALIZAÇÃO 12: equipes dos supervisores e escala de trabalho ----- */
     async definirEquipeGestor(perfil_id, sub, niv) { return ok(await sb.rpc('definir_equipe_gestor', { p_perfil_id: perfil_id, p_subsetor: sub, p_nivel: niv })) || {}; },
     async atribuirLiderados(itens) { return ok(await sb.rpc('atribuir_liderados', { p_itens: itens })); },
@@ -1701,6 +1728,15 @@ function renderSemAcesso() {
 
 /* ================= entrada e saída ================= */
 let timer = null;
+/* o botão das mensagens do Teams abre o site em  ...#notificacoes  */
+function abaDoLink() {
+  try {
+    const h0 = String(location.hash || '').replace(/^#/, '').toLowerCase();
+    if (h0 !== 'notificacoes') return null;
+    history.replaceState(null, '', location.pathname + location.search);
+    return 'notificacoes';
+  } catch { return null; }
+}
 async function entrarNoApp() {
   subst($('#app'), centro(h('span', { class: 'spinner' }), ' Carregando...'));
   try { S.perfil = await api.meuPerfil(); }
@@ -1708,7 +1744,7 @@ async function entrarNoApp() {
   if (!S.perfil) { renderSemAcesso(); return; }
   try { await recarregar(); }
   catch (e) { subst($('#app'), centro(h('h2', { text: 'Erro ao carregar os dados' }), h('p', { text: erroAmigavel(e) }), h('button', { class: 'btn', onclick: () => entrarNoApp() }, 'Tentar de novo'))); return; }
-  S.aba = 'avisos'; render();
+  S.aba = abaDoLink() || 'avisos'; render();
   if (naoLidas()) toast(naoLidas() === 1 ? 'Você tem 1 notificação não lida.' : `Você tem ${naoLidas()} notificações não lidas.`);
   clearInterval(timer); timer = setInterval(silencioso, POLL_MS);
 }
@@ -1787,7 +1823,7 @@ const PERMS_SUPERVISOR = {
 const PAPEIS_PADRAO = [
   { id: -1, chave: 'admin', nome: 'Administrador', sistema: true, permissoes: {} },
   { id: -2, chave: 'supervisor', nome: 'Supervisor', sistema: true, permissoes: PERMS_SUPERVISOR },
-  { id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true } }
+  { id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false } }
 ];
 /* Catálogo mostrado na tela "Perfis e permissões". tipo "bool" = liga/desliga; "escopo" = lista de níveis. */
 const MODULOS_PERM = [
@@ -1800,7 +1836,7 @@ const MODULOS_PERM = [
     { k: 'analises.ver', t: 'Quais registros enxerga', tipo: 'escopo', opcoes: [['proprio', 'Só os que ela mesma registrou'], ['todos', 'Todos os registros']] },
     { k: 'analises.excluir', t: 'Excluir registros', tipo: 'bool' }] },
   { id: 'mapa', nome: 'Mapa de lugares', itens: [{ k: 'mapa.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true }] },
-  { id: 'comunicados', nome: 'Comunicação e Alinhamentos', itens: [
+  { id: 'comunicados', nome: 'CS Comunica', itens: [
     { k: 'comunicados.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
     { k: 'comunicados.criar', t: 'Criar tópicos (visíveis aos próprios liderados)', tipo: 'bool' }] },
   { id: 'metas', nome: 'Metas e indicadores', itens: [{ k: 'metas.acesso', t: 'Acessar a aba (consulta: vê só o que é seu e do seu time)', tipo: 'bool', acesso: true }] },
@@ -1897,7 +1933,7 @@ const ABAS = [
   { id: 'avisos', rot: 'Quadro de avisos (Gestão)', ic: 'avisos', ok: () => pode('avisos.acesso') },
   { id: 'analises', rot: 'Análise de atendimentos', ic: 'analises', ok: () => pode('analises.acesso') },
   { id: 'mapa', rot: 'Mapa de lugares', ic: 'mapa', ok: () => pode('mapa.acesso') },
-  { id: 'comunicados', rot: 'Comunicação e Alinhamentos', ic: 'comunicados', ok: () => pode('comunicados.acesso') },
+  { id: 'comunicados', rot: 'CS Comunica', ic: 'comunicados', ok: () => pode('comunicados.acesso') },
   { id: 'metas', rot: 'Metas e indicadores', ic: 'metas', ok: () => pode('metas.acesso') },
   { id: 'escala', rot: 'Escala de trabalho', ic: 'escala', ok: () => pode('escala.acesso') },
   { id: 'org', rot: 'Colaboradores e Organização', ic: 'org', ok: () => pode('org.acesso') },
@@ -3508,6 +3544,7 @@ const TIPOS_NOTIF = {
   mencao_pdi: { cor: '#be185d', glifo: '@', aba: 'pdi' },
   comentario_pdi: { cor: '#0369a1', glifo: '✎', aba: 'pdi' }
 };
+const rotuloNotif = t => String(t || '').replace(/Comunicação e Alinhamentos/g, 'CS Comunica');
 const naoLidas = () => S.notifs.filter(n => !n.lida).length;
 const maiorNotifId = () => S.notifs.reduce((m, n) => Math.max(m, n.id), 0);
 const rotuloLugarSeguro = id => lugarValido(id) ? rotuloLugar(id) : String(id || '');
@@ -3517,7 +3554,7 @@ function textoNotif(n) {
     if (d.acao === 'novo') return `Seu lugar no mapa agora é ${rotuloLugarSeguro(d.lugar)}${d.de ? ` (antes: ${rotuloLugarSeguro(d.de)})` : ''}.`;
     return `Você deixou o seu lugar no mapa (${rotuloLugarSeguro(d.lugar)}).`;
   }
-  return n.mensagem || '';
+  return rotuloNotif(n.mensagem || '');
 }
 function avisarNovasNotificacoes(maiorAntes) {
   const novas = S.notifs.filter(n => !n.lida && n.id > maiorAntes).length;
@@ -3556,7 +3593,7 @@ function itemNotif(n) {
   return h('article', { class: 'notif' + (n.lida ? '' : ' nova'), style: `--cor:${t.cor}`, 'data-id': n.id, 'data-tipo': n.tipo },
     h('span', { class: 'notif-ic', 'aria-hidden': 'true', text: t.glifo }),
     h('div', { class: 'notif-corpo' },
-      h('div', { class: 'notif-tit', text: n.titulo }),
+      h('div', { class: 'notif-tit', text: rotuloNotif(n.titulo) }),
       h('div', { class: 'notif-msg', text: textoNotif(n) }),
       h('small', { class: 'notif-quando', text: fmtDH(n.criada_em) })),
     h('div', { class: 'acoes' },
@@ -3992,15 +4029,15 @@ let dlgAdmin = null, corpoAdmin = null;
 function abrirAdmin(aba) {
   if (aba) S.painelAdmin = aba;
   corpoAdmin = h('div');
-  dlgAdmin = modal({ titulo: 'Administração', corpo: corpoAdmin, largo: true });
-  dlgAdmin.addEventListener('close', () => { S.emailStatus = null; S.loteResultado = null; dlgAdmin = null; corpoAdmin = null; S.ultimoConvite = null; render(); });
+  dlgAdmin = modal({ titulo: 'Administração', corpo: corpoAdmin, largo: true }); dlgAdmin.classList.add('admin-dlg');
+  dlgAdmin.addEventListener('close', () => { S.teamsStatus = null; S.loteResultado = null; dlgAdmin = null; corpoAdmin = null; S.ultimoConvite = null; render(); });
   desenharAdmin();
 }
 function desenharAdmin() {
   if (!corpoAdmin) return;
   const sub = (id, rot) => h('button', { class: 'subtab', role: 'tab', id: 'sub-' + id, 'aria-selected': String(S.painelAdmin === id), onclick: () => { S.painelAdmin = id; desenharAdmin(); } }, rot);
-  subst(corpoAdmin, h('div', { class: 'subtabs', role: 'tablist' }, sub('gestores', 'Acessos'), sub('perfis', 'Perfis de acesso'), sub('naturezas', 'Natureza dos avisos'), sub('email', 'E-mail das notificações')),
-    S.painelAdmin === 'email' ? painelEmail() : S.painelAdmin === 'naturezas' ? painelNaturezas() : S.painelAdmin === 'perfis' ? painelPerfis() : painelGestores());
+  subst(corpoAdmin, h('div', { class: 'subtabs', role: 'tablist' }, sub('gestores', 'Acessos'), sub('perfis', 'Perfis de acesso'), sub('naturezas', 'Natureza dos avisos'), sub('teams', 'Teams (códigos e notificações)')),
+    S.painelAdmin === 'teams' ? painelTeams() : S.painelAdmin === 'naturezas' ? painelNaturezas() : S.painelAdmin === 'perfis' ? painelPerfis() : painelGestores());
 }
 async function adminAcao(fn, msg) { const ok = await acao(fn, msg); if (ok) { await recarregar(); desenharAdmin(); } return ok; }
 
@@ -4036,19 +4073,30 @@ function painelGestores() {
     eqC.el,
     h('div', { class: 'right' }, h('button', { class: 'btn primary', type: 'submit', id: 'g-criar' }, 'Criar acesso')));
 
+  const ft = S.adminFiltro || (S.adminFiltro = { busca: '', sit: '' });
+  const enviarUm = async p => {
+    let itens = [];
+    if (!await acao(async () => { itens = await api.convitesLote([p.id], location.origin + location.pathname, true); }, null)) return;
+    const i = itens[0] || {};
+    S.loteResultado = { itens, enviar: true }; await recarregar(); desenharAdmin();
+    const box = corpoAdmin && corpoAdmin.querySelector('#lote-resultado'); if (box && box.scrollIntoView) box.scrollIntoView({ block: 'nearest' });
+    if (i.enviado) toast(`Código enviado para ${p.nome} pelo Teams.`);
+    else toast(`Código gerado para ${p.nome}, mas o Teams não enviou. Copie a mensagem no quadro verde.`, true);
+  };
   const linhas = S.perfis.slice().sort(byNome).map(p => {
-    const eu = p.id === S.perfil.id;
-    return h('tr', { 'data-perfil': p.id },
-      h('td', { class: 'c' }, h('input', { type: 'checkbox', class: 'lote-chk', 'data-chk': p.id, checked: S.selLote.has(p.id), 'aria-label': `Selecionar ${p.nome} para enviar o código`, onchange: e => { if (e.target.checked) S.selLote.add(p.id); else S.selLote.delete(p.id); atualizarLoteBtn(); } })),
-      h('td', {}, p.nome, eu ? h('span', { class: 'pill', style: 'margin-left:6px', text: 'você' }) : null), h('td', { text: p.email }),
-      h('td', { text: nomePapel(p.papel) }),
-      h('td', {}, p.user_id ? h('span', { class: 'chip aprovado', text: 'Ativo' }) : h('span', { class: 'chip pendente', text: 'Aguardando primeiro acesso' })),
-      h('td', {}, celulaEquipe(p)),
-      h('td', { text: pessoas().filter(f => f.gestor_id === p.id).length }),
-      h('td', {}, h('span', { class: 'acoes', style: 'display:flex;gap:6px;flex-wrap:wrap' },
-        !p.user_id ? h('button', { class: 'btn sm', 'data-acao': 'novo-codigo', onclick: async () => { let cod; const ok = await acao(async () => { cod = await api.novoCodigo(p.id); }); if (ok) { S.ultimoConvite = { nome: p.nome, email: p.email, codigo: cod, reativado: false }; desenharAdmin(); } } }, 'Novo código') : null,
-        h('button', { class: 'btn sm', 'data-acao': 'editar-gestor', onclick: () => abrirEditarGestor(p) }, 'Editar'),
-        h('button', { class: 'btn sm danger', 'data-acao': 'excluir-gestor', disabled: eu, title: eu ? 'Você não pode excluir o seu próprio perfil' : '', onclick: async () => {
+    const eu = p.id === S.perfil.id, pend = !p.user_id;
+    return h('tr', { 'data-perfil': p.id, 'data-sit': pend ? 'aguardando' : 'ativo', 'data-busca': norm(`${p.nome} ${p.email}`) },
+      h('td', { class: 'c col-lote' }, h('input', { type: 'checkbox', class: 'lote-chk', 'data-chk': p.id, checked: S.selLote.has(p.id), 'aria-label': `Selecionar ${p.nome} para enviar o código`, onchange: e => { if (e.target.checked) S.selLote.add(p.id); else S.selLote.delete(p.id); atualizarLoteBtn(); } })),
+      h('td', { class: 'col-pessoa' }, h('div', { class: 'pessoa-nome' }, p.nome, eu ? h('span', { class: 'pill', style: 'margin-left:6px', text: 'você' }) : null), h('small', { class: 'pessoa-email', text: p.email })),
+      h('td', { 'data-rot': 'Perfil', text: nomePapel(p.papel) }),
+      h('td', { 'data-rot': 'Situação' }, pend ? h('span', { class: 'chip pendente', text: 'Aguardando primeiro acesso' }) : h('span', { class: 'chip aprovado', text: 'Ativo' })),
+      h('td', { 'data-rot': 'Equipe' }, celulaEquipe(p)),
+      h('td', { class: 'c', 'data-rot': 'Time', text: pessoas().filter(f => f.gestor_id === p.id).length }),
+      h('td', { class: 'col-acoes-p' }, h('div', { class: 'acoes-pessoa' },
+        pend ? h('button', { class: 'btn sm primary', type: 'button', 'data-acao': 'enviar-teams', title: 'Gera um código novo e envia pelo Teams', onclick: () => enviarUm(p) }, 'Enviar pelo Teams') : null,
+        pend ? h('button', { class: 'btn sm', type: 'button', 'data-acao': 'novo-codigo', title: 'Gera um código para você copiar e enviar à mão', onclick: async () => { let cod; const ok = await acao(async () => { cod = await api.novoCodigo(p.id); }); if (ok) { S.ultimoConvite = { nome: p.nome, email: p.email, codigo: cod, reativado: false }; desenharAdmin(); } } }, 'Novo código') : null,
+        h('button', { class: 'btn sm', type: 'button', 'data-acao': 'editar-gestor', onclick: () => abrirEditarGestor(p) }, 'Editar'),
+        h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'excluir-gestor', disabled: eu, title: eu ? 'Você não pode excluir o seu próprio perfil' : '', onclick: async () => {
           if (!confirm(`Excluir o perfil de ${p.nome}? Ele perde o acesso ao site.\n\n• Os avisos criados por ele continuam exatamente como estão (aprovados seguem aprovados), com o nome dele como criador.\n• As pessoas lideradas por ele ficam sem gestor, para você vincular a um novo.`)) return;
           let res = {};
           const ok = await adminAcao(async () => { res = (await api.excluirGestor(p.id)) || {}; }, null);
@@ -4058,13 +4106,31 @@ function painelGestores() {
           try { await recarregar(); } catch { /* ok */ } atualizarBadge();
         } }, 'Excluir'))));
   });
+  const contagem = h('small', { class: 'hint', id: 'pa-contagem' });
+  const aplicarFiltro = () => {
+    const t = norm(ft.busca); let vis = 0;
+    linhas.forEach(tr => { const mostra = (!t || tr.dataset.busca.includes(t)) && (!ft.sit || tr.dataset.sit === ft.sit); tr.classList.toggle('hidden', !mostra); if (mostra) vis++; });
+    contagem.textContent = vis === linhas.length ? plural(linhas.length, 'pessoa', 'pessoas') : `Mostrando ${vis} de ${linhas.length}`;
+  };
+  const chkTodos = h('input', { type: 'checkbox', id: 'pa-todos', 'aria-label': 'Marcar todas as pessoas que aparecem na lista', onchange: e => {
+    linhas.forEach(tr => { if (tr.classList.contains('hidden')) return; const cb = tr.querySelector('.lote-chk'), id = Number(tr.dataset.perfil); cb.checked = e.target.checked; if (e.target.checked) S.selLote.add(id); else S.selLote.delete(id); });
+    atualizarLoteBtn();
+  } });
+  const selSit = h('select', { id: 'pa-sit', onchange: e => { ft.sit = e.target.value; aplicarFiltro(); } }, h('option', { value: '' }, 'Todas as situações'), h('option', { value: 'aguardando' }, 'Aguardando primeiro acesso'), h('option', { value: 'ativo' }, 'Ativo')); selSit.value = ft.sit;
+  const tabela = h('table', { class: 'mini-table pessoas-tab', id: 'pessoas-tab' },
+    h('thead', {}, h('tr', {}, h('th', { class: 'c col-lote', title: 'Marcar todas as que aparecem na lista' }, chkTodos), ['Nome / e-mail', 'Perfil', 'Situação', 'Equipe (subsetor · nível)', 'Time', 'Ações'].map(c => h('th', { text: c })))),
+    h('tbody', {}, linhas));
+  aplicarFiltro();
   return h('div', {},
     caixaConvite(S.ultimoConvite),
     h('h3', { style: 'margin:6px 0 10px', text: 'Adicionar acesso' }), form,
     painelLote(),
     avisoEquipes(),
     h('h3', { style: 'margin:22px 0 10px', text: `Pessoas com acesso (${S.perfis.length})` }),
-    h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Lote', 'Nome', 'E-mail', 'Perfil', 'Situação', 'Equipe (subsetor · nível)', 'Time', ''].map(c => h('th', { text: c })))), h('tbody', {}, linhas))));
+    h('div', { class: 'pessoas-filtros' },
+      h('div', { class: 'field' }, h('label', { for: 'pa-busca', text: 'Buscar' }), h('input', { id: 'pa-busca', type: 'search', placeholder: 'Nome ou e-mail', autocomplete: 'off', value: ft.busca, oninput: e => { ft.busca = e.target.value; aplicarFiltro(); } })),
+      h('div', { class: 'field' }, h('label', { for: 'pa-sit', text: 'Situação' }), selSit), contagem),
+    h('div', { class: 'table-wrap pessoas-wrap' }, tabela));
 }
 
 function abrirEditarGestor(p) {
@@ -4654,7 +4720,7 @@ function abrirFormPapel(existente) {
 }
 
 
-/* ================= ATUALIZAÇÃO 11 · Sucesso do Cliente: base, Comunicação e Alinhamentos, Metas e indicadores ================= */
+/* ================= ATUALIZAÇÃO 11 · Sucesso do Cliente: base, CS Comunica, Metas e indicadores ================= */
 const MODALIDADES = ['Home Office', 'Presencial', 'Híbrido'];
 const ehPresencial = f => !!f && !f.vaga && f.modalidade === 'Presencial';
 function foraDaConta() {
@@ -4701,14 +4767,14 @@ const UNIDADES = [['numero', 'Número (ex.: nota)'], ['percentual', 'Percentual 
 const nomeUnidade = u => (UNIDADES.find(x => x[0] === u) || [u, u])[1];
 
 /* ---- perfis ---- */
-const PERMS_COLABORADOR = { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true };
+const PERMS_COLABORADOR = { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false };
 const ehColaborador = () => !!S.perfil && S.perfil.papel === 'colaborador';
 
 /* ---- estado ---- */
 function estadoV11() {
   return { comunicados: [], comComentarios: [], comAnexos: [], metaPlanos: [], metaInd: [], metaFaixas: [], metaRes: [], v11Indisponivel: false,
     com: { aba: 'vigentes', natureza: '', periodo: '', de: '', ate: '', busca: '' },
-    metas: { aba: 'resultados', mes: mesHoje(), plano: '' }, selLote: new Set(), loteResultado: null, emailStatus: null };
+    metas: { aba: 'resultados', mes: mesHoje(), plano: '' }, selLote: new Set(), loteResultado: null, teamsStatus: null, adminFiltro: { busca: '', sit: '' } };
 }
 function aplicarV11(v) {
   S.comunicados = v.comunicados || []; S.comComentarios = v.comComentarios || []; S.comAnexos = v.comAnexos || [];
@@ -4725,13 +4791,13 @@ async function refrescarV11() {
   atualizarComunicados(); desenharComunicado(); atualizarMetas(); atualizarBadge(); atualizarNotificacoes();
 }
 
-/* ================= COMUNICAÇÃO E ALINHAMENTOS ================= */
+/* ================= CS COMUNICA (antes: Comunicação e Alinhamentos) ================= */
 const COR_NAT_COM = { 'Novo Processo': '#0369a1', 'Alinhamento': '#7e3ff2', 'Comunicado': '#16a34a' };
 const NATUREZAS_COM = Object.keys(COR_NAT_COM);
 const comExpirado = c => !c.fixo && !!c.vigencia_fim && c.vigencia_fim < hojeISO();
 const comFutura = c => !c.fixo && !!c.vigencia_inicio && c.vigencia_inicio > hojeISO();
 const comPeriodoTxt = c => c.fixo ? 'Tópico fixo' : `${fmtData(c.vigencia_inicio)} a ${fmtData(c.vigencia_fim)}`;
-const comAlcanceTxt = c => c.alcance === 'todos' ? 'Todo o setor' : c.alcance === 'subsetor' ? `Subsetor: ${c.subsetor || '—'}` : `Time de ${c.criado_por_nome || 'supervisor'}`;
+const comAlcanceTxt = c => c.alcance === 'todos' ? 'Todo o setor' : c.alcance === 'subsetor' ? `Subsetor: ${c.subsetor || '—'}${c.nivel ? ` · Nível: ${c.nivel}` : ''}` : `Time de ${c.criado_por_nome || 'supervisor'}`;
 const comComentariosDe = id => S.comComentarios.filter(c => c.comunicado_id === id).sort((a, b) => a.criado_em.localeCompare(b.criado_em) || a.id - b.id);
 const comAnexosDe = (id, comentarioId = null) => S.comAnexos.filter(a => a.comunicado_id === id && (a.comentario_id ?? null) === comentarioId);
 const souAutorOuAdmin = c => !!c && !!S.perfil && (ehAdmin() || c.criado_por === S.perfil.id);
@@ -4766,8 +4832,8 @@ function viewComunicados() {
     h('option', { value: '' }, 'Todos'), h('option', { value: 'fixo' }, 'Tópico fixo'), h('option', { value: 'definido' }, 'Período definido (calendário)')); selPer.value = f.periodo;
   const busca = h('input', { id: 'cf-busca', type: 'search', placeholder: 'Título, texto ou autor...', autocomplete: 'off', value: f.busca, oninput: e => { f.busca = e.target.value; atualizarComunicados(); } });
   return h('div', {},
-    h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Comunicação e Alinhamentos' }),
-      h('p', { text: ehAdmin() ? 'Publique novos processos, alinhamentos e comunicados para todo o setor ou para um subsetor.' : pode_ ? 'Publique alinhamentos para o seu time e acompanhe os comunicados do setor.' : 'Consulte os novos processos, alinhamentos e comunicados e tire dúvidas nos comentários.' })),
+    h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'CS Comunica' }),
+      h('p', { text: ehAdmin() ? 'Publique novos processos, alinhamentos e comunicados para todo o setor ou para um subsetor.' : pode_ ? 'Publique alinhamentos para o seu time e acompanhe os comunicados do setor.' : ehColaborador() ? 'Consulte os novos processos, alinhamentos e comunicados do seu setor.' : 'Consulte os novos processos, alinhamentos e comunicados e tire dúvidas nos comentários.' })),
       h('div', { class: 'head-acoes' },
         h('div', { class: 'seg seg-btn', role: 'group', 'aria-label': 'Vigentes ou histórico' }, aba('vigentes', 'Vigentes', nVig), aba('historico', 'Histórico', nHist)),
         pode_ ? h('button', { class: 'btn primary', id: 'com-novo', type: 'button', onclick: () => abrirFormComunicado() }, '+ Novo tópico') : null)),
@@ -4810,10 +4876,12 @@ function abrirFormComunicado(c = null) {
   const caixaDatas = h('div', { class: 'form-grid' + (c && c.fixo ? ' hidden' : ''), id: 'cm-datas' },
     h('div', { class: 'field' }, h('label', { for: 'cm-de', text: 'Vigência: de' }), iDe), h('div', { class: 'field' }, h('label', { for: 'cm-ate', text: 'Vigência: até' }), iAte));
   const subs = [...new Set(S.funcionarios.map(f => f.subsetor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  const sAlc = h('select', { id: 'cm-alcance', onchange: () => caixaSub.classList.toggle('hidden', sAlc.value !== 'subsetor') }, h('option', { value: 'todos' }, 'Todos os colaboradores do setor'), h('option', { value: 'subsetor' }, 'Somente um subsetor'));
+  const sAlc = h('select', { id: 'cm-alcance', onchange: () => { caixaSub.classList.toggle('hidden', sAlc.value !== 'subsetor'); caixaNiv.classList.toggle('hidden', sAlc.value !== 'subsetor'); } }, h('option', { value: 'todos' }, 'Todos os colaboradores do setor'), h('option', { value: 'subsetor' }, 'Somente um subsetor (e nível)'));
   sAlc.value = c && c.alcance === 'subsetor' ? 'subsetor' : 'todos';
   const sSub = h('select', { id: 'cm-subsetor' }, h('option', { value: '' }, 'Selecione...'), subs.map(x => h('option', { value: x }, x))); sSub.value = c && c.subsetor ? c.subsetor : '';
   const caixaSub = h('div', { class: 'field' + (sAlc.value === 'subsetor' ? '' : ' hidden'), id: 'cm-sub-box' }, h('label', { for: 'cm-subsetor', text: 'Subsetor' }), sSub);
+  const sNiv = h('select', { id: 'cm-nivel' }, h('option', { value: '' }, 'Todos os níveis do subsetor'), unicosOrg('nivel').map(x => h('option', { value: x }, x))); sNiv.value = c && c.nivel ? c.nivel : '';
+  const caixaNiv = h('div', { class: 'field' + (sAlc.value === 'subsetor' ? '' : ' hidden'), id: 'cm-niv-box' }, h('label', { for: 'cm-nivel', text: 'Nível de atuação' }), sNiv);
   const arq = edit ? null : seletorArquivos('Anexar arquivos');
   const erro = h('div', { class: 'err hidden', role: 'alert' });
   const form = h('form', { id: 'form-comunicado', novalidate: true, onsubmit: async ev => {
@@ -4825,7 +4893,7 @@ function abrirFormComunicado(c = null) {
     if (adm && sAlc.value === 'subsetor' && !sSub.value) falhas.push('escolha o subsetor');
     if (falhas.length) { erro.textContent = 'Verifique: ' + falhas.join('; ') + '.'; erro.classList.remove('hidden'); return; }
     const d = { titulo: iTitulo.value.trim(), natureza: sNat.value, corpo: tCorpo.value.trim() || null, fixo: kFixo.checked, vigencia_inicio: kFixo.checked ? null : iDe.value, vigencia_fim: kFixo.checked ? null : iAte.value };
-    if (adm) { d.alcance = sAlc.value; d.subsetor = sAlc.value === 'subsetor' ? sSub.value : null; }
+    if (adm) { d.alcance = sAlc.value; d.subsetor = sAlc.value === 'subsetor' ? sSub.value : null; d.nivel = sAlc.value === 'subsetor' ? (sNiv.value || null) : null; d.limparNivel = !!(c && c.nivel) && !d.nivel; }
     const b = $('#cm-salvar'); b.disabled = true; let res = null;
     const ok = await acao(async () => { res = edit ? await api.editarComunicado(c.id, d) : await api.criarComunicado(d, arq.arquivos()); }, null);
     if (!ok) { b.disabled = false; return; }
@@ -4836,7 +4904,7 @@ function abrirFormComunicado(c = null) {
     h('div', { class: 'field', style: 'margin-top:12px' }, h('label', { for: 'cm-corpo', text: 'Corpo do texto' }), tCorpo),
     h('fieldset', { class: 'cm-vig' }, h('legend', { text: 'Período de vigência' }), h('label', { class: 'check' }, kFixo, 'Tópico fixo (sem data de término: fica sempre em "Vigentes")'), caixaDatas,
       h('small', { class: 'hint', text: 'Quando a vigência termina, o tópico vai sozinho para o Histórico.' })),
-    adm ? h('fieldset', { class: 'cm-vig' }, h('legend', { text: 'Quem vê este tópico' }), h('div', { class: 'form-grid' }, h('div', { class: 'field' }, h('label', { for: 'cm-alcance', text: 'Público' }), sAlc), caixaSub))
+    adm ? h('fieldset', { class: 'cm-vig' }, h('legend', { text: 'Quem vê este tópico' }), h('div', { class: 'form-grid' }, h('div', { class: 'field' }, h('label', { for: 'cm-alcance', text: 'Público' }), sAlc), caixaSub, caixaNiv))
       : h('p', { class: 'hint', text: `Este tópico fica visível apenas para os seus liderados (${meuTime().length}) e para os administradores.` }),
     arq ? h('div', { style: 'margin-top:12px' }, arq.el) : null, erro);
   const dlg = modal({ titulo: edit ? 'Editar tópico' : 'Novo tópico', corpo: form, largo: true,
@@ -4844,12 +4912,37 @@ function abrirFormComunicado(c = null) {
 }
 
 /* ---- tópico aberto: texto, anexos e comentários ---- */
-let dlgCom = null, comAbertoId = null, comPessoas = [];
+let dlgCom = null, comAbertoId = null, comPessoas = [], comLeituras = null;
+/* quem já leu o tópico (administrador e autor): data e hora da primeira abertura */
+async function carregarLeituras(id) {
+  comLeituras = null; desenharLeituras();
+  try { const r = await api.leiturasComunicado(id); if (comAbertoId === id) comLeituras = r || []; }
+  catch (e) { if (comAbertoId === id) comLeituras = { erro: erroAmigavel(e) }; }
+  desenharLeituras();
+}
+function desenharLeituras() {
+  if (!ui.comL || !dlgCom) return;
+  const L = comLeituras, tit = n => h('h4', { class: 'det-sub', text: n });
+  if (L === null) { subst(ui.comL, tit('Quem leu'), h('div', { class: 'hint', text: 'Carregando...' })); return; }
+  if (L.erro) { subst(ui.comL, tit('Quem leu'), h('div', { class: 'err', text: L.erro })); return; }
+  const leram = L.filter(x => x.lida_em), faltam = L.filter(x => !x.lida_em), pct = L.length ? Math.round(leram.length * 100 / L.length) : 0;
+  const nomeX = x => [x.nome, x.nivel ? ` · ${x.nivel}` : ''].join('');
+  subst(ui.comL,
+    h('div', { class: 'leituras-topo' }, tit(`Quem leu (${leram.length} de ${L.length})`), h('button', { class: 'linkbtn', type: 'button', id: 'leituras-atualizar', onclick: () => carregarLeituras(comAbertoId) }, 'Atualizar')),
+    L.length ? h('div', { class: 'pdi-prog' }, h('div', { class: 'pdi-barra' }, h('i', { style: `width:${pct}%` })), h('span', { text: `${pct}%` })) : null,
+    L.length ? h('div', { class: 'leituras-grid' },
+      h('div', { id: 'leituras-leram' }, h('strong', { text: `Já leram (${leram.length})` }),
+        leram.length ? h('ul', { class: 'leituras-lista' }, leram.map(x => h('li', {}, h('span', { text: nomeX(x) }), h('small', { text: fmtDH(x.lida_em) })))) : h('div', { class: 'hint', text: 'Ninguém abriu o tópico ainda.' })),
+      h('div', { id: 'leituras-faltam' }, h('strong', { text: `Ainda não leram (${faltam.length})` }),
+        faltam.length ? h('ul', { class: 'leituras-lista' }, faltam.map(x => h('li', {}, h('span', { text: nomeX(x) }), h('small', { text: x.acessou === false ? 'ainda não fez o primeiro acesso' : '' })))) : h('div', { class: 'hint', text: 'Todos já leram.' })))
+      : h('div', { class: 'hint', text: 'Nenhuma pessoa com acesso ao site se encaixa no público deste tópico.' }),
+    h('div', { class: 'hint', text: 'A data e a hora são as da primeira vez que a pessoa abriu o tópico.' }));
+}
 function abrirComunicado(id) {
   const c0 = S.comunicados.find(x => x.id === id); if (!c0) { toast('Este tópico não está mais disponível.', true); return; }
-  comAbertoId = id; comPessoas = [];
-  api.pessoasComunicado(id).then(r => { if (comAbertoId === id) comPessoas = r || []; }).catch(() => { /* sem sugestões de @ */ });
-  ui.comA = h('div', { id: 'com-a' }); ui.comB = h('div', { id: 'com-b' });
+  comAbertoId = id; comPessoas = []; comLeituras = null;
+  if (!ehColaborador()) api.pessoasComunicado(id).then(r => { if (comAbertoId === id) comPessoas = r || []; }).catch(() => { /* sem sugestões de @ */ });
+  ui.comA = h('div', { id: 'com-a' }); ui.comB = h('div', { id: 'com-b' }); ui.comL = souAutorOuAdmin(c0) ? h('div', { id: 'com-l', class: 'leituras' }) : null;
   const btnEnviarA = h('button', { class: 'btn sm primary hidden', type: 'button', id: 'com-enviar-anexos', onclick: async () => {
     const arqs = selA.arquivos(); if (!arqs.length) return;
     btnEnviarA.disabled = true; let falhas = [];
@@ -4873,11 +4966,13 @@ function abrirComunicado(id) {
     if (res && res.falhas && res.falhas.length) toast('Comentário publicado, mas alguns anexos falharam: ' + res.falhas.join(' · '), true); else toast('Comentário publicado.');
     await refrescarV11(); const sc = dlgCom && dlgCom.querySelector('.dlg-body'); if (sc) sc.scrollTop = sc.scrollHeight;
   }
-  const corpo = h('div', { id: 'com-detalhe' }, ui.comA, souAutorOuAdmin(c0) ? h('div', { class: 'det-anexar' }, selA.el, btnEnviarA) : null, ui.comB,
-    h('div', { class: 'coment-form' }, mc.el, h('div', { class: 'coment-form-foot' }, selCom.el, btnCom)));
-  dlgCom = modal({ titulo: 'Comunicação e Alinhamentos', corpo, largo: true });
-  dlgCom.addEventListener('close', () => { dlgCom = null; comAbertoId = null; ui.comA = ui.comB = null; });
+  const corpo = h('div', { id: 'com-detalhe' }, ui.comA, souAutorOuAdmin(c0) ? h('div', { class: 'det-anexar' }, selA.el, btnEnviarA) : null, ui.comL, ui.comB,
+    ehColaborador() ? null : h('div', { class: 'coment-form' }, mc.el, h('div', { class: 'coment-form-foot' }, selCom.el, btnCom)));
+  dlgCom = modal({ titulo: 'CS Comunica', corpo, largo: true });
+  dlgCom.addEventListener('close', () => { dlgCom = null; comAbertoId = null; ui.comA = ui.comB = ui.comL = null; comLeituras = null; });
   desenharComunicado();
+  api.marcarComunicadoLido(id);
+  if (ui.comL) carregarLeituras(id);
 }
 function desenharComunicado() {
   if (!dlgCom || !ui.comA) return;
@@ -4911,7 +5006,7 @@ function desenharComunicado() {
           } }, 'Excluir') : null),
         k.texto ? h('div', { class: 'coment-texto' }, textoComMencoes(k.texto)) : null,
         ax.length ? h('ul', { class: 'anexos' }, ax.map(x => linhaAnexoGen(x, opcoes))) : null);
-    })) : h('div', { class: 'hint', text: 'Ainda não há comentários. Use o campo abaixo para tirar dúvidas.' }));
+    })) : h('div', { class: 'hint', text: ehColaborador() ? 'Ainda não há comentários.' : 'Ainda não há comentários. Use o campo abaixo para tirar dúvidas.' }));
 }
 
 /* ================= METAS E INDICADORES ================= */
@@ -5173,14 +5268,18 @@ function abrirFormMeta(p = null, copia = false) {
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'mf-salvar', type: 'submit', form: 'form-meta' }, 'Salvar meta')] });
 }
 
-/* ================= ADMINISTRAÇÃO: envio de códigos em lote e e-mail das notificações ================= */
+/* ================= ADMINISTRAÇÃO: códigos de primeiro acesso em lote e envio pelo Teams ================= */
+function rotuloLoteBtn() {
+  const n = S.selLote.size, env = $('#lote-enviar'), envia = !env || env.checked;
+  return n ? `${envia ? 'Enviar código pelo Teams' : 'Gerar código'} para ${plural(n, 'pessoa', 'pessoas')}` : (envia ? 'Enviar códigos pelo Teams' : 'Gerar códigos');
+}
 function atualizarLoteBtn() {
   const n = S.selLote.size, b = $('#lote-gerar'), c = $('#lote-contagem');
-  if (b) { b.disabled = n === 0; b.textContent = n ? `Gerar código para ${plural(n, 'pessoa', 'pessoas')}` : 'Gerar códigos'; }
-  if (c) c.textContent = n ? `${plural(n, 'pessoa selecionada', 'pessoas selecionadas')}` : 'Marque as pessoas na tabela abaixo.';
+  if (b) { b.disabled = n === 0; b.textContent = rotuloLoteBtn(); }
+  if (c) c.textContent = n ? plural(n, 'pessoa selecionada', 'pessoas selecionadas') : 'Marque as pessoas na tabela abaixo.';
 }
 function painelLote() {
-  const pendentes = S.perfis.filter(p => !p.user_id), enviar = h('input', { type: 'checkbox', id: 'lote-enviar', checked: true });
+  const pendentes = S.perfis.filter(p => !p.user_id), enviar = h('input', { type: 'checkbox', id: 'lote-enviar', checked: true, onchange: atualizarLoteBtn });
   const res = S.loteResultado;
   const gerar = async () => {
     const ids = [...S.selLote]; if (!ids.length) return;
@@ -5194,48 +5293,56 @@ function painelLote() {
     const novos = res.itens.filter(i => i.codigo), env = res.itens.filter(i => i.enviado).length, ja = res.itens.filter(i => i.ja_tem_acesso).length;
     const msgs = () => novos.map(i => mensagemConvite(i)).join('\n\n---\n\n');
     return h('div', { class: 'invite', id: 'lote-resultado' },
-      h('strong', { text: `${plural(novos.length, 'código gerado', 'códigos gerados')}${res.enviar ? ` · ${plural(env, 'e-mail enviado', 'e-mails enviados')}` : ''}${ja ? ` · ${plural(ja, 'pessoa já tinha acesso', 'pessoas já tinham acesso')}` : ''}` }),
-      res.enviar && novos.length > env ? h('div', { class: 'hint', text: 'Alguns e-mails não foram enviados (o envio por e-mail ainda não está configurado ou falhou). Copie as mensagens abaixo e envie manualmente.' }) : null,
+      h('strong', { text: `${plural(novos.length, 'código gerado', 'códigos gerados')}${res.enviar ? ` · ${plural(env, 'enviado pelo Teams', 'enviados pelo Teams')}` : ''}${ja ? ` · ${plural(ja, 'pessoa já tinha acesso', 'pessoas já tinham acesso')}` : ''}` }),
+      res.enviar && novos.length > env ? h('div', { class: 'hint', id: 'lote-aviso-teams', text: 'Alguns códigos não foram enviados pelo Teams (o envio ainda não está ligado em Administração > Teams, ou falhou). Copie as mensagens abaixo e envie manualmente.' }) : null,
       h('div', { class: 'table-wrap', style: 'margin:8px 0' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Nome', 'E-mail', 'Código', 'Situação'].map(c => h('th', { text: c })))),
-        h('tbody', {}, res.itens.map(i => h('tr', {}, h('td', { text: i.nome }), h('td', { text: i.email }), h('td', {}, i.codigo ? h('code', { text: fmtCodigo(i.codigo) }) : '—'), h('td', { text: i.ja_tem_acesso ? 'Já tem acesso' : i.enviado ? 'E-mail enviado' : 'Código gerado' })))))),
+        h('tbody', {}, res.itens.map(i => h('tr', {}, h('td', { text: i.nome }), h('td', { text: i.email }), h('td', {}, i.codigo ? h('code', { text: fmtCodigo(i.codigo) }) : '—'), h('td', { text: i.ja_tem_acesso ? 'Já tem acesso' : i.enviado ? 'Enviado pelo Teams' : 'Código gerado (copie e envie)' })))))),
       h('div', { class: 'acoes' }, novos.length ? h('button', { class: 'btn sm', type: 'button', id: 'lote-copiar', onclick: async () => { try { await navigator.clipboard.writeText(msgs()); toast('Mensagens copiadas.'); } catch { prompt('Copie as mensagens:', msgs()); } } }, 'Copiar todas as mensagens') : null,
         h('button', { class: 'btn sm', type: 'button', onclick: () => { S.loteResultado = null; desenharAdmin(); } }, 'Fechar'),
-        h('span', { class: 'hint', text: 'Os códigos só aparecem aqui, uma vez. Cada um vale 7 dias e só pode ser usado uma vez.' })));
+        h('span', { class: 'hint', text: 'Os códigos só aparecem aqui, uma vez. Cada um vale 7 dias e só pode ser usado uma vez. "Enviado" quer dizer que o Teams aceitou a mensagem; se alguém não receber, veja as últimas respostas em Administração > Teams.' })));
   })() : null;
   return h('div', { class: 'lote' },
-    h('h3', { style: 'margin:6px 0 6px', text: 'Enviar código de cadastro para várias pessoas' }),
-    h('p', { class: 'hint', style: 'margin:0 0 8px', text: 'Marque as pessoas na tabela de acessos e gere os códigos de uma vez. Quem já fez o primeiro acesso é ignorado.' }),
+    h('h3', { style: 'margin:6px 0 6px', text: 'Enviar código de primeiro acesso para várias pessoas' }),
+    h('p', { class: 'hint', style: 'margin:0 0 8px', text: 'Marque as pessoas na tabela de acessos e envie os códigos de uma vez, pelo Teams. Quem já fez o primeiro acesso é ignorado. Cada envio gera um código novo.' }),
     h('div', { class: 'lote-barra' },
       h('button', { class: 'btn sm', type: 'button', id: 'lote-pendentes', onclick: () => { pendentes.forEach(p => S.selLote.add(p.id)); desenharAdmin(); } }, `Marcar quem ainda não acessou (${pendentes.length})`),
       h('button', { class: 'btn sm', type: 'button', id: 'lote-limpar', onclick: () => { S.selLote.clear(); desenharAdmin(); } }, 'Limpar seleção'),
-      h('label', { class: 'check' }, enviar, 'Enviar também por e-mail'),
-      h('button', { class: 'btn primary sm', type: 'button', id: 'lote-gerar', disabled: S.selLote.size === 0, onclick: gerar }, S.selLote.size ? `Gerar código para ${plural(S.selLote.size, 'pessoa', 'pessoas')}` : 'Gerar códigos'),
+      h('label', { class: 'check' }, enviar, 'Enviar pelo Teams'),
+      h('button', { class: 'btn primary sm', type: 'button', id: 'lote-gerar', disabled: S.selLote.size === 0, onclick: gerar }, rotuloLoteBtn()),
       h('small', { class: 'hint', id: 'lote-contagem', text: S.selLote.size ? plural(S.selLote.size, 'pessoa selecionada', 'pessoas selecionadas') : 'Marque as pessoas na tabela abaixo.' })),
     box);
 }
-function painelEmail() {
-  if (!S.emailStatus && !S.emailCarregando) {
-    S.emailCarregando = true;
-    api.emailStatus().then(r => { S.emailStatus = r; }).catch(e => { S.emailStatus = { erro: erroAmigavel(e) }; }).finally(() => { S.emailCarregando = false; if (corpoAdmin && S.painelAdmin === 'email') desenharAdmin(); });
+function painelTeams() {
+  if (!S.teamsStatus && !S.teamsCarregando) {
+    S.teamsCarregando = true;
+    api.teamsStatus().then(r => { S.teamsStatus = r; }).catch(e => { S.teamsStatus = { erro: erroAmigavel(e) }; }).finally(() => { S.teamsCarregando = false; if (corpoAdmin && S.painelAdmin === 'teams') desenharAdmin(); });
   }
-  const st = S.emailStatus; if (!st) return h('p', { class: 'hint', text: 'Carregando...' });
+  const st = S.teamsStatus; if (!st) return h('p', { class: 'hint', text: 'Carregando...' });
   if (st.erro) return h('div', { class: 'err', text: st.erro });
-  if (st.demo) return h('div', { class: 'invite' }, h('strong', { text: 'E-mail das notificações' }), h('div', { class: 'hint', text: 'No modo demonstração nenhum e-mail é enviado. Com o Supabase conectado, esta tela liga o envio pelo Power Automate (veja power-automate/LEIA-ME.md).' }));
-  const url = h('input', { id: 'em-url', type: 'text', autocomplete: 'off', placeholder: st.configurado ? 'Já configurado. Cole um novo endereço apenas para trocar.' : 'Cole aqui o endereço (URL) do fluxo do Power Automate' });
-  const site = h('input', { id: 'em-site', type: 'text', autocomplete: 'off', value: st.site_url || (location.origin + location.pathname) });
-  const ativo = h('input', { id: 'em-ativo', type: 'checkbox', checked: !!st.ativo });
-  const salvar = async rem => { if (await acao(() => api.emailSalvar(rem ? '' : (url.value.trim() || null), rem ? false : ativo.checked, site.value.trim()), rem ? 'Endereço removido e envio desligado.' : 'Configuração salva.')) { S.emailStatus = null; desenharAdmin(); } };
-  const ult = (st.ultimos || []).slice(0, 5);
+  if (st.demo) return h('div', { class: 'invite' }, h('strong', { text: 'Teams' }), h('div', { class: 'hint', text: 'No modo demonstração nenhuma mensagem é enviada. Com o Supabase conectado, esta tela liga o envio dos códigos de primeiro acesso e das notificações pelo Teams.' }));
+  const url = h('input', { id: 'tm-url', type: 'text', autocomplete: 'off', placeholder: st.configurado ? 'Já configurado. Cole um novo endereço apenas para trocar.' : 'Cole aqui o endereço (URL) do fluxo do Workflows do Teams' });
+  const site = h('input', { id: 'tm-site', type: 'text', autocomplete: 'off', value: st.site_url || (location.origin + location.pathname) });
+  const ativo = h('input', { id: 'tm-ativo', type: 'checkbox', checked: !!st.ativo });
+  const salvar = async rem => { if (await acao(() => api.teamsSalvar(rem ? '' : (url.value.trim() || null), rem ? false : ativo.checked, site.value.trim()), rem ? 'Endereço removido e envio desligado.' : 'Configuração salva.')) { S.teamsStatus = null; desenharAdmin(); } };
+  const ult = (st.ultimos || []).slice(0, 6), rotTipo = { codigo: 'código de acesso', notificacao: 'notificação', teste: 'teste' };
   return h('div', {},
-    h('p', { class: 'hint', text: 'Cada notificação que aparece no site também é enviada por e-mail à pessoa, por meio de um fluxo do Power Automate (gatilho "Quando uma solicitação HTTP for recebida").' }),
-    h('div', { class: 'meta-line', id: 'em-status', text: `Endereço do fluxo: ${st.configurado ? 'configurado' : 'não configurado'} · Envio: ${st.ativo ? 'ligado' : 'desligado'}` }),
-    h('div', { class: 'form-grid' }, h('div', { class: 'field span-all' }, h('label', { for: 'em-url', text: 'Endereço (URL) do fluxo' }), url, h('small', { class: 'hint', text: 'Trate este endereço como senha: quem o tem consegue disparar e-mails.' })),
-      h('div', { class: 'field span-all' }, h('label', { for: 'em-site', text: 'Endereço do site (vai no botão do e-mail)' }), site)),
-    h('label', { class: 'check', style: 'margin:10px 0' }, ativo, 'Enviar e-mails das notificações'),
-    h('div', { class: 'acoes' }, h('button', { class: 'btn primary', id: 'em-salvar', type: 'button', onclick: () => salvar(false) }, 'Salvar'),
-      h('button', { class: 'btn', id: 'em-testar', type: 'button', disabled: !st.configurado, onclick: async () => { if (await acao(async () => { const r = await api.emailTestar(); if (r === false) throw new Error('O envio de teste não foi aceito. Confira o endereço do fluxo.'); }, 'Teste enviado para o seu e-mail.')) { S.emailStatus = null; setTimeout(desenharAdmin, 2500); } } }, 'Enviar e-mail de teste'),
-      st.configurado ? h('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Remover o endereço do fluxo e desligar o envio de e-mails?')) salvar(true); } }, 'Remover endereço') : null),
-    ult.length ? h('p', { class: 'hint', style: 'margin-top:12px', text: 'Últimas respostas do fluxo: ' + ult.map(u => `${u.status} (${fmtDH(u.quando)})`).join(' · ') + '. (202 e 200 indicam que o Power Automate aceitou.)' }) : null);
+    h('p', { class: 'hint', text: 'Os códigos de primeiro acesso e todas as notificações do site são enviados também no Teams da pessoa, em uma conversa com o "Workflows". A mensagem tem o mesmo texto que aparece aqui no site e um botão que abre a aba Notificações.' }),
+    h('div', { class: 'meta-line', id: 'tm-status', text: `Endereço do fluxo: ${st.configurado ? 'configurado' : 'não configurado'} · Envio: ${st.ativo ? 'ligado' : 'desligado'}` }),
+    h('div', { class: 'form-grid' }, h('div', { class: 'field span-all' }, h('label', { for: 'tm-url', text: 'Endereço (URL) do fluxo do Teams' }), url, h('small', { class: 'hint', text: 'Trate este endereço como senha: quem o tem consegue mandar mensagens por esse fluxo. Ele fica guardado no banco e não volta para esta tela.' })),
+      h('div', { class: 'field span-all' }, h('label', { for: 'tm-site', text: 'Endereço do site (vai no botão da mensagem)' }), site)),
+    h('label', { class: 'check', style: 'margin:10px 0' }, ativo, 'Enviar pelo Teams (códigos e notificações)'),
+    h('div', { class: 'acoes' }, h('button', { class: 'btn primary', id: 'tm-salvar', type: 'button', onclick: () => salvar(false) }, 'Salvar'),
+      h('button', { class: 'btn', id: 'tm-testar', type: 'button', disabled: !st.configurado || !st.ativo, title: st.configurado && st.ativo ? '' : 'Salve o endereço e ligue o envio antes de testar', onclick: async () => { if (await acao(async () => { const r = await api.teamsTestar(); if (r === false) throw new Error('O envio de teste não foi aceito. Confira se o envio está ligado e o endereço do fluxo.'); }, 'Teste enviado para o seu Teams.')) { S.teamsStatus = null; setTimeout(desenharAdmin, 2500); } } }, 'Enviar mensagem de teste para mim'),
+      st.configurado ? h('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Remover o endereço do fluxo e desligar o envio pelo Teams?')) salvar(true); } }, 'Remover endereço') : null),
+    ult.length ? h('p', { class: 'hint', style: 'margin-top:12px', id: 'tm-ultimos', text: 'Últimas respostas do Teams: ' + ult.map(u => `${rotTipo[u.tipo] || u.tipo} · ${u.status} (${fmtDH(u.quando)})`).join(' · ') + '. (202 e 200 indicam que o Teams aceitou a mensagem.)' }) : null,
+    h('details', { class: 'tm-como' }, h('summary', { text: 'Como criar o fluxo no Teams (uma vez)' }),
+      h('ol', {},
+        h('li', { text: 'No Teams, abra o app Workflows e crie um fluxo do zero (ou, no Power Automate, um novo fluxo).' }),
+        h('li', { text: 'Gatilho: "Quando uma solicitação de webhook do Teams é recebida", com "Quem pode disparar" em Qualquer pessoa.' }),
+        h('li', { text: 'Ação: "Postar cartão em um chat ou canal", postando como Flow bot, em "Conversa com o Flow bot".' }),
+        h('li', { text: 'Destinatário (expressão): triggerBody()?[\'destinatario\']' }),
+        h('li', { text: 'Cartão adaptável (expressão): triggerBody()?[\'attachments\']?[0]?[\'content\']' }),
+        h('li', { text: 'Salve, copie o endereço do gatilho (URL de HTTP POST), cole acima, ligue o envio e clique em "Enviar mensagem de teste para mim".' }))));
 }
 
 /* ================= EQUIPES DOS SUPERVISORES (subsetor + nível) ================= */
