@@ -1032,3 +1032,35 @@ html[data-tema="escuro"] .pessoas-tab tr{background:#27251c}
 .leituras-lista{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}
 .leituras-lista li{padding:4px 0;border-bottom:1px solid var(--line)}
 @media (max-width:700px){.leituras-grid{grid-template-columns:1fr}}
+
+/* ===== Horário de trabalho: linha do tempo ===== */
+.tl h3{margin:0 0 6px}
+.tl-leg{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.tl-leg i{display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.tl-leg i.jornada,.tl-bar.jornada{background:#2e9d6f}
+.tl-leg i.almoco,.tl-bar.almoco{background:#a8742f}
+.tl-linha{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.tl-nome{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.tl-nome strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.tl-nome small{font-size:11.5px}
+.tl-linha.vaga .tl-nome strong{font-style:italic;color:var(--muted)}
+.tl-grupo{margin:14px 0 2px;padding:4px 0;border-bottom:2px solid var(--line)}
+.tl-faixa{position:relative;height:26px}
+.tl-grid{position:absolute;inset:0;pointer-events:none}
+.tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.tl-bar{position:absolute;top:5px;height:16px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.tl-bar.almoco{z-index:2}
+.tl-sem{position:absolute;left:8px;top:4px;font-size:12px;color:var(--muted);font-style:italic}
+.tl-cab{border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card);z-index:3}
+.tl-eixo{position:relative;height:20px;font-size:11.5px;color:var(--muted)}
+.tl-eixo span{position:absolute;transform:translateX(-50%)}
+.tl-eixo span:first-child{transform:none}
+.tl-eixo span:last-child{transform:translateX(-100%)}
+.tl-cob{border-bottom:0;margin-top:6px}
+.tl-cob .tl-faixa{height:24px}
+.tl-cob-c{position:absolute;top:0;text-align:center;font-size:12px;font-weight:600;background:rgba(0,110,207,.12);border-right:1px solid var(--card);border-radius:3px;line-height:24px}
+@media (max-width:700px){.tl-linha{grid-template-columns:110px 1fr}}
+html[data-tema="escuro"] .tl-bar{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+html[data-tema="escuro"] .tl-leg i.jornada,html[data-tema="escuro"] .tl-bar.jornada{background:#3bb98a}
+html[data-tema="escuro"] .tl-leg i.almoco,html[data-tema="escuro"] .tl-bar.almoco{background:#c08a3e}
+html[data-tema="escuro"] .tl-cob-c{background:rgba(90,170,255,.18)}
