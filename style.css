@@ -1071,3 +1071,5 @@ html[data-tema="escuro"] .tl-cob-c{background:rgba(90,170,255,.18)}
 .sim-item{text-align:left;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
 .sim-item:hover{border-color:var(--brand,#7e3ff2)}
 .cm-pessoas{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.metas-filtro{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:12px 14px;margin:0 0 14px}
+.metas-filtro .field{min-width:190px;flex:1 1 190px;margin:0}
