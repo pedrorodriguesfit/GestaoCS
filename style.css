@@ -1064,3 +1064,9 @@ html[data-tema="escuro"] .tl-bar{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 html[data-tema="escuro"] .tl-leg i.jornada,html[data-tema="escuro"] .tl-bar.jornada{background:#3bb98a}
 html[data-tema="escuro"] .tl-leg i.almoco,html[data-tema="escuro"] .tl-bar.almoco{background:#c08a3e}
 html[data-tema="escuro"] .tl-cob-c{background:rgba(90,170,255,.18)}
+
+/* simulação de perfis */
+.sim-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff4d6;border:1px solid #f1d49a;color:#6b3f06;border-radius:10px;padding:8px 12px;margin-bottom:14px;position:sticky;top:0;z-index:20}
+.sim-lista{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-top:10px}
+.sim-item{text-align:left;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+.sim-item:hover{border-color:var(--brand,#7e3ff2)}
