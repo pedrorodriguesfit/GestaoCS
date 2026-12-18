@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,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'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.12.15-b';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.17-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -100,6 +100,7 @@ function corNatureza(nome) {
 
 function erroAmigavel(e) {
   const m = String((e && (e.message || e.error_description)) || e || '');
+  if (/row-level security|violates row-level/i.test(m) && /comunicados/i.test(m)) return 'O banco recusou a publicação deste tópico para o seu perfil. Peça ao administrador para rodar o arquivo atualizacao_14_cs_comunica_supervisor.sql no Supabase.';
   if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
   if (/Email not confirmed/i.test(m)) return 'O e-mail ainda não foi confirmado. Peça ao administrador para conferir a configuração do Supabase (veja o README).';
   if (/User already registered/i.test(m)) return 'Este e-mail já tem acesso. Use a aba "Entrar" (ou "Esqueci minha senha").';
@@ -1177,6 +1178,7 @@ function criarApiSupabase(sb) {
   const cfgCom = (comunicado_id, comentario_id) => ({ bucket: 'comunicados-anexos', pasta: 'com', id: comunicado_id, tabela: 'comunicado_anexos', campos: { comunicado_id, comentario_id } });
   const registroComunicado = (d, edicao) => {
     const r = { titulo: String(d.titulo || '').trim(), corpo: d.corpo || null, natureza: d.natureza, fixo: !!d.fixo, vigencia_inicio: d.fixo ? null : (d.vigencia_inicio || null), vigencia_fim: d.fixo ? null : (d.vigencia_fim || null) };
+    if (!edicao && !d.alcance) r.alcance = 'time';
     if (d.alcance) { r.alcance = d.alcance; r.subsetor = d.alcance === 'subsetor' ? (d.subsetor || null) : null; if (d.nivel || d.limparNivel) r.nivel = d.nivel || null; }
     return r;
   };
@@ -1769,11 +1771,63 @@ async function silencioso() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.perfil && Date.now() - S.carregadoEm > POLL_MS) silencioso(); });
 
 async function sair() {
-  clearInterval(timer); await api.sair();
-  Object.assign(S, { ...estadoDemNotif(), ...estadoV10(), ...estadoV11(), perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [], lugares: [], lugaresIndisponivel: false, topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' }, mapa: { modo: 'lugar', sel: null }, org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true }, aba: 'avisos', anLimite: 200, ultimoConvite: null, buscaFunc: '', visao: 'cartoes', calPend: false,
+  clearInterval(timer); if (S.real && apiReal) { api = apiReal; apiReal = null; }
+  await api.sair();
+  Object.assign(S, { ...estadoDemNotif(), ...estadoV10(), ...estadoV11(), real: null, perfil: null, perfis: [], funcionarios: [], naturezas: [], avisos: [], analises: [], lugares: [], lugaresIndisponivel: false, topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '' }, mapa: { modo: 'lugar', sel: null }, org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true }, aba: 'avisos', anLimite: 200, ultimoConvite: null, buscaFunc: '', visao: 'cartoes', calPend: false,
     fAv: { gestor: '', func: '', setor: '', natureza: '', de: '', ate: '', encerrados: false },
     fAn: { id: '', atendente: '', resumo: '', avaliacao: '', pontos: '', canal: '', de: '', ate: '', gestor: '' } });
   renderLogin();
+}
+
+
+/* ================= SIMULAÇÃO DE PERFIS (somente administrador) =================
+   O administrador "veste" o perfil de outra pessoa para conferir menus, permissões e telas.
+   É somente leitura: qualquer gravação é bloqueada. Os dados continuam sendo os que o login real
+   enxerga (as regras do banco seguem as do administrador); o que muda é o que a tela mostra e permite. */
+const PADRAO_ESCRITA = /^(criar|editar|excluir|salvar|atualizar|decidir|concluir|anexar|vincular|marcar|limpar|novo|enviar|remover|definir|atribuir|convites|teams(Salvar|Testar)|primeiro|esqueci|nova|entrar|resetar)/;
+let apiReal = null;
+function apiSomenteLeitura(real) {
+  return new Proxy(real, { get(t, k) {
+    const v = t[k];
+    if (typeof v !== 'function' || typeof k !== 'string') return v;
+    if (k === 'marcarComunicadoLido') return async () => {};
+    if (PADRAO_ESCRITA.test(k)) return async () => { throw new Error('Simulação: somente leitura, nada foi gravado. Saia da simulação para fazer alterações.'); };
+    return v.bind(t);
+  } });
+}
+async function iniciarSimulacao(perfil) {
+  if (!S.real) { if (!ehAdmin()) return; S.real = S.perfil; apiReal = api; api = apiSomenteLeitura(apiReal); }
+  S.perfil = { ...perfil };
+  try { await recarregar(); } catch (e) { toast(erroAmigavel(e), true); }
+  S.aba = primeiraAba(); render(); window.scrollTo(0, 0);
+}
+async function encerrarSimulacao() {
+  if (!S.real) return;
+  api = apiReal; apiReal = null; S.perfil = S.real; S.real = null;
+  try { await recarregar(); } catch (e) { toast(erroAmigavel(e), true); }
+  S.aba = 'avisos'; render(); window.scrollTo(0, 0);
+}
+function bannerSimulacao() {
+  if (!S.real) return null;
+  return h('div', { class: 'sim-banner', id: 'sim-banner', role: 'status' },
+    h('span', {}, 'Simulando ', h('strong', { text: S.perfil.nome }), ` (${nomePapel(S.perfil.papel)}) · somente leitura`),
+    h('button', { class: 'btn sm', type: 'button', id: 'sim-trocar', onclick: () => abrirSimulacao() }, 'Trocar pessoa'),
+    h('button', { class: 'btn sm primary', type: 'button', id: 'sim-sair', onclick: encerrarSimulacao }, 'Sair da simulação'));
+}
+function abrirSimulacao() {
+  const eu = S.real || S.perfil;
+  const lista = h('div', { class: 'sim-lista', id: 'sim-lista' });
+  const busca = h('input', { id: 'sim-busca', type: 'search', placeholder: 'Buscar pessoa ou perfil...', autocomplete: 'off', oninput: () => desenhar() });
+  let dlg = null;
+  const desenhar = () => {
+    const t = norm(busca.value);
+    const itens = S.perfis.filter(p => p.id !== eu.id && (!t || norm(p.nome).includes(t) || norm(nomePapel(p.papel)).includes(t) || norm(p.subsetor || '').includes(t))).sort(byNome);
+    subst(lista, itens.length ? itens.map(p => h('button', { class: 'sim-item', type: 'button', 'data-perfil': String(p.id), onclick: async () => { dlg.close(); await iniciarSimulacao(p); } },
+      h('strong', { text: p.nome }), h('small', { text: ` ${nomePapel(p.papel)}${p.subsetor ? ' · ' + p.subsetor : ''}` }))) : h('p', { class: 'hint', text: 'Ninguém encontrado.' }));
+  };
+  desenhar();
+  dlg = modal({ titulo: 'Ver como outra pessoa', corpo: h('div', {}, h('p', { class: 'hint', text: 'Você verá o sistema com o perfil e as permissões da pessoa escolhida. É só leitura: nada é gravado.' }), busca, lista),
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar')] });
 }
 
 /* ================= estrutura principal ================= */
@@ -1805,6 +1859,7 @@ const ICONES = {
   metas: '<path d="M4 20h16M7 20v-8M12 20V5M17 20v-5"/>',
   escala: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M12 14h2M8 17h2"/>',
   notificacoes: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  olho: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   admin: '<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
   sair: '<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',
   lua: '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
@@ -1866,7 +1921,11 @@ const MODULOS_PERM = [
     { k: 'feedbacks.escopo', t: 'Quais pessoas enxerga', tipo: 'escopo', opcoes: [['time', 'Só os próprios liderados'], ['todos', 'Todas as pessoas do setor']] },
     { k: 'feedbacks.registrar', t: 'Registrar feedbacks, avaliações e 9 in box', tipo: 'bool' }] }
 ];
-const papeisLista = () => (S.papeis && S.papeis.length ? S.papeis : PAPEIS_PADRAO);
+/* Perfis do sistema: o que o banco não define (chave ausente) cai no padrão do código; o que o administrador desligou de propósito (false) continua desligado. */
+const papeisLista = () => {
+  if (!(S.papeis && S.papeis.length)) return PAPEIS_PADRAO;
+  return S.papeis.map(r => { const pad = r.sistema ? PAPEIS_PADRAO.find(x => x.chave === r.chave) : null; return pad ? { ...r, permissoes: { ...pad.permissoes, ...(r.permissoes || {}) } } : r; });
+};
 const papelDe = chave => papeisLista().find(r => r.chave === chave) || PAPEIS_PADRAO.find(r => r.chave === chave) || PAPEIS_PADRAO[1];
 const nomePapel = chave => { const r = papeisLista().find(x => x.chave === chave); return r ? r.nome : (chave === 'admin' ? 'Administrador' : chave === 'supervisor' ? 'Supervisor' : chave); };
 function permDoPerfil(p, k) { if (!p) return false; if (p.papel === 'admin') return true; return papelDe(p.papel).permissoes[k] === true; }
@@ -1979,6 +2038,7 @@ function construirMenu() {
     h('nav', { class: 'sb-nav', role: 'tablist', 'aria-orientation': 'vertical' }, ABAS.filter(a => a.ok()).map(aba)),
     h('div', { class: 'sb-foot' },
       ehAdmin() ? rodapeBtn('btn-admin', 'admin', 'Administração', () => { fecharMenu(); abrirAdmin(); }) : null,
+      ehAdmin() && !S.real ? rodapeBtn('btn-simular', 'olho', 'Ver como...', () => { fecharMenu(); abrirSimulacao(); }) : null,
       temaBtn,
       h('div', { class: 'sb-user' }, h('span', { class: 'sb-eu', 'aria-hidden': 'true', text: iniciais }), h('div', { class: 'who' }, h('strong', { text: p.nome }), h('small', { text: nomePapel(p.papel) }))),
       rodapeBtn('btn-sair', 'sair', 'Sair', sair)));
@@ -2013,7 +2073,7 @@ const ABAS_LARGAS = ['org', 'demandas', 'analises', 'feedbacks', 'metas', 'escal
 function render() {
   if (!abaPermitida(S.aba)) S.aba = primeiraAba();
   const app = $('#app');
-  const main = h('main', { class: ABAS_LARGAS.includes(S.aba) ? 'largo' : '' }, viewAtual(), h('footer', { class: 'rodape', id: 'rodape-versao', text: `Sucesso do Cliente · versão ${VERSAO}` }));
+  const main = h('main', { class: ABAS_LARGAS.includes(S.aba) ? 'largo' : '' }, bannerSimulacao(), viewAtual(), h('footer', { class: 'rodape', id: 'rodape-versao', text: `Sucesso do Cliente · versão ${VERSAO}` }));
   const reaproveita = ui.sidebar && app.contains(ui.sidebar) && ui.menuChave === chaveMenu();
   if (reaproveita) {
     atualizarMenu();
@@ -4897,6 +4957,7 @@ function abrirFormComunicado(c = null) {
     if (adm && sAlc.value === 'subsetor' && !sSub.value) falhas.push('escolha o subsetor');
     if (falhas.length) { erro.textContent = 'Verifique: ' + falhas.join('; ') + '.'; erro.classList.remove('hidden'); return; }
     const d = { titulo: iTitulo.value.trim(), natureza: sNat.value, corpo: tCorpo.value.trim() || null, fixo: kFixo.checked, vigencia_inicio: kFixo.checked ? null : iDe.value, vigencia_fim: kFixo.checked ? null : iAte.value };
+    if (!adm) d.alcance = 'time';
     if (adm) { d.alcance = sAlc.value; d.subsetor = sAlc.value === 'subsetor' ? sSub.value : null; d.nivel = sAlc.value === 'subsetor' ? (sNiv.value || null) : null; d.limparNivel = !!(c && c.nivel) && !d.nivel; }
     const b = $('#cm-salvar'); b.disabled = true; let res = null;
     const ok = await acao(async () => { res = edit ? await api.editarComunicado(c.id, d) : await api.criarComunicado(d, arq.arquivos()); }, null);
@@ -5034,8 +5095,24 @@ function mediaDoTime(ind, f, mes) {
   S.funcionarios.filter(x => !x.vaga && x.superior_id === f.id).forEach(l => planosDaPessoa(l, mes).forEach(pl => indsDe(pl.id).filter(i => norm(i.nome) === norm(ind.nome)).forEach(i => { const v = resultadoDe(l.id, i.id, mes); if (v != null) vals.push(v); })));
   return vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : null;
 }
+/* Etiquetas na observação do plano (a tela esconde as linhas que começam com #):
+   #arredondar  -> o resultado é arredondado às "casas" do indicador antes de procurar a faixa (como nas planilhas de meta)
+   #condicao Indicador | Indicador-base | mínimo  -> o indicador só paga se o indicador-base (arredondado) for >= mínimo */
+const planoDoInd = ind => S.metaPlanos.find(p => p.id === ind.plano_id);
+const obsPlano = p => String((p && p.observacao) || '');
+const obsLimpa = p => obsPlano(p).split('\n').filter(l => !/^\s*#/.test(l)).join('\n').replace(/\s*#(arredondar|condicao|fator)\b[^#]*/g, '').trim();
+function arredondaInd(ind, v) {
+  if (v == null || !/#arredondar/.test(obsPlano(planoDoInd(ind)))) return v;
+  const f = Math.pow(10, Number(ind.casas) || 0); return Math.round(Number((v * f).toPrecision(12))) / f;
+}
+function condicoesDe(plano) {
+  const out = [], re = /#condicao\s+([^|#]+)\|([^|#]+)\|\s*([\d.,]+)/g; let m;
+  while ((m = re.exec(obsPlano(plano)))) out.push({ dep: norm(m[1]), base: norm(m[2]), min: parseFloat(m[3].replace(',', '.')) });
+  return out;
+}
 function atingimentoDe(ind, v) {
   if (v == null) return null;
+  v = arredondaInd(ind, v);
   const fx = faixasDe(ind.id), e = 1e-9; if (!fx.length) return 0;
   if (ind.direcao === 'menor') { const c = fx.filter(f => Number(f.limite) >= v - e); return c.length ? Number(c[0].atingimento) : 0; }
   const c = fx.filter(f => Number(f.limite) <= v + e); return c.length ? Number(c[c.length - 1].atingimento) : 0;
@@ -5043,10 +5120,14 @@ function atingimentoDe(ind, v) {
 /* o coração da calculadora: valor final = remuneração × soma(peso do indicador × atingimento) */
 function calcular(plano, getV) {
   const linhas = indsDe(plano.id).map(ind => { const v = getV(ind), a = atingimentoDe(ind, v); return { ind, v, a, contrib: a == null ? 0 : Number(ind.peso) * a / 100 }; });
+  condicoesDe(plano).forEach(c => {
+    const dep = linhas.find(l => norm(l.ind.nome) === c.dep), base = linhas.find(l => norm(l.ind.nome) === c.base);
+    if (dep && base && base.v != null && arredondaInd(base.ind, base.v) < c.min - 1e-9) { dep.a = 0; dep.contrib = 0; dep.barrado = true; }
+  });
   const pend = linhas.filter(l => l.v == null).length, pct = linhas.reduce((s, l) => s + l.contrib, 0);
   return { linhas, pend, pct, total: Number(plano.valor_remuneracao || 0) * pct / 100, vazio: pend === linhas.length };
 }
-const fmtRem = p => p.tipo_remuneracao === 'percentual' ? `${numBr(p.valor_remuneracao)}% do salário` : brl(p.valor_remuneracao);
+const fmtRem = p => /#fator/.test(obsPlano(p)) ? 'por avaliação (veja a regra)' : p.tipo_remuneracao === 'percentual' ? `${numBr(p.valor_remuneracao)}% do salário` : brl(p.valor_remuneracao);
 const fmtTotal = (p, t) => p.tipo_remuneracao === 'percentual' ? `${numBr(t)}% do salário` : brl(t);
 const alvoPlano = p => p.escopo === 'subsetor' ? `Subsetor ${p.subsetor}${p.nivel ? ` · nível ${p.nivel}` : ''}` : `Colaborador: ${((S.funcionarios.find(f => f.id === p.funcionario_id) || {}).nome) || '—'}`;
 const vigPlanoTxt = p => !p.vigencia_inicio && !p.vigencia_fim ? 'Sem prazo definido' : `${p.vigencia_inicio ? 'de ' + rotuloMes(p.vigencia_inicio) : ''}${p.vigencia_fim ? ' até ' + rotuloMes(p.vigencia_fim) : ''}`.trim();
@@ -5058,7 +5139,7 @@ function viewMetas() {
   return h('div', {},
     h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Metas e indicadores' }),
       h('p', { text: adm ? 'Defina as metas por subsetor ou colaborador, registre os resultados de cada mês e veja o valor final calculado.' : ehColaborador() ? 'Acompanhe os seus resultados e o valor da sua meta em cada mês.' : 'Veja as metas e os resultados dos seus subsetores e liderados.' })),
-      h('div', { class: 'head-acoes' }, adm ? h('button', { class: 'btn primary', id: 'meta-nova', type: 'button', onclick: () => abrirFormMeta() }, '+ Nova meta') : null)),
+      h('div', { class: 'head-acoes' }, adm ? h('button', { class: 'btn', id: 'meta-modelos', type: 'button', onclick: () => abrirModelosMeta() }, 'Carregar modelos de meta') : null, adm ? h('button', { class: 'btn primary', id: 'meta-nova', type: 'button', onclick: () => abrirFormMeta() }, '+ Nova meta') : null)),
     S.v11Indisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem as tabelas desta aba. Rode o arquivo atualizacao_11_sucesso_do_cliente.sql no Supabase (veja o README) e recarregue a página.' }) : null,
     ui.metasCorpo);
 }
@@ -5147,8 +5228,13 @@ function cartaoResultados(p, mes) {
 }
 
 /* ---- Metas cadastradas ---- */
+function chipsFaixas(i) {
+  const fx = faixasDe(i.id), chip = f => h('span', { class: 'faixa-chip', text: `${i.direcao === 'menor' ? '≤' : '≥'} ${fmtValor(i.unidade, i.casas, f.limite)} → ${numBr(f.atingimento, 1)}%` });
+  if (fx.length <= 14) return fx.map(chip);
+  return [...fx.slice(0, 5).map(chip), h('span', { class: 'faixa-chip', text: `… ${fx.length - 7} faixas intermediárias …` }), ...fx.slice(-2).map(chip)];
+}
 function painelMetasLista() {
-  const adm = ehAdmin(), lista = S.metaPlanos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const adm = ehAdmin(), lista = S.metaPlanos.filter(p => adm || pessoas().some(f => podeVerFunc(f) && planoAplica(p, f))).slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   if (!lista.length) return h('div', { class: 'empty', id: 'metas-vazio', text: adm ? 'Nenhuma meta cadastrada. Use "+ Nova meta" para começar.' : 'Nenhuma meta disponível para você.' });
   return h('div', { class: 'metas-lista' }, lista.map(p => h('section', { class: 'card panel meta-card', 'data-plano': p.id },
     h('div', { class: 'res-topo' }, h('div', {}, h('h3', { text: p.nome }), h('small', { class: 'hint', text: `${alvoPlano(p)} · Remuneração: ${fmtRem(p)} · ${vigPlanoTxt(p)}` })),
@@ -5158,11 +5244,97 @@ function painelMetasLista() {
           if (!confirm(`Excluir a meta "${p.nome}"? Os resultados já registrados nos indicadores dela também serão apagados. Não é possível desfazer.`)) return;
           if (await acao(() => api.excluirMetaPlano(p.id), 'Meta excluída.')) await refrescarV11();
         } }, 'Excluir')) : null),
-    p.observacao ? h('p', { class: 'obs', text: p.observacao }) : null,
+    obsLimpa(p) ? h('p', { class: 'obs', text: obsLimpa(p) }) : null,
     h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Indicador', 'Peso na meta', 'Melhor é', 'Faixas de atingimento'].map((t, i) => h('th', { class: i === 1 ? 'c' : '', text: t })))),
       h('tbody', {}, indsDe(p.id).map(i => h('tr', {}, h('td', {}, h('strong', { text: i.nome }), h('small', { class: 'hint', text: ` ${nomeUnidade(i.unidade)}${i.base === 'media_time' ? ' · média do time' : ''}` })), h('td', { class: 'c', text: `${numBr(i.peso, 1)}%` }),
         h('td', { text: i.direcao === 'menor' ? 'Menor valor' : 'Maior valor' }),
-        h('td', { class: 'faixas-txt' }, faixasDe(i.id).map(f => h('span', { class: 'faixa-chip', text: `${i.direcao === 'menor' ? '≤' : '≥'} ${fmtValor(i.unidade, i.casas, f.limite)} → ${numBr(f.atingimento, 1)}%` })))))))))));
+        h('td', { class: 'faixas-txt' }, chipsFaixas(i))))))))));
+}
+
+/* ---- Modelos de meta (N1, N2, N3, Estratégicos, Inadimplência, Ativação, Canais Estratégicos) ----
+   O administrador escolhe quais modelos criar; cada um vira uma meta comum, editável depois em "Editar".
+   Metas que já existem com o mesmo nome são mantidas (nada é sobrescrito). */
+const faixaPassos = (de, passo, n, a0, aPasso, casas = 1) => Array.from({ length: n }, (_, i) => ({ limite: Number((de + passo * i).toFixed(casas)), atingimento: Number((a0 + aPasso * i).toFixed(4)) }));
+const par = l => l.map(([limite, atingimento]) => ({ limite, atingimento }));
+const FX_TMR_N1 = par([[150, 100], [210, 90], [270, 80], [330, 70], [390, 60], [450, 50], [510, 40], [570, 30], [630, 20], [690, 10]]);
+const FX_TMR_N23 = par([[239, 100], [270, 80], [300, 60]]);
+const FX_CSAT_N1 = faixaPassos(4.1, 0.1, 10, 10, 10);
+const FX_CSAT_N23 = par([[4.6, 60], [4.7, 80], [4.8, 100]]);
+const FX_SLA = par([[90, 50], [95, 100]]);
+const FX_DISP = par([[70, 60], [75, 80], [80, 100]]);
+const FX_ATEND_H = faixaPassos(10, 1, 10, 10, 10, 0);
+const indM = (nome, unidade, casas, direcao, peso, faixas) => ({ nome, unidade, casas, direcao, base: 'proprio', peso, faixas });
+const planoM = (nome, alvo, tipo, valor, obs, indicadores) => ({ nome, escopo: alvo.funcionario_id ? 'colaborador' : 'subsetor', subsetor: alvo.funcionario_id ? null : alvo.subsetor, nivel: alvo.funcionario_id ? null : (alvo.nivel || null), funcionario_id: alvo.funcionario_id || null,
+  tipo_remuneracao: tipo, valor_remuneracao: valor, vigencia_inicio: null, vigencia_fim: null, observacao: obs, indicadores });
+const indsN1 = () => [indM('CSAT', 'numero', 1, 'maior', 53.8462, FX_CSAT_N1), indM('TMR', 'tempo', 0, 'menor', 23.0769, FX_TMR_N1), indM('Atendimentos por hora online', 'numero', 2, 'maior', 23.0769, FX_ATEND_H)];
+const indsN2 = () => [indM('CSAT', 'numero', 1, 'maior', 50, FX_CSAT_N23), indM('TMR', 'tempo', 0, 'menor', 25, FX_TMR_N23), indM('SLA (% até 20 s)', 'percentual', 0, 'maior', 25, FX_SLA)];
+const indsN3 = (csatCasas = 2) => [indM('CSAT', 'numero', csatCasas, 'maior', 35, FX_CSAT_N23), indM('TMR', 'tempo', 0, 'menor', 25, FX_TMR_N23), indM('Disponibilidade (% online)', 'percentual', 0, 'maior', 25, FX_DISP), indM('SLA (% até 20 s)', 'percentual', 0, 'maior', 15, FX_SLA)];
+const cargoInad = c => { const n = norm(c); return /supervis|coorden|lider/.test(n) ? 30 : /auxiliar/.test(n) ? 50 : /assistente/.test(n) ? 30 : /analista/.test(n) ? 25 : null; };
+const MODELOS_META = [
+  { id: 'n1', titulo: 'Atendimento N1', desc: 'Atendentes: até R$ 1.300 (CSAT R$ 700 · TMR R$ 300 · atend./hora R$ 300). Gestoras: até 30% do salário.', alvo: { sub: /atend/i, niv: 'N1' }, pessoas: ['Fernanda Coelho', 'Natielle Carvalho'],
+    planos: (g, ps) => [planoM('Meta N1 Atendimento', g, 'valor', 1300, 'Atendentes N1. CSAT R$ 70 por 0,1 acima de 4,0; TMR e atend./hora por faixas. Atend./hora só paga com CSAT >= 4,2. #arredondar #condicao Atendimentos por hora online | CSAT | 4,2', indsN1()),
+      ...ps.map(p => planoM(`Meta N1 Gestora - ${p.nome}`, { funcionario_id: p.id }, 'percentual', 30, 'Gestora N1: variável de até 30% do salário sobre a média do time informada pelo administrador. #arredondar',
+        [indM('CSAT', 'numero', 1, 'maior', 54, FX_CSAT_N1), indM('TMR', 'tempo', 0, 'menor', 23, FX_TMR_N1), indM('Atendimentos por hora online', 'numero', 2, 'maior', 23, FX_ATEND_H)]))] },
+  { id: 'n2', titulo: 'Atendimento N2', desc: 'Atendentes: 15% do salário (CSAT 50% · TMR 25% · SLA 25%). Supervisão: 30%.', alvo: { sub: /atend/i, niv: 'N2' }, pessoas: ['Rayenne Lisboa'],
+    planos: (g, ps) => [planoM('Meta N2 Atendimento', g, 'percentual', 15, 'Atendentes N2. #arredondar', indsN2()), ...ps.map(p => planoM(`Meta N2 Supervisão - ${p.nome}`, { funcionario_id: p.id }, 'percentual', 30, 'Supervisão N2: resultado do time informado pelo administrador. #arredondar', indsN2()))] },
+  { id: 'n3', titulo: 'Atendimento N3', desc: 'Atendentes: 15% do salário (CSAT 35% · TMR 25% · Disponibilidade 25% · SLA 15%). Supervisão: 30%.', alvo: { sub: /atend/i, niv: 'N3' }, pessoas: ['Nathalia Dias'],
+    planos: (g, ps) => [planoM('Meta N3 Atendimento', g, 'percentual', 15, 'Atendentes N3 (CSAT lido com 2 casas). #arredondar', indsN3()), ...ps.map(p => planoM(`Meta N3 Supervisão - ${p.nome}`, { funcionario_id: p.id }, 'percentual', 30, 'Supervisão N3: resultado do time informado pelo administrador. #arredondar', indsN3()))] },
+  { id: 'est', titulo: 'Associados Estratégicos', desc: 'Auxiliar e assistente de clientes estratégicos: 50% do salário (CSAT 35% · TMR 25% · Disponibilidade 25% · SLA 15%).', pessoas: ['Charles Goncalves Da Silva', 'Talita De Melo Oliveira Pinho'],
+    planos: (g, ps) => ps.map(p => planoM(`Meta Associados Estratégicos - ${p.nome}`, { funcionario_id: p.id }, 'percentual', 50, 'Associados estratégicos (CSAT com 1 casa). #arredondar', indsN3(1))) },
+  { id: 'ativ', titulo: 'Ativação', desc: '45.000 kWh cooptados = 100% do salário. Piso: 60% da meta (27.000 kWh) paga 60%; abaixo disso, nada. Teto: 110%.', alvo: { sub: /ativ/i },
+    planos: g => [planoM('Meta Ativação', g, 'percentual', 100, 'Meta individual de 45.000 kWh cooptados = 100% do salário. Piso 60% da meta (27.000 kWh = 60%); teto 110% (49.500 kWh = 110%). Pagamento proporcional em degraus de 1%.',
+      [indM('kWh cooptados', 'numero', 0, 'maior', 100, [{ limite: 27000, atingimento: 60 }, ...Array.from({ length: 50 }, (_, i) => ({ limite: 450 * (61 + i - 0.5), atingimento: 61 + i }))])])] },
+  { id: 'inad', titulo: 'Inadimplência', desc: 'Base por cargo: analista 25%, auxiliar 50%, assistente 30%, supervisão 30%. Informe o atingimento final da recuperação por faixa e a recuperação total.', alvo: { sub: /inadim/i }, porPessoa: true,
+    planos: (g, ps) => ps.map(p => planoM(`Meta Inadimplência - ${p.nome}`, { funcionario_id: p.id }, 'percentual', cargoInad(p.cargo), 'O administrador informa o atingimento final da recuperação por faixa de atraso (meta móvel dos 3 meses) e a % recuperada total. #arredondar',
+      [indM('Recuperação por faixa de atraso (atingimento final)', 'percentual', 1, 'maior', 60, par([[60, 40], [70, 60], [80, 80], [90, 100], [100, 120], [110, 150]])), indM('Recuperação total (%)', 'percentual', 0, 'maior', 40, par([[41, 25], [43, 50], [45, 75], [47, 100]]))])) },
+  { id: 'canais', titulo: 'Canais Estratégicos (Reclame Aqui)', desc: 'Por avaliação com problema resolvido e "voltaria a fazer negócio": nota 10 = R$ 200 (ponto focal) / R$ 100 (time); nota 9 = R$ 100 / R$ 50. Informe, por mês, quantas avaliações de cada nota. Vale até 100 avaliações de cada nota por mês.',
+    pessoas: ['Sigiania Do Amaral Trajano', 'Lianne Maria Dos Santos Cruz Silva', 'Gabriela Guedes Dos Reis', 'Hanna Leticia Santos De Jesus'], focal: 'Sigiania Do Amaral Trajano',
+    planos: (g, ps, focal) => ps.map(p => planoM(`Meta Canais Estratégicos - ${p.nome}`, { funcionario_id: p.id }, 'valor', focal(p) ? 20000 : 10000, `Reclame Aqui: informe quantas avaliações com problema resolvido e "voltaria a fazer negócio". Nota 10 = R$ ${focal(p) ? '200' : '100'} cada; nota 9 = R$ ${focal(p) ? '100' : '50'} cada. #fator`,
+      [indM('Avaliações nota 10 (resolvido e voltaria a fazer negócio)', 'numero', 0, 'maior', 50, faixaPassos(1, 1, 100, 2, 2, 0)), indM('Avaliações nota 9 (resolvido e voltaria a fazer negócio)', 'numero', 0, 'maior', 50, faixaPassos(1, 1, 100, 1, 1, 0))])) }
+];
+/* acha a pessoa pelo nome (todas as palavras do nome informado precisam estar no nome cadastrado) */
+function achaPessoa(nome) {
+  const t = norm(nome).split(/\s+/), c = pessoas().filter(f => { const n = norm(f.nome); return t.every(x => n.includes(x)); });
+  return c.length === 1 ? c[0] : c.length > 1 ? (c.find(f => norm(f.nome) === norm(nome)) || null) : null;
+}
+function abrirModelosMeta() {
+  const subs = unicosOrg('subsetor'), nivs = unicosOrg('nivel'), sel = new Map();
+  const linhas = MODELOS_META.map(m => {
+    const st = { on: true, sub: '', niv: '' };
+    if (m.alvo) { st.sub = subs.find(x => m.alvo.sub.test(x)) || ''; st.niv = m.alvo.niv ? (nivs.find(x => norm(x) === norm(m.alvo.niv)) || nivs.find(x => norm(x).includes(norm(m.alvo.niv))) || '') : ''; }
+    sel.set(m.id, st);
+    const achadas = (m.pessoas || []).map(n => ({ n, f: achaPessoa(n) }));
+    const cx = h('input', { type: 'checkbox', checked: true, 'data-modelo': m.id, onchange: e => { st.on = e.target.checked; } });
+    const sSub = m.alvo ? h('select', { 'aria-label': 'Subsetor de ' + m.titulo, onchange: e => { st.sub = e.target.value; } }, h('option', { value: '' }, 'Subsetor...'), subs.map(x => h('option', { value: x }, x))) : null; if (sSub) sSub.value = st.sub;
+    const sNiv = m.alvo && m.alvo.niv ? h('select', { 'aria-label': 'Nível de ' + m.titulo, onchange: e => { st.niv = e.target.value; } }, h('option', { value: '' }, 'Todos os níveis'), nivs.map(x => h('option', { value: x }, x))) : null; if (sNiv) sNiv.value = st.niv;
+    return h('div', { class: 'card panel', style: 'margin-bottom:10px', 'data-modelo-linha': m.id },
+      h('label', { class: 'check' }, cx, h('strong', { text: ' ' + m.titulo })), h('p', { class: 'hint', text: m.desc }),
+      sSub || sNiv ? h('div', { class: 'form-grid' }, sSub ? h('div', { class: 'field' }, h('label', { text: 'Vale para o subsetor' }), sSub) : null, sNiv ? h('div', { class: 'field' }, h('label', { text: 'Nível' }), sNiv) : null) : null,
+      achadas.length ? h('p', { class: 'hint' }, achadas.map(a => a.f ? `✓ ${a.f.nome}` : `⚠ ${a.n}: não encontrada(o) em Colaboradores`).join(' · ')) : null);
+  });
+  const log = h('div', { class: 'hint', id: 'modelos-log' });
+  const b = h('button', { class: 'btn primary', type: 'button', id: 'modelos-criar', onclick: async () => {
+    b.disabled = true; const out = [];
+    const existentes = new Set(S.metaPlanos.map(p => norm(p.nome)));
+    for (const m of MODELOS_META) {
+      const st = sel.get(m.id); if (!st.on) continue;
+      const ps = (m.pessoas || []).map(achaPessoa).filter(Boolean);
+      (m.pessoas || []).forEach(n => { if (!achaPessoa(n)) out.push(`⚠ ${m.titulo}: "${n}" não encontrada(o); ajuste o cadastro e rode de novo.`); });
+      let alvo = null, lista = ps;
+      if (m.alvo) { if (!st.sub) { out.push(`⚠ ${m.titulo}: escolha o subsetor.`); continue; } alvo = { subsetor: st.sub, nivel: st.niv || null }; }
+      if (m.porPessoa) { lista = pessoas().filter(f => norm(f.subsetor) === norm(st.sub) && cargoInad(f.cargo)); const sem = pessoas().filter(f => norm(f.subsetor) === norm(st.sub) && !cargoInad(f.cargo)); sem.forEach(f => out.push(`⚠ ${m.titulo}: cargo "${f.cargo || '—'}" de ${f.nome} não reconhecido (analista, auxiliar, assistente ou supervisão); crie a meta dessa pessoa à mão.`)); }
+      const planos = m.planos(alvo, lista, p => norm(p.nome) === norm(m.focal || ''));
+      for (const pl of planos) {
+        if (existentes.has(norm(pl.nome))) { out.push(`= ${pl.nome}: já existia, mantida.`); continue; }
+        try { await api.salvarMetaPlano(pl); existentes.add(norm(pl.nome)); out.push(`✓ ${pl.nome}`); }
+        catch (e) { out.push(`✗ ${pl.nome}: ${erroAmigavel(e)}`); }
+      }
+    }
+    subst(log, h('ul', {}, out.map(t => h('li', { text: t }))));
+    b.disabled = false; S.metas.aba = 'metas'; await refrescarV11();
+  } }, 'Criar metas selecionadas');
+  const dlg = modal({ titulo: 'Carregar modelos de meta', largo: true, corpo: h('div', {}, h('p', { class: 'hint', text: 'Cria as metas das planilhas e das regras enviadas. Depois você só lança os resultados de cada mês. Metas com o mesmo nome não são duplicadas.' }), linhas, log),
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Fechar'), b] });
 }
 
 /* ---- Simulador ---- */
@@ -5240,7 +5412,7 @@ function abrirFormMeta(p = null, copia = false) {
       const faixas = [];
       String(ind.faixasTxt || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
         const m = /^(.+?)\s*(?:=|:|;|→|->)\s*([\d.,]+)\s*%?$/.exec(l); const lim = m ? parseValor(ind.unidade, m[1]) : NaN, at = m ? parseValor('numero', m[2]) : NaN;
-        if (!m || lim == null || !Number.isFinite(lim) || !Number.isFinite(at) || at < 0 || at > 100) falhas.push(`${rot}: faixa inválida "${l}"`); else faixas.push({ limite: lim, atingimento: at });
+        if (!m || lim == null || !Number.isFinite(lim) || !Number.isFinite(at) || at < 0 || at > 200) falhas.push(`${rot}: faixa inválida "${l}"`); else faixas.push({ limite: lim, atingimento: at });
       });
       if (!faixas.length) falhas.push(`${rot}: informe ao menos uma faixa de atingimento`);
       inds.push({ id: ind.id, nome: ind.nome.trim(), unidade: ind.unidade, casas: ind.casas, direcao: ind.direcao, base: ind.base, peso, faixas });
