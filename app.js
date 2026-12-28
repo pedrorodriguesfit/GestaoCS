@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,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'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.12.28-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.28-b';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -18,6 +18,7 @@ const TEMAS = [
   { nome: 'Estratégia', cor: '#4d7c0f' }
 ];
 const BUCKET_GERENCIA = 'gerencia-anexos';
+const BUCKET_VAGAS = 'vagas-anexos';        // anexos dos cards de vagas e movimentações (atualizacao_13)
 const BUCKET_AVISOS = 'avisos-anexos';      // anexos e comentários dos avisos (atualizacao_09)
 const BUCKET_ANALISES = 'analises-anexos';  // anexos das avaliações de atendimento (atualizacao_09)
 const MAX_ARQUIVO = 10 * 1024 * 1024;   // 10 MB por arquivo (o mesmo limite está no bucket do Supabase)
@@ -527,7 +528,7 @@ function criarApiDemo() {
       const demandas = db.demandas.filter(x => podeVerDem(p, x)), idsDem = new Set(demandas.map(x => x.id));
       const idsAv = new Set(avisos.filter(a => participaAviso(p, a)).map(a => a.id)), idsAn = new Set(analises.map(a => a.id));
       return clone({ avComentarios: db.avComentarios.filter(c => idsAv.has(c.aviso_id)), avAnexos: db.avAnexos.filter(x => idsAv.has(x.aviso_id)).map(({ dados, ...resto }) => resto), anAnexos: db.anAnexos.filter(x => idsAn.has(x.analise_id)).map(({ dados, ...resto }) => resto), perfis: db.perfis, funcionarios: db.funcionarios, naturezas: db.naturezas, avisos, analises, lugares: db.lugares,
-        vagas: adm ? (db.vagas || []) : [], topicos: adm ? db.topicos : [], comentarios: adm ? db.comentarios : [], anexos: adm ? db.anexos.map(({ dados, ...resto }) => resto) : [],
+        vagas: adm ? (db.vagas || []) : [], vagasAnexos: adm ? (db.vagasAnexos || []).map(({ dados, ...resto }) => resto) : [], topicos: adm ? db.topicos : [], comentarios: adm ? db.comentarios : [], anexos: adm ? db.anexos.map(({ dados, ...resto }) => resto) : [],
         demandas, demOpcoes: db.demOpcoes, demAndamento: db.demAndamento.filter(a => idsDem.has(a.demanda_id)),
         demAnexos: db.demAnexos.filter(a => idsDem.has(a.demanda_id)).map(({ dados, ...resto }) => resto),
         notificacoes: db.notificacoes.filter(n => n.perfil_id === p.id).sort((a, b) => b.criada_em.localeCompare(a.criada_em) || b.id - a.id).slice(0, 300) });
@@ -809,7 +810,19 @@ function criarApiDemo() {
       admin(); const v = (db.vagas || []).find(x => x.id === id); if (!v) throw new Error('Card não encontrado.');
       Object.assign(v, clone(patch)); salvar(); return wait();
     },
-    async excluirVagaMov(id) { admin(); db.vagas = (db.vagas || []).filter(x => x.id !== id); salvar(); return wait(); },
+    async excluirVagaMov(id) { admin(); db.vagas = (db.vagas || []).filter(x => x.id !== id); db.vagasAnexos = (db.vagasAnexos || []).filter(x => x.vaga_id !== id); salvar(); return wait(); },
+    async anexarVagaMov(vaga_id, arquivos) {
+      const p = admin(); db.vagasAnexos = db.vagasAnexos || []; db.seq.vagax = db.seq.vagax || 0; const falhas = [];
+      for (const f of (arquivos || [])) {
+        if (f.size > MAX_ARQUIVO_DEMO) { falhas.push(`${f.name}: na demonstração só cabem arquivos de até 400 KB`); continue; }
+        let novo = null;
+        try { const dados = await lerDataUrl(f); novo = { id: ++db.seq.vagax, vaga_id, nome: f.name, caminho: 'demo/vagas/' + db.seq.vagax, tamanho: f.size, tipo: f.type || null, dados, criado_por: p.id, criado_por_nome: p.nome, criado_em: new Date().toISOString() }; db.vagasAnexos.push(novo); salvar(); }
+        catch (e) { if (novo) db.vagasAnexos = db.vagasAnexos.filter(x => x !== novo); falhas.push(`${f.name}: não foi possível guardar o arquivo no navegador`); }
+      }
+      return falhas;
+    },
+    async excluirAnexoVaga(a) { admin(); db.vagasAnexos = (db.vagasAnexos || []).filter(x => x.id !== a.id); salvar(); return wait(); },
+    async urlAnexoVaga(a) { admin(); const x = (db.vagasAnexos || []).find(y => y.id === a.id); if (!x) throw new Error('Anexo não encontrado.'); return URL.createObjectURL(await (await fetch(x.dados)).blob()); },
     async criarFuncionario(d) {
       orgEd(); if (!String(d.nome || '').trim()) throw new Error('Informe o nome');
       const novo = { matricula: null, cargo: null, subsetor: null, nivel: null, admissao: null, horario_trabalho: null, horario_almoco: null, regime: null, vaga: false, superior_id: null, gestor_id: null, gestor_nome: null, apelido: null, cor_equipe: null, ...d, id: ++db.seq.func, nome: d.nome.trim() };
@@ -1244,7 +1257,10 @@ function criarApiSupabase(sb) {
         paginado(() => sb.from('topico_anexos').select('*').order('criado_em').order('id'))
       ]).catch(e => ({ erro: e })) : Promise.resolve([[], [], []]);
       /* Vagas e movimentações internas: só o administrador carrega (salário e motivo ficam só nesta tabela, que só o admin lê) */
-      const vagasP = adm ? paginado(() => sb.from('vagas_movimentacoes').select('*').order('criado_em', { ascending: false }).order('id', { ascending: false })).catch(e => ({ erro: e })) : Promise.resolve([]);
+      const vagasP = adm ? Promise.all([
+        paginado(() => sb.from('vagas_movimentacoes').select('*').order('criado_em', { ascending: false }).order('id', { ascending: false })),
+        paginado(() => sb.from('vagas_anexos').select('*').order('criado_em').order('id'))
+      ]).catch(e => ({ erro: e })) : Promise.resolve([[], []]);
       const lugaresP = paginado(() => sb.from('lugares').select('*').order('lugar')).catch(() => { lugaresIndisponivel = true; return []; });
       /* Gestão de Demandas (o banco só entrega ao gestor as demandas dele) e Notificações (só as do próprio perfil) */
       const demP = Promise.all([
@@ -1268,8 +1284,8 @@ function criarApiSupabase(sb) {
         paginado(() => sb.from('analises').select('*').order('data_atendimento', { ascending: false }).order('id', { ascending: false }))
       ]);
       const lugares = await lugaresP;
-      const vg = await vagasP; let vagas = [], vagasIndisponivel = false;
-      if (vg && vg.erro) { if (TABELA_AUSENTE.test(String(vg.erro.message || vg.erro))) vagasIndisponivel = true; else throw vg.erro; } else vagas = vg || [];
+      const vg = await vagasP; let vagas = [], vagasAnexos = [], vagasIndisponivel = false;
+      if (vg && vg.erro) { if (TABELA_AUSENTE.test(String(vg.erro.message || vg.erro))) vagasIndisponivel = true; else throw vg.erro; } else [vagas, vagasAnexos] = vg;
       const ger = await gerP; let gerIndisponivel = false, topicos = [], comentarios = [], anexos = [];
       if (ger.erro) { if (/does not exist|Could not find the table|schema cache|42P01/i.test(String(ger.erro.message || ger.erro))) gerIndisponivel = true; else throw ger.erro; }
       else [topicos, comentarios, anexos] = ger;
@@ -1282,7 +1298,7 @@ function criarApiSupabase(sb) {
       const nt = await notP; let notificacoes = [], notifIndisponivel = false;
       if (nt.error) { if (TABELA_AUSENTE.test(String(nt.error.message || nt.error))) notifIndisponivel = true; else throw nt.error; }
       else notificacoes = nt.data || [];
-      return { perfis, funcionarios, naturezas, avisos, analises, lugares, lugaresIndisponivel, vagas, vagasIndisponivel, topicos, comentarios, anexos, gerIndisponivel, demandas, demOpcoes, demAndamento, demAnexos, demIndisponivel, notificacoes, notifIndisponivel, avComentarios, avAnexos, anAnexos, avExtraIndisponivel };
+      return { perfis, funcionarios, naturezas, avisos, analises, lugares, lugaresIndisponivel, vagas, vagasAnexos, vagasIndisponivel, topicos, comentarios, anexos, gerIndisponivel, demandas, demOpcoes, demAndamento, demAnexos, demIndisponivel, notificacoes, notifIndisponivel, avComentarios, avAnexos, anAnexos, avExtraIndisponivel };
     },
     async criarAviso(d, arquivos) {
       const linha = { funcionario_id: d.funcionario_id, natureza: d.natureza, data_inicio: d.data_inicio, data_fim: d.data_fim, observacao: d.observacao || null, ...horarioAviso(d) };
@@ -1584,7 +1600,27 @@ function criarApiSupabase(sb) {
       const r = ok(await sb.from('vagas_movimentacoes').update(patch).eq('id', id).select('id'));
       if (!r.length) throw new Error('Você não tem permissão para esta ação.');
     },
-    async excluirVagaMov(id) { await removido(sb.from('vagas_movimentacoes').delete().eq('id', id)); }
+    async excluirVagaMov(id) {
+      let caminhos = []; try { caminhos = ok(await sb.from('vagas_anexos').select('caminho').eq('vaga_id', id)).map(a => a.caminho); } catch { /* ok */ }
+      await removido(sb.from('vagas_movimentacoes').delete().eq('id', id));
+      if (caminhos.length) { try { await sb.storage.from(BUCKET_VAGAS).remove(caminhos); } catch { /* arquivo órfão não aparece para ninguém */ } }
+    },
+    async anexarVagaMov(vaga_id, arquivos) {
+      const falhas = [];
+      for (const f of (arquivos || [])) {
+        const ext = (f.name.match(/\.[A-Za-z0-9]{1,8}$/) || [''])[0].toLowerCase(), caminho = `vagas/${vaga_id}/${crypto.randomUUID()}${ext}`;
+        try {
+          if (f.size > MAX_ARQUIVO) throw new Error('O arquivo é maior que 10 MB.');
+          const up = await sb.storage.from(BUCKET_VAGAS).upload(caminho, f, { contentType: f.type || 'application/octet-stream', upsert: false });
+          if (up.error) throw up.error;
+          const ins = await sb.from('vagas_anexos').insert({ vaga_id, nome: f.name, caminho, tamanho: f.size, tipo: f.type || null, criado_por: S.perfil.id, criado_por_nome: S.perfil.nome });
+          if (ins.error) { try { await sb.storage.from(BUCKET_VAGAS).remove([caminho]); } catch { /* ok */ } throw ins.error; }
+        } catch (e) { falhas.push(`${f.name}: ${erroAmigavel(e)}`); }
+      }
+      return falhas;
+    },
+    async excluirAnexoVaga(a) { await removido(sb.from('vagas_anexos').delete().eq('id', a.id)); try { await sb.storage.from(BUCKET_VAGAS).remove([a.caminho]); } catch { /* idem */ } },
+    async urlAnexoVaga(a, baixar) { return urlAssinada(BUCKET_VAGAS, a, baixar); }
   };
 }
 
@@ -1600,7 +1636,7 @@ const S = {
   fAn: { id: '', atendente: '', resumo: '', avaliacao: '', pontos: '', canal: '', de: '', ate: '', gestor: '' },
   anLimite: 200,
   lugares: [], lugaresIndisponivel: false, colabIndisponivel: false, mapa: { modo: 'lugar', sel: null },
-  topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, vagas: [], vagasIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '', sub: 'topicos', vstatus: 'pendente', vtipo: '', vbusca: '' },
+  topicos: [], comentarios: [], anexos: [], gerIndisponivel: false, vagas: [], vagasAnexos: [], vagasIndisponivel: false, ger: { estado: 'abertos', tema: '', autor: '', busca: '', sub: 'topicos', vstatus: 'pendente', vtipo: '', vbusca: '' },
   ...estadoDemNotif(), ...estadoEscala(),
   org: { visao: 'planilha', busca: '', sub: '', nivel: '', gestor: '', regime: '', modalidade: '', tipo: 'todos', sort: { col: 'nome', dir: 1 }, aberto: null, achados: null, zoom: 1, arrasto: null, rolarPara: null, foco: null, autoAjuste: true },
   visao: 'cartoes', cal: { ano: new Date().getFullYear(), mes: new Date().getMonth() }, calPend: false
@@ -1643,7 +1679,7 @@ async function recarregar() {
   S.perfis = d.perfis; S.funcionarios = d.funcionarios; S.naturezas = d.naturezas; S.avisos = d.avisos; S.analises = d.analises;
   S.lugares = d.lugares || []; S.lugaresIndisponivel = !!d.lugaresIndisponivel;
   S.topicos = d.topicos || []; S.comentarios = d.comentarios || []; S.anexos = d.anexos || []; S.gerIndisponivel = !!d.gerIndisponivel;
-  S.vagas = d.vagas || []; S.vagasIndisponivel = !!d.vagasIndisponivel;
+  S.vagas = d.vagas || []; S.vagasAnexos = d.vagasAnexos || []; S.vagasIndisponivel = !!d.vagasIndisponivel;
   S.demandas = d.demandas || []; S.demOpcoes = d.demOpcoes || []; S.demAndamento = d.demAndamento || []; S.demAnexos = d.demAnexos || []; S.demIndisponivel = !!d.demIndisponivel;
   S.notifs = d.notificacoes || []; S.notifIndisponivel = !!d.notifIndisponivel;
   S.avComentarios = d.avComentarios || []; S.avAnexos = d.avAnexos || []; S.anAnexos = d.anAnexos || []; S.avExtraIndisponivel = !!d.avExtraIndisponivel;
@@ -4211,6 +4247,11 @@ function abrirFormVagaMov({ movimentacao = false, existente = null } = {}) {
   const iSal = inp('vg-salario', editar ? (existente.salario || '') : '', { placeholder: 'Ex.: 3.500,00', inputmode: 'decimal' });
   const iMotivo = h('textarea', { id: 'vg-motivo', maxlength: '2000', placeholder: 'Por que esta vaga está sendo aberta?', value: editar ? (existente.motivo || '') : '' });
   const erro = h('div', { class: 'err hidden', role: 'alert' });
+  /* anexos do card: os que já existem (ao editar) e os novos */
+  const arqs = seletorArquivos('Anexar arquivos');
+  const jaAnexos = editar ? anexosDaVaga(existente.id) : [];
+  const boxAnexos = h('div', { class: 'field span-all' }, h('label', { text: 'Anexos' }),
+    jaAnexos.length ? h('ul', { class: 'anexos' }, jaAnexos.map(linhaAnexoVaga)) : null, arqs.el);
 
   /* "Essa vaga será preenchida por movimentação interna?" + colaborador escolhido */
   const chk = h('input', { id: 'vg-mov', type: 'checkbox', checked: mov, onchange: () => { if (chk.checked) { mov = true; if (!colab) pedirColaborador(); } else { mov = false; colab = null; } desenharColab(); } });
@@ -4248,12 +4289,15 @@ function abrirFormVagaMov({ movimentacao = false, existente = null } = {}) {
     const base = { tipo: mov ? 'movimentacao' : 'vaga', funcionario_id: mov ? colab.id : null, funcionario_nome: mov ? colab.nome : null, dados,
       origem: mov ? posicaoDe(colab) : null, salario: iSal.value.trim() || null, motivo: iMotivo.value.trim() || null };
     const b = $('#vg-salvar'); b.disabled = true;
+    let falhasAnexo = [];
     const ok = await acao(async () => {
+      let idCard = existente ? existente.id : null;
       if (editar) await api.atualizarVagaMov(existente.id, base);
-      else await api.criarVagaMov({ ...base, status: 'pendente', criado_por: S.perfil.id, criado_por_nome: S.perfil.nome, criado_em: new Date().toISOString() });
+      else idCard = await api.criarVagaMov({ ...base, status: 'pendente', criado_por: S.perfil.id, criado_por_nome: S.perfil.nome, criado_em: new Date().toISOString() });
+      if (idCard != null && arqs.arquivos().length) falhasAnexo = await api.anexarVagaMov(idCard, arqs.arquivos());
       await atualizarDepois();
     }, editar ? 'Card atualizado.' : (mov ? 'Movimentação registrada. Falta aprovar ou negar.' : 'Vaga registrada. Falta aprovar ou negar.'));
-    if (ok) { dlg.close(); S.ger.vstatus = 'pendente'; render(); } else b.disabled = false;
+    if (ok) { dlg.close(); S.ger.vstatus = 'pendente'; render(); if (falhasAnexo.length) toast('Card salvo, mas alguns anexos falharam: ' + falhasAnexo.join(' · '), true); } else b.disabled = false;
   } },
     h('div', { class: 'form-grid' },
       h('div', { class: 'field span-all vg-chk' }, h('label', { class: 'chk-linha', for: 'vg-mov' }, chk, h('span', { text: 'Essa vaga será preenchida por movimentação interna?' })), boxColab),
@@ -4261,13 +4305,33 @@ function abrirFormVagaMov({ movimentacao = false, existente = null } = {}) {
       campo('vg-cargo', 'Cargo', iCargo), campo('vg-subsetor', 'Subsetor', iSub), campo('vg-nivel', 'Nível de atuação', iNivel), campo('vg-gestor', 'Gestor', sGest), boxOutro,
       campo('vg-horario', 'Horário de trabalho', iHor), campo('vg-almoco', 'Horário de almoço', iAlm), campo('vg-regime', 'Regime de trabalho', iReg), campo('vg-modalidade', 'Modalidade de trabalho', iMod),
       h('div', { class: 'span-all vg-restrito-form' }, h('strong', { text: 'Somente administradores veem estes dois campos' }), h('small', { text: ' · ficam só neste card e não aparecem em nenhuma outra aba.' })),
-      campo('vg-salario', 'Salário', iSal), h('div', { class: 'field span-all' }, h('label', { for: 'vg-motivo', text: 'Motivo da vaga' }), iMotivo)),
+      campo('vg-salario', 'Salário', iSal), h('div', { class: 'field span-all' }, h('label', { for: 'vg-motivo', text: 'Motivo da vaga' }), iMotivo), boxAnexos),
     dl('dl-vg-cargo', 'cargo'), dl('dl-vg-sub', 'subsetor'), dl('dl-vg-nivel', 'nivel'), dl('dl-vg-reg', 'regime'),
     h('datalist', { id: 'dl-vg-hor' }, [...new Set([...unicosOrg('horario_trabalho'), ...unicosOrg('horario_almoco')])].map(x => h('option', { value: x }))), erro);
   const dlg = modal({ titulo: editar ? 'Editar card' : (movimentacao ? 'Nova movimentação interna' : 'Nova vaga'), corpo: form, largo: true,
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'vg-salvar', type: 'submit', form: 'form-vaga' }, editar ? 'Salvar alterações' : 'Registrar para aprovação')] });
   if (mov && !colab && !editar) pedirColaborador();
   else setTimeout(() => { const a = $('#vg-cargo'); if (a) a.focus(); }, 30);
+}
+
+/* ---- anexos do card ---- */
+const anexosDaVaga = id => (S.vagasAnexos || []).filter(a => a.vaga_id === id);
+async function abrirAnexoVaga(a) {
+  try {
+    const previa = /^image\/|^application\/pdf$/.test(a.tipo || '');
+    const url = await api.urlAnexoVaga(a, !previa);
+    const l = h('a', { href: url, target: '_blank', rel: 'noopener', download: previa ? null : a.nome });
+    document.body.append(l); l.click(); l.remove();
+  } catch (e) { toast(erroAmigavel(e), true); }
+}
+function linhaAnexoVaga(a, removivel = true) {
+  return h('li', { class: 'anexo', 'data-anexo': a.id },
+    h('button', { type: 'button', class: 'anexo-nome', title: 'Abrir ou baixar', onclick: () => abrirAnexoVaga(a) }, a.nome),
+    h('small', { text: fmtTamanho(a.tamanho) }),
+    removivel ? h('button', { type: 'button', class: 'linkbtn danger-link', 'data-acao': 'excluir-anexo', onclick: async ev => {
+      if (!confirm(`Remover o anexo "${a.nome}"? Não é possível desfazer.`)) return;
+      if (await acao(async () => { await api.excluirAnexoVaga(a); await recarregar(); }, 'Anexo removido.')) { const li = ev.target.closest('li'); if (li) li.remove(); atualizarVagas(); }
+    } }, 'Remover') : null);
 }
 
 /* ---- aprovar / negar ---- */
@@ -4308,7 +4372,7 @@ async function negarVagaMov(c) {
   if (ok) { S.ger.vstatus = 'negado'; render(); }
 }
 function excluirVagaMov(c) {
-  if (!confirm('Excluir este card pendente? Não é possível desfazer.')) return;
+  if (!confirm('Excluir este card pendente e os anexos dele? Não é possível desfazer.')) return;
   acao(async () => { await api.excluirVagaMov(c.id); await atualizarDepois(); }, 'Card excluído.').then(ok => { if (ok) render(); });
 }
 
@@ -4359,6 +4423,7 @@ function cardVagaMov(c) {
     h('div', { class: 'vg-restrito' }, h('small', { class: 'vg-restrito-tit', text: 'Visível só para administradores' }),
       h('div', {}, h('strong', { text: 'Salário: ' }), h('span', { class: 'vg-salario', text: fmtSalario(c.salario) || '—' })),
       h('div', {}, h('strong', { text: 'Motivo da vaga: ' }), h('span', { class: 'vg-motivo', text: c.motivo || '—' }))),
+    anexosDaVaga(c.id).length ? h('div', { class: 'vg-anexos' }, h('small', { class: 'vg-restrito-tit', text: `Anexos (${anexosDaVaga(c.id).length})` }), h('ul', { class: 'anexos' }, anexosDaVaga(c.id).map(a => linhaAnexoVaga(a, false)))) : null,
     !pend ? h('div', { class: 'hint', text: `${c.status === 'aprovado' ? 'Aprovado' : 'Negado'} por ${c.decidido_por_nome || '—'} em ${fmtDH(c.decidido_em)}${c.status === 'negado' && c.motivo_recusa ? ` · Motivo: ${c.motivo_recusa}` : ''}` }) : null,
     pend ? h('div', { class: 'foot vg-acoes' },
       h('button', { class: 'btn sm primary', type: 'button', 'data-acao': 'aprovar', onclick: () => aprovarVagaMov(c) }, 'Aprovar'),
@@ -5158,7 +5223,7 @@ function aplicarV11(v) {
 /* o colaborador só consulta: o que não é dele fica vazio (no Supabase o próprio banco já bloqueia) */
 function limparParaColaborador() {
   (S.funcionarios || []).forEach(f => { if (S.perfil && f.id !== S.perfil.funcionario_id) { f.horario_trabalho = null; f.horario_almoco = null; } });
-  S.avisos = []; S.analises = []; S.topicos = []; S.comentarios = []; S.anexos = []; S.vagas = []; S.demandas = []; S.demAndamento = []; S.demAnexos = [];
+  S.avisos = []; S.analises = []; S.topicos = []; S.comentarios = []; S.anexos = []; S.vagas = []; S.vagasAnexos = []; S.demandas = []; S.demAndamento = []; S.demAnexos = [];
   S.avComentarios = []; S.avAnexos = []; S.anAnexos = []; S.pdis = []; S.pdiTopicos = []; S.pdiComent = []; S.pdiAnexos = []; S.fbReg = []; S.nineBox = [];
 }
 const podeVerFunc = f => !!f && !!S.perfil && (ehAdmin() || f.id === S.perfil.funcionario_id || f.gestor_id === S.perfil.id);
