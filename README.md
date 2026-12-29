@@ -161,3 +161,13 @@ dados_iniciais.sql    funcionários e gestores (rodar uma vez; NÃO enviar ao Gi
 3. **Administração > Acessos**: todo colaborador de Colaboradores e Organização que ainda não tem acesso aparece destacado em laranja com "E-mail pendente". Preencha o e-mail e clique em "Criar acesso".
 4. **Escala de trabalho > Baixar modelo** baixa o arquivo `modelo-escala.xlsx` (T = dia trabalhado, F = folga). O "Importar Excel" lê esse formato. Esse arquivo foi publicado com nomes fictícios (COLABORADOR 01...), porque o repositório é público.
 5. O leitor de Excel precisa estar publicado com o nome exato **`xlsx.full.min.js`** (antes estava salvo como `xlsx`, sem a extensão, o que causava o erro "Não foi possível carregar o leitor de Excel").
+
+## Atualização 18: Perfis vinculados, Horário de café e Fito Responde
+
+1. No Supabase, abra o **SQL Editor** e rode o arquivo `supabase/atualizacao_18_vinculos_cafe_fito.sql` inteiro.
+2. Envie para o GitHub `app.js`, `style.css`, `index.html` e o arquivo SQL.
+
+* **Horário de café**: coluna em Colaboradores e Organização. O supervisor preenche o dos liderados; o administrador, o de qualquer pessoa. Digite só o início (ex.: `15:00`); o fim (15 minutos depois) é calculado.
+* **Perfis vinculados**: em Administração, "Editar" um perfil e marque de quais perfis ele acessa o time. Vale só em uma direção.
+* **Exportar perfis (CSV)**: botão em Administração.
+* **Fito Responde**: o administrador importa uma planilha (colunas `Pergunta`, `Resposta`, `Orientação`; e/ou `Status`, `Tratativa`) ou cadastra item a item. O conteúdo fica só no banco, não no repositório. Perfis de acesso criados por você precisam marcar "Fito Responde" em Perfis e permissões.

@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQsAAABQCAYAAAAOa1DSAAAze0lEQVR42u2deZgcVbn/P++p7pmezEwm+84ewhIg7CCIgCg7CBEREBRl8aKggBd+Lrih1wtueK8igrIoiFfRq6CooKKiIKuyCSFsCQGSkD2zd1ed9/dHvTVzptOdmUlmyMTb53n6mZruqlOnqs77rff9vssRhripqgAR4EXEB9+3ALsAewC7ArOAaeDHAQ1AHR6PowvcWmApsBD4J/Ao8JiIvFzhPImIKLVWa7U2rE2GGiREJA6+2x44HHg7sBfojI045WrgSeB3wJ0i8vfgPBk41UCj1mptpDZVFVXNBf83q+p7VfX3qklR122xfRJV9aqJ90mnJkm7JkmHqhZ9+r0mwb6+Qj/3q+rZqtpcBhq1Vmu1NtI0C1WNRCSx7YmQfBCis4Gtgt1iQPCJK5UWSLH7GYpd8ygVF1IqLSFJ1uB9F4pHEZB6nBuNy00gX7cl9fXb09Awm/r67dS5Bg8okAv6fwn4b+BaEemsaRm1VmsjCCzM5HAikqhqATgfuBiYarskAPhu19nxoHS0/Z6u9gcpFl8kSVrx6oEIlRxKlG4jqAqK4tWj6vF4VAVxjeTrZtDYuDdjRr+N0c0H4FwhA45Mm3gauExEfl4OZLVWa7W2CcBCVV1GXKrqEcBXSAnLTItwcfFl17rmp7StuYNi93N4XwIpgCsAORSHKviePsHbUBSx38W2BVVPoiXTQCIKhZmMH3sck8fPpS4/yZN2lWkbPwL+XUReq2kZtVZrmwgsVDUnIrGqjgKuNI0iA4moVHxJVi+/jrY1t1OKlyNuFEiDCb+iBgwpCNjfnv+l93uttO0AhwKJ7yb2XdTlpzB14ilsMekMoqjRQ6IQRcBi4AIR+ZlpQRJ6Zmqt1mptGMEiAIrZwM3AHt7H3rkc3re5VcuuZvXK7xPHKxE3GqTOTAnKAKEXACDVKFJ5zrQLCTSNcsDIQMYBEYkvUUraaGyYxXbTz2fy2MMy4Mq0jK8Bl4qIr5kltVZrbwBYBEBxNPBDYIz3PnbO5dpb/8jriz9PV9c8XNSCUpeSlUqv9rCOBlFNewj3X4/2Yf+DQyUiTjrxWmLq+GPZecuLqMuN9d7H6lwuInW1nioiK2qAUWu1NoxgEQDFmcANoAKSQBK9vuQKViy7DiWHuMaUmEQBwWugGfT8PwjtoRxAVKqAD6QEqaM7XkNj/ZbM2faTTBy9N4mP48jlcqTk5/Ei8kINMGqt1oYBLAKg+DfgGog95Ijj5e6Vlz9Ka+sfcdH4HhJyYNxDNe1B1q+JBPtQcX8ByRH7Lrwqu2z5YWZNfTceHztcDngFOFJE/jncgJHxJAxh0Fu1U5VzMZmnaqD7D+CY4Ww18vlfASwCoDg95SjiBHKuu/slWbDgbLq6nsdF4/CaylyoPSiSag1VTY/Bag/r27+vuYJEqEJXvJZZU97F3tteiPeaOOciYAlwiIg8OxyAoaqOlEzdJJqLqspgha+madXaRoFFNoFU9TDgrjRsInJd3c/LCy+8j2JpKS5qwWu8wdoDgM+ITonMdFFUNTBVZD2ek+qAoTiQiM7iKraZeDhvnvVJEJc4XAQsAA4016obKi9JWYDaWGBroHm4cME0gWUi8nQIFKYl7AuMtv3C/ZeKyBPhvvZ3MrAdfYPd3oj2qIi018RwMwWLTIBUdWvgkTTRy2l3cZGb//xpFEuvI64Z1WQQb/8q4AFAjlLSQeJjoqgRkXwKGgM63rSJTJMJAQhA8nQUV7HNhEN5646XkeatuFx6XbwFKA6FKhyA627ApaS5MJPegOd3h4i8Q1XzpF6gGcCPgTdV2f83InK0xZ+oPedPkwbUjdkE829PEfnHUIJ2rQ1fy1WytW0y3QqMB5IkWRM99+J5dBZfx7kWEh+nsRNVAKCSuZEKtGkVmm6L5OkqrWLK2EOZ1HIAz772fbqKK4iiRnwGRhW1h/WZK8H/6qnLT+C5Zffi3FUcusO/57xPYueivYHrROQMy2uJhwAozgKuBupDm3yYnlvmHu4u0xz+x4AiLuMgEtJI147suYtIt6qeDVw+zGNdL2dRE8HNFCzoDeH+HPAmTxI7otzzCz/J2o5nyeXGE2uMEvVDTvbPPYjk6SyuZNr4w9l75hdwkmds8xzum3cpHcXl5KJGkow0DbQHTWm6PhGfIVeyzvlUqctP4KnFd9NQP5n9tz4j50lKjuh0Vf2LiFy3oXZ7ABRzge+Z0MYmmMNJGrqwb+OW3g4cAJSAfBWzxQXgAXCeCazfBCZIjdjczJoLJz7gVXUX4JOeJHFE0atLr+f1VXch0URK3hNrROwdibp0Wx0x2Xbv/4lGJJrulxBsa4SnjrbiaqaNP5p9Zn4JJ3m8lmgZNZODdvoG9XVT6Yy78OR7jo+D49P+e8+fEIxFHTFRn/9LXqnLj+NvC37M/GX34YhyHp8AX1fVmXbdbpBAIXbcWOAam/yZ0Mkb/fyAQ2wMAzm3N41qTDnwvMEmsKuJ4GYIFvaGUuAqIO+IaO+cJy+9djUSTSD2vo/wxz1gEKUfXPC/CW0owLbtqaO9tIYtJx7LPttfjkiaPOYkj2pCc8OWHLLzVRTqptEVd+Gp6zk+BJy+29G625SPxeGiRn43/1rWdC0Vl156I3C1XfdgBTyy4042fiJT9d8o9V2BtcF3EzbgGjbF213tXnnSGiW1tjmBRaBOHwm8LX2YGj236KsUfUJCPnh7mwBSSWiD7TLwSHA9GsVWE9/BvjM/2zOzxbZEohQwCtN42+yvUKibRmepE6WuryZTQXuIWReY4uD8JRWgntZiO3fPvwEg8t4nwOGqOteuP9oAQTtsgEKXDOGnzoDhRs1i5TdOcNf3iQfJLWSmWLX+vIHqnSLyUo3c3Pw0i2yyf0ZTgoClK3/HsjUPIm4MsdcUJAL1f33aQ892jwCnpkd7cQ3bTn4n+838ZHDKvnM9BIwjdrmSUYUZdJQ6Ualbr/ZQWeNwgVYSUfKQj1p4ZtmjPLXkrzjnxAbyJVWtM/VcBgkWUxlYAFY0hJ8VwLki8pcK/MRgWrP1l1/PuXI2TwaqhYgds77x/xY4y+51jbvYXAjOQKs4CHhT6k4rRS8uuQkvDcQKqq5/zwNU9VyIRLR3r2aHae9iv20vIo2kqC5fKWB4RhemcswuX+KOJz/Nqs7F1OWaSHxS0dOi5m2hH08JCk5Gcc+L/8usiXu7uqiQADsAp4jIDzbAO+IGACoCXAf8OjAhNkQLEKALeEJEXjeeZUPeymJv+dOAUVW4juz/ScBHgN364USy39aQli14smxs2TUvzkoiDiaILAPxWsTnJgSLYPtDmT28dPVf3cq2eeRyY4i9NzdpFc8HYRap4M1z0SOcRHQUVzN72rvZd9sLUPWI9P8iFnGmYUzmuF2/yM+f+AyrOpdUBYyqgFUhaMu5Bha3LeaRV//MAVsekU3kj6nqD+n1FAxFy3iM20Tkg0Nq+PeC/AaRhCZ09wzwXLeRFk3ezgDArcekmSsi9wy14NdAYgSYITbhJgLHZOrywtdvJ9F8oOqXE5mVScU48FykZGae1uJadp52yqCAYl0NYxIn7nY5zYXptJe6UCM9KxOcrh/uJKKkQuRGcf+iP1FKipFN9N2At1hE41ARldkEv09VnaoWVDUags+QhJQP8FwFEVkL3GYPzlcBRQc8JSL3qGrOPpX6cyKig9UoVHULVR0Tfldrm4azOMrs16St62V5fe0T4JooeYx7cOvwEj1uzErbRD1AseuM09hv2w8NGij6ahgpYJw057OMLkyjPe4FjL6u275cSVI23p59vOBcA6+1LeHpZY+H3oUzh+k+543Ei0UkGYLPkLxlB3IuIDbh7BpAl+22byIi1a51sGZTBtwXAm8eoOlXa8MIFseYsOhrq+6jM+7AU1fZJdkT19DrbcjAJDFvidcUKHabcSr7bXPuBgNFCBhePS2FSbx790/TXJjaBzCqEZxxH1dv3ziNWB1eczz82kPZhBTv/VGqOtq0raF8e23WKrSB00AE1G+gG3ogbbBemVobarBQ1UZgf3vAbvHqRyy2QXoEL15HGKN1BDDbV8nRWmxlzoxT2X+bczYaKHrtpRQwxhQm8p7dP0VLYSrtcTdKvqJHZh1zib7mSkmFKGrguVUvsbprtQDeOTeRNApyyN9eBj65QEUf8GeEzBUdoEAPG2bVxHXTaxa7eu+3AOgqrXYr2l8CGUWs0sft2GuK9I1hCNV/Tx2txTZ2mX4CB2x79pABRTlgjG2YyHv3+DhNdRPpjGM8uXXAIFZXxaXb+1HqWNXdznMrnw9NkbcOw+TM7PQuU88H9dkMNdVa+xdsOWBvizdIVne8FLUX1xBFjVZgtzzPonqGKRLRHXcwfczevGW7fxtyoKgEGKfv/lG+/dAVlLwiRFbvc+DFgEVS0Ji38kX2mbZ3Ntj9M5V6CIfdaUWO3w1sQxo52t+NydT5VcB/Wv6HbEKvwEBI31pdjH9xsNg9+2dl+wKKiafe5Uh6UtDDGhRiKeDpi9eHSV5eiaLRHDbrgh5Scrg0xxQwEqY1b8nxO57OLU9ez6h8E4lqv0ltGGB4BFEH1LNwzeLwrThLVZtEpG0IhDO7AeNJA5EO2oA+1pLGLWxqDWMgwV+lkWgyhOvcBN/VlonYALVxVvaAV3e+FngS1nVJxoErNe6TGJanPe5irxlzaWmYjNcEkeHVSJ1EePXsO/0Adp64J63FbpRcBa6iL6cS+9A7IojLs7RjDa3FnhosE0nrQgzFpM/exv9mQJGFTw/kU7S/yxkZBKkOAhxHVDMTMCn7rrag9gZoFtOz+7e2ewU+i6/QSgVmwnoUWVq4I0kSmgvT2X36USg67EBR3o7Z/nieWj6fkpeeBYw0KIijwXi9jb/XVHG0dnexuqtVmusas4CjGcC8IZz8U+i7etpAWjaWkUJwygDHPKI0CoubmQrMEZHfBt+9jXTpyxftuWRmny/jX5KgApmzfbRSnEu2OHjZcdkxEphqffopq4EqpvH48tqoQRCeC8dQdl4fLALmyq9jYzWLcdk/HcU2PPk+npC+bshonRRxT46OuMiOkw6iPjcKVe1JDBv4KytdsrC3OvjAzRFVZYvRWzB74m60lYp4cuvGVhD1jtc7EhUSL2mSuhe6SiXWdreFk33SEL8ph8ud+Ea2ugHsM9LI2ExQ9iJdDzfU9q4AjjKtI4sJiUXE2ycjmDXUTrJ9y13rGQhVOM4Hx8WV+gm+6xlDhe+TLOkuO7ZMc4rDY+34da5jYzWLUdnFdiVFEnKgUS/BST8FblQQ18AOE/cbtHRpWtEXETEy1KBRPW6A2kk6SmG/afvywGtPWuSorkN0kq1jEmyjacZrnHjai31ijsYM01t5MA8s887EI1AIN7dWYt10+FZgjdUf3R9oAuaQLqDVCZwFvAZcG3Ax7wd2Bu4RkV9XqWX6IXt2V4vIclU9xABqH+N9vklae+RA4HcicreqTgP2JCW+9wJ+LiJ/s/72AyYDJRG5SVX3B+YC84HrbVyNpIWMxgM/EpHHTaZ3Ad4DtAHXiMjKjeHhXPbGUDwlr+vUgFi3wE0QkEVEd5LQUpjK5KatDOXcICQoBYkVncuZt/xpXlj1AsWk2KMxDNAeBWCH8TMZUxhPd+JJfNRHe/DePgm9/wfbSQwl30erLAzDhE0CdXQgnyxz88YsfX4zsLFHatCUVDABc6RRqdsCvwBm2jP6M2l5xDXGNX3V7vvPgBNIE+SuVtVTDCByJpiTSRe0Kprw/sa0jwuAGw3w3ww8Bhxh4PUzVZ1jL6dfkhZa7gR+p6p7WD+323lLqno48ANgIWkdlavsWn5O6mVbDjygqrtav783U2sq8Esb6wZruLlQRfZGbqKuwrKD62aYikZ0J91MaNyKyOXMXdo/WGTaQFfcxc/m3cbfF/+drqQbcIwtjOf4Wcex77S9U5NGpF/AUVUa8w3MaJ7G35c8Q0Muj/dKhjfl2oTaJ0NL72W4KcSMr+i2SdJfanZW2OYW4D9M/dzUbsncAMjPkaoBaWDbl3+fBx4Rkc/bPscB14vIT1T1GeCTtu8XTRgLwF+BQ0lrnmZLZpxjz/Yae9ZnmJawCviOiHxVVe8A7hWR8+xc+5AGAd4FzBeRj9n3Y01T+CywQESOse//ZnPiR8AzwE9tfDsDt4rIjap6l82dTtLC0Wts35OA8SKydEO1i5whYb3gesKnIbKy/OtmmPaSm4IQUfTC2FFTBmeYK3g8Nz3xfR569SFG148hHzWiCiu61nLN328kkjx7TZ0zIJPEo0QI0xun8GD8FAWXagyVQCL9K73fiaAectJHFrqGcKJmROV3gC+T1qLQAZgknQFAjASNIsfm23KkeTlqUbGZVyqrlerNlSpAO9Bhb+E6kw/srf8+0yx2Av5Udo5pwFgT5Ah4wuZR3gQ9B7QAK1S1QF/PVw5IrEp7duyRpMWfiwFJ2mAgdZDNiT+biXSgaTsXAL8XkUtVdYrNt1YDDz8UN7EdqBcRzUWjpKSpxuB7iuVWr6wtkpKIo/ItA5ccE/6nlj3Nw4sfY3RhIrFPevp1roBzjv+dfxdzJs8mcgN3IIxrGNPHvOirWUjP+qsEmoWgiI9orGsIu1ozhKZHBPwxe5sMks0fSQsA6QCBccRpFMDrpOu4ICJddm+3J12lrt48CJlnwXaTWNN/uk1YvwrsICKvquqXzUQI20rgBRE5wfopiEiXqjaYJyLW3uAjDfrP7ludiJTM3NgTWBZwJc72L5lZ+gM7R70B0KGB9jFfVR83s6pLRE42oHpuY186OXvTjQMo5MdQ8hA5h9e+rseKEZA4YnI4N/hiTc+ueIFEcz1h5SFx6qSexe2rWdq+gunNkwdkjgA0RAV8D08h6wCDKuuaJqrkJEdLfVPIni8dojd6dvyvTQXOBxNgIHzMSIqIHIjSWBpJSGGeAUdai+M+Vb2PNDjuzcCzwP2kUbVNwWGjA89PHhhn/TwGXKOq84FzjSfANAIx4vKvqnqdEaNH2SJdBdMIMk9M+GZtst87gemq+g3TBE4182QMfReq+hzwPVXdBtjK5Pc84FLjM/5hc3ieyfV5qvoVI0+3DsaxQRXKsjVAtwe0uTBRSl7Ia9Rbhn89Yd7OOI7uZPCmaqIEOSZBlKi9/b3XQV+NV/CJ4COpzFmUaRaCUEoSWgqNjG1oBnDee3XOvTrE6r+aCrw5RwzmN9NxZ7Uz5qrqyWZC/MC8BmoA8tFg/wtIF9IG+Evw4jgGOMc8C2/FvIgZT2NcwH6kZQ4KwHstCvhKE1zs7X5WAKpfBBabt2O+mTa7ki6x+Yyqjgc+EIT636mqRwDvAB62a2g3MvT9pAGF7xaRR03LOIN0HZnPAFfSu27MBs3BnKHQoYBOGDUtKBjT/9of3uItVnetHfSJtx+3HbH+EdWIRJMeAXbi6I6LTGmcwOTG8X08Hv219mIXSeD9CEGij2ahvfxKdylm4rixNNU3KCDOueUGoCOFK9isBHPEuUECcBaRn1T4fRGwKPj/98H2K9lcEJE1ZopU7N+EeSXw9bLf7wu2V5lm0+c3c6+OE5FfmGcm629Ftn8W4CUiTxinEZ6jy4hVQiJXRH5nHpqq92SwYPFY1sfkpi0QV6Dkpc8ygD5bpTzbzmpr4lDyLG5f1uOZ6K9lbtE5k3Ziz0m78LdXHmdMYXQqugpdcYmOYpG5e76dvMsNKubi9dZV63IW5V6QYDsSoVhK2GbctMxujIDnRKR1Eydtba5tROaGBALkAhXch5GZAWcRVfotiJLMyGkpD4yqFEmZlT0MIzLLz0UaRfq1gGT1lfYP+qsUXVopgrOnv6DfDZ7T2bqfCRBNapxKU9141nSvJXI5fD/FeFFBXD0vr11CV9xNIVc/MI+IQITjw3udxqjcKB585Um64iKoMK6hhbN3P4kDt9gdVR0QUDg740srlyDqUu1C+9csANQLu0zZhmASPBTYl7VgqN5WtzkP3oQk6e/7cgDIfrPteADniMt5kwGc62XgGwMZs/Xn+zvvcHBeObPPFgLbFnINftrord3SJf+g4Ap4tG8B3orLEOZY0r6a51a9xC4TdzAy0vWDFalwN+YbOH/vU5m7w9t4rXUZ9VEd242bwah8YcCkZpqLIqztaufF5YvJS54k8esCQwVys6gJLfVNGVhkwVB/qpkgG0xw1u7ZRmg9I4zQrmAVpPbO/ZlqtuOEXSh6wQf5IFUX8rGMzpIX7l306AblhKgq05onsve0ndl18kxG5Qv4nloYAyA1UzTjH689z9LWNThyqWZRHrlp29lvqo6OriI7TdqKCU2js6CpNaQBN1Ar4bYhrVi7BRum9Yx0oCCwfX6VvVlnT5zNqLoWuhOtUjU72PaO2CuFqIEHX32KRWuXWK2JAYZqW7i3at9EMjeYkHEDlbvnPQJeUq6iQnh3XwAR1AulWDl01hxM1VPgTyKyYjMJrd5Uc+Vf7q1eqxY+uAnwO9JQ1WhsYYzuMH4n2uJSmsEZlNNLyjI2M4FU7+gqlrj1qV/3aAyDRFacOJy4QWknKfkp/HPJAh5eOJ+GqEAc+745IN7cqYlYDEYKFF3dJaaNnsCB2+4cmiC3jFSCbqhkYyOOyf0r3pDBLEvwfx4s7C26kjSRBSA5eMsD0rqWKiTepUJWQaXPhDJOPA1RAw8seoq7X3iASByJDr8Wn3Ioynfv/y1xrD1jSkx76AUJ0zZsvKjQ2tXNETvvSWN9IQvHfpXe4KlkiAVURgBIhAspD9d4NhszJFiPZEdV3c00jFoN0QGqlpmf1u08YSbbj9mW9u7uHtW+Vwip8OaGOFEaXAPXP3oHz61YNOyAEfuEyDlu+8dfeGThczTkGojjECQqZ5uqF7qLMeNHtTB39zdl3IQA3xWRDnpXRx9KoGgdAWAhwAPDeA7P5qWR5QwwTgC+OZglDDLT5f+a+eKCohp/Iw1XdYIkx888lDj2aGByaEYO9hHCVL1PEkAdcey54s83s7x9NZEV1x3qlnhPzkX8fdELfOfe39CYG2VjXTcNPQvSSux/QVjT3sXJex3I+KZm9d5nxOZ37OEPdsDVSuWVSKMeu0mzCmF4SVNP9fJ8edJcg59uhOaUo3oJwGxdkYc3o7mfFYRZAbxFVQ/NSgH0AxRRZrqEAVmbm0a1MZpF1sEXMsJwjyk7scfk2azt6khT1nuEMFDvEykzR5S81PF662ou/8NNtHZ3DIrwHChQRM7x7NJXueyOm8E7VKWyB6SsdgVeaO8ssu2EKZyy75sBEqts/k0RWWpaxWAFeqwJUr39zT5544HOEJEFWZWjYZwHzXbeQtk46kjTpN9jEYEbGmw2pkr/2bXeBtxqqvzmUOW7xYrO3EmaHfpNS7jS9QlUEFDVoqrNGe8xhMIcDedFb8zynBIM0lmE2O+Bw4DklbVLo0vu+q+eFc9VqyVjBRyCQiSOtV0dzJ68LV848gPmDlWcyJAAxTNLFvGxn95Ae3c3dVGexPuq4wnjLJw41nR08N/v+QAHzdrJJ95L5NxS0nyBtfTmEQwIoe3Gn0xaXKRcjV1NWlFp0XACRfDcDgN2KRuHkuYD3C0iL2/IOILrPJZ0YeTy61RgnojcHe4/hNeX1Yv4Mqm36tcbk41rgOCBY4EPiciRqnoZ8AXgwyLy7eycVd7IlwDnA1sYKC4GzrKKV1lEZrkwhvU4XTmXZM9vGvBr0lIG37UXVzEAkD73vKx2Z/ibD59xsI+z8/3Yjj/JxlNeGzYJNKY+55Uy9SqxCjuPeu9xzrk75t0r33noF4wpNBMnSb9CmQFGTiJWd7axx/Tt+cJRH6CQq9sowOgBisWLuOi2G2jv7qI+V5cGYAUUXp+Qbnq/y7mI5a2tnLr/gXzquLkk3seRcznShJ+bhysd/A3QKDarcWxKsCgL5T6BNHP0LcblvEiadj7NUsvzljIeysYppPUq7ietnJUjLXv3dRG5rxLIDGJsO5DmaV0kIt8oB+sNfIGsc6yqLgBWisie1cZb7Zy5UL2ym/K4qn7VOff/Eu/j43d8S+6JxS9y/4InGV1oIk6SfrM5IY2ObK5r4pGXn+PTd97EF44+k0J+wwAjA4onX13Ix267kY7uIvW5Okol34PPlapghZrO6vZOdp62JRcfcSze+8SA4jcbCxQVUJ9qKD/cYED1WIiNHkc/1znig4qyledVtVFVtyYN6+8krWI1W1U/agDwflW9QUS6A6HJrvtw46IOrqR5GKhNAI4GdjS+6FnS8nbLSVPFdyctgZcAj9sc7Ax4p52s8ngM/NmAbX/gYDMFlwCPishfVXUcaVbpzqRlJpaS1k55PNAII9JCOvvZOeszwt3GO4W0pucM4CnS+p+dqlpHmsq/G2l1+g6poGpl5ecfJC1gmrR2d0SX3PltFq1+nVH5ArH364BEJdDI3uirOtrYZ8sd+I9jBw8YGVA8/soCLv7xjXQWSxRy+T5jCIGhHDicCN2lhIZ8HTf/24fYeuJEb1rTKru+18yOr0Vs/gtqFkEGpqrqecClBp7bqepngM8D54rId1X1aTNJ5xuP9a1sjVoRKanqxcDXgI+bNlEq+/0A0pqZE0yo643TusD6Wma/LbbfxgF/I8363oa0/F3WnjYQu5a0fkYnaYGd6UC7iDSp6pmk9T1b7TPNjn0/8H3SAr4/N6FfbmAx2e7joaq6O/AHG8drdvzDNp4x9GZfLwbWuHLyw94S3cBpQHvivTTXj/KfPuxMWuqbae8u9iZrBR6Sym5KKJYSRtc38cCLz/KpX/6AYhzjRAZEemZA8Y+XX+Kjt95AZ3eJOpenlAVeVYr9CLwgqFAsKUmifPXU97D1xIkaJ4l3zjng/SLyqnmEakDxr9sEEFX9AfBt0iIwW6nqQaTLAbwKXGkVrZ60V98sIzxvtZdnlu35XdMSrgCeUdUPA6MMKOpMQHPAHiIy1YQ0CQjfOuBnIjLNQOMTphnsayQ0wJdsjIdYPdBzSQvrTBCRGWYG5QJNJAEOEpHppgG8ClxmsvwpG8OpIjJRRKYAz9Nbi+NbxmnV2fGHkVYhP9W8RB74jIhME5GdXAW21BtyPw2cGTnnEp/46S0T9ItHns2oXAMdBhiVci76RE369FMseVrqm7nv+XlcdsctlJKkX8DwmgLFwwte4CO33kB3MSYvZUBRqVp3T+CVI46ho7vElaecxn4zZxInSZyLopzdgF/aW6u2Pue/rlaSebfmkhbQLdknMs2hCFxkb///IK0+JfS6nE8FTrI54kSklbQy93tJi+B8C3hIVbc0QZ0J/LeIPBYAVUgeurIX8+9MICcEgLJMRBaKyDLgRBvLZRYDlPUZym1GqmIevSdJq30BHA88KSL/ExC0Slq6z5EWFH4FOFNVzzetCjNZNCRPVTXnqrmHTJB+CnwsclEuTpJk2/FT9T+POZtRuUIPYJTnXFRyqfoEinGa4fnHeU/xiZ/fvF4Nw1tq+gMvzOfCH95IqeTJZRpFVddoLzipAdnajm6+eNK7OHzXXYiTpJSLojxwg4h8YWPIqFrbrLQKzO7OhDFv23NU9RwRuc24g4vsrZpxeVk8ypxyXkhEbhaR3YHTjS+4wswKD7ysqnXGFeSqjcmEtyHwUmStTlXz5rUZZ+DWHXxXye3pgvHlgmsdDbxqx9UHSwFkHpuSXd9VpOvpXmEmx8LgPLIO0lUAjNgE6uvA53JRChjbT5yuVxx3Dk11o8wkifpGTSbVozyLpYSWQhP3PPMUl9z2A7rj0jqAkfEZC5Yv45If/5BSrEQSUSr5sn57cz18EGWqZv6sauvks3NP5MR99gqB4n+Bs+1BJkP09nKqGgV/pb/9BtJXP0RmH5t8PecU6y9aX+xAhT7desa3vnONtOCkzLz8pU3+sAaqB75klbZ/bwKbJRTGtm8E3BGQuD58wYjID41n2Mc4AwfsLiJF00aW07tYFOG2aRY++C4rytMlIiU7z8sZtxF81x7e9rI+s/6y57cE2NFWJOuy44sZx2Lbj4lIk4g0iEizmRxfNM4iHPv6MwkDwPi8h89ngDFr0nT9ygnn0FzXSHvXuiaJL4uaDH8rlhLGFJr487ynuehHN9FVKvYFDPu7uqOd5WvbyLscSawWnSkBSKybUaoWzr1ybQeXnXA8px24fwgUd5IWZ93oikHlZpstL+crLbZbtpRcElRAqqgyB/tUFMyw+lI26Spdi7nPwuXvtBoIlHM21TgcG59W+W3EJWRl90pEHgY+YCRhPlDdJ5hGMZrecPVsgacuIz4fMDdqoqoXqupVqnqiqh6jql8z1f2vIrKEtGbn+ar6QeNEPmUylr2lG+hbRCjzYBVI43zETIKjrdbmj+z3/1HVg1X1naRrgSSBBlQeZ1EXcBLfA7ZW1W+r6oFG8O4QyP1VwJtU9TpVPVxVj1LVK62WaLvtlx8QWISAEYl8DrgsF0W5xCfJzIlT9aqTzmFMoYm2zm4cZSZJFeIzIz3HNDTx12ef5YJbbqSj2N0DGM6lEZ+7b7k1F7ztSJataUfVod712y9eWNnawSdOOJYzD3lzCBR3m90aVj3aaFec/d1eVQ9R1beq6mGq2lJJiFR1f1U9SVW3DUqhlbv1dlDVd6rqXpUE01TRrTNeyb6bYathhWPK/OyjVfUdqnpkBkYV1ujMqeqMsuOnG2FXfq3bqeroSmBoLslxI03DCADjRrPRv2Nv7FxAKJ5jAp2z364D9jYPiaPvGrgfMQ31V8DFpAsN/bvtdwZp8aTvmLYyjjR+I9MGnjOvQ9Y67XxFcyp8nLR49p2k8RZ/Iy0gvKv1ezlpZbsX7Pi1dnx30OcrwHx7Blfb54OkdVrmGqBlY7iCNBjt3aQpCb8mXRtlpWkUC+ktNjzwxJ/AhfVJ4D9in8Q5F0ULV7wuH/mf61m6Zg2NdfW9Ls3AfbnOOqP2f04iVra3se+2M/nvM86kudAb6ZlVyvreH//Elb+8k5aGUaj2FrtZZ81ScaxsbeMTJx7LeYcfQilO4nwuytlDO958x0Pm+QgE8kGbZEtswl0oIvNMmJU00Oc2m2iLzH6+3FaPiuiN4LuKNKpwnrHhz5pHKg4mfYP9fpaI/N4mxHXAKyLy+Sw60fY9xlj0502VnWCs+BNZ5J6B1nSb/AfbpItsQr1HRF4sq0P5R+C/ROQXQaBSNi8uB3YRkblDGeA2VEFZ4TGqOso0gm3MvYgJxUuk0ajt5ccE/TSTRuzmgCWWsd0nkMnuaUlEXjfQzRY2rrPnEwcgXGemUfY8xpAuF7DY+lAb7yQRWWDHZWuSZG/+YnDuvIUCFIMxjwOaRORl+7/ewCn7vc6uqSQirwWmaJ40hyYZFFiUPbhLgC/HSZLkosgtWrlcLrj1el5dtZKm+gKluG+w1PpqYeZcxMr2Dvbaehu+/f4zGd3Q0AMYmev05r/cz+U/u53G+noE6V0moGehIGFFawcfP/Eozj/yrZTiOM7ncsMGFOHkUNVHgNNEZH6lyamqtxhQHGH7TwMKJojZ/fyAqaz72WK6mTb0mIhcFOxXb2AxFniLCf4NpEvcXW7HxfbgHwdOF5G7bDznk4YpzzFbNQOAPUnX1ZhLWln6COA3wAG2OG8UkN5/MC/CL4LQZkztfZg0BHpXeyMNSezKEEdwOsoK7VYDlgzEKz3zCn1qYOaFCWaDmnOV9i+/1sFGdIZ9Vhl/JUCseA43SJUu4zC+Alyci6IoThK/xbgJ+u3Tz2HGmAmsae9Kk8eSMs6izHOhxj10lzwthUYeeuElzvnuDazp6EhNEq9EzpF4zxkHHcCXTjmJts5iCkQaLCTkheVrO/jU3GMMKJIMKP40XEBRppWVgK+o6tWqeklWF8GEq0C6YvZHbDLVichrIvJiQFBhGsTHDSgajHz6EPC2sizROvOj/ztwh5k8a4LnmKXXn0C6puZdxsznRORbRsLtb/tkdvRepHVYT7HvTzWtZq8BaJ/Z+c41YP504OMfcbUhMk4oe0ZmgoUfl5mEleZLZj7afi7gojTkdMLfys3NCmaglJlMEvJVZeOVSibs+ojmsM9g/FLm+Sy/porZtG4DbngGGFcBF+aiKIp94qeNGafXvPdctho/idVtnTjcej0XIb/RXUoX+nn0xYW8/5obWNnWjnOCN80i9p537b8P33jfqXR1J3SXPDmJwMOKtR1c9s5jOe+IPqbHvcBxwwgUoaCLCfAL9Ea8hfu4siCaan3lyvqt5CJLTG3+vtnadxhrXargBciVMebZ8/ZlIPBm4L9IV9b6qB33NdL1M/trib1NzyONRPwLcJwtjpOM1NRt45G8eQnCT7/Ed3Ds+sjeEEB0fSRwpf/L+y7/rvy3/ojm7Pj+fq903o0CiwAw8iLyX8CHcy7VMKa0tOi1Z57DzIlTWdXWSUQULCdYLXirl/RsKTTy2Esvc+bV17N8bSvONIucAcaxe83hmnNOxyfK4pWtrFjbwedOPo7zjji4HCiOsdWg3ojozDzwLRH5uoj8KLvxpt51G1n1PVVttvs2W1V3K7v/N5FGEW5ptuho0mjBX9kDy5UBxhYich1wD+kKWCsC4RXSEN/9VPWd5nLzqvoJ00weMAHPAGZH0tD+20jL0d9Bmig1KzhfqE1lAJCzsZ1ogHUq6cpX7aTZnFoF8GptMw9a2VB7Mm+hrucC1yZpgpZb1toqH7z+Bv656DXGjBpFKU76chVUWQBIIRdFrGrrYOcZU/n++WcxqaW5h7voyRNZ8Ao/ue8R3rzT9hy15+wwMvNPplEMO1AEBOdfzfW13ITjoyLydEBw1gE3my2/1MjLTwJZKHEGLpebObLAOIeHgLPpTWNWIzjvJ43Me9WO+xnwsIhcUUZwHmqs/OsGaDkjOJ8L+JRm0ozLQ8xV+BDpGpsK3Ae8WURWBbzB3QaMdwSp3vcBV4jI7XZfZpMmZO1Lb8KSbsR9HtIU9VrbRGBR9jA/AFwfJ4nPRZGsaGuTc6+7kcdfXsSYUY09gFHVQ0Lf5LPV7R3MmjaFH154FlPGjMZ7TU2TsiQ0733JpSsz32NA0fFGpmMb8z0peIvOE5G2CvvtbCDwhIgsK7cNA8/ETsDL5YRpYENOBxYH9QxywFhj3iVY5s4by30A0G1uuHLWPg9MDVjySSLyum1vaWx/Meh3KrAmCz02DWXrwGuS2fVbAUuzFcuHaH5daWDxmxpYbKZgUfZA3wfclHjvI+dkdXuHnH3tjTz64kLGNhpgVHGjlntLcs6xpr2L7aZM5IcXn8WM8WN6gMKrpkFcqplGcQ9w7DBzFBvsNSn3DAyQ9d6o66hyjmG/N8NY/OYbwB8sp6cGFpsrWJSZJO8Bbk6818g51nZ2urOuuYkH57/E2KYAMPoxRzKTZHVbJ7OmTea2/3c2k1qaMs4EUhdhblNpFKEABvdRq50/KGXWY1ZUAZbQNJEKbHwfV1g5GVWBzc4+vhJxFRZKsf20/DzVmPdK+1UCx6EAH1WdRVq0ZXltHdpN04bMvWVAkbd4+VMi5yROEhnd0OBv/NAHeNP2M1m+ui0lPZNqywr0ekzSKtyesY2NPPr8K/zqoacQEZI0KGtEAEXAfCf2pqta3zAIu+4vZDopZ65DBrvC2plV2fGA5U7K+wnHX864B+XW1pkvYT9BVmdF5n2oPBf2d76ILN9YDqTWRgBYlAHGT4CTclHkE++lqVDvbzz/TA7aaRbLVrcRSQgYvZmqSVk9ClGhvbNEc6HAbttMz941GVDcvamBwt589ao6VlXHZsJeKQcjCIceZ1F6g+k7Oy4q/z3M+TB/eV0lrcYKzGb9FMrf3qraZL+NrhJqHq7+vaXFgyQVzlXX3/obG+JSXV8SW61thmARAEZORP4XeGfkXJx4L6Pq6/yNF5zJW3fdiaWr2okkR1JpfQ/bFhVKJU9HV8w1553MPttvSeJ9yTiKu0kDrjYZUAQC8WPTcH6lqg+q6nHliWAWtfkP0vj7u4CbLRqTKkll2Xc/J/Xw3EkaVTkzE0j7/XJVvTRILptD6onIACBzuV5MGmF5u927U8r62Rf4J/Bb4C+qequqFirkmsxV1SfsHH+3Qrc92bLW183AUaHpFfx9n6p+eUMqTA8kBqLWNjOwsAebxWHcDsyNnCt5711DXd7fcMF7efucnVi6yjSMCrUp0gpXns7uhO9ecAonHjCHUpzEUer1uBt4h9VI3JRkZjZxtyR1hR5FWkDlFlU92MaVCUSz2fH7iMg+2firqdTBdzOAM0XkTcD+pIlIBPxDRBqfcZydr4U05Lqck9oe+ImIHCQie9O7TGOmGUwkTUp6K2m1pO2A84KoU28l435Ib/Wl99GbkBRew3Sgqcq9+jDwEYs89TVNoQYW5SbJr4B3OOe6vaor1OX8TReewVF7zub1lSlgJGVAUSp5uroTbrjwVE48YDdKSVKygKvfmKB1jSCvR5HUnbhWRO6gt0ZjKKwxkFfV01T13aSBUANRx7uBI+2YgyqQnvWkwVtfUNV9TXgreQnaSAvBvktVT6JCqXq7jsRAI6soFc6RS4CrReSXItItIg+JyA0VAK8YjiHIdj2RNM7k+8CltaCtGlhUM0l+CxznzLVZn8/5my46naP2ns2SlW3kXIR6weEolTztnSW+d+EpHL//LpTipJRP08x/DZwwwoAiA4R6Sx8X0iSqlrJ9vGkXJ5AmbM1e3/0PAEHsbT8XOCjwWGStCXiMtMzbT4C96VscJRTgHYF3AsfRW+9AAlCaaebFQtLckGvNtMmKvYwlrQIlqjpFVW9X1e9arEb5/ZAKWsXFBmyfBU6xTMqkpl3UWvnkz9nfw1S13XtVVU26iiU9+Us3aXT0xTrh5Mu06YSP6+gTP6E/ufcxVVUtluKipu1OI85GzOK1gT3/N1XdJSAS/6mql4acgNWpeHQDzvGQpRdXu5/XqurnbPvdqpqo6r0BZ5G37W+r6gWViE/7e7TxLaNU9Req+tnsPME+F6rqgqDPo1R1WVa/IxjTH0x7Ca9/d1XtVNXfGsisscrUBLxKrY3w9oY8qCD57A+qerQId6rSWJ/PJbdccno0a/rd/Py+p5g8polPn/Z2DpkzM9UoclGetCTaSaYWywjTKNTe7v+pqq+QVmp+Cvha2Vs5Bmar6vdMy1hBWjS4VA2ITE1vAW5S1VftfF8UkVcCjaQRiEzT+rEtVHNmhS5j4DyLVWgAbrPU9ay8YB5oMML4YtLK1bdZ2Lqza/km6YI8T9qqdRPtOuIy7aCZoBqU/fYN4HOkOTAO2AP4lqreBnTU4iY2j/aGqoBBNN7BpAx/o03kqKtYkkJdXgGNk4RcFDnSpKZ32oSWkRaZaQTgW0mTrhzwlIjcW2GfgpkgE+hdVf2WagWDg+PebuZBFvj1YwsVj4JaFB1WbCfzWBxMmp4ehn3vRBr2XWcA8YCIPBL0M5m08Oyf7LgjgIXWr4S8hKoeTVpzchlwu4i8WhbqfTDwvC2zkHmNjgXuKiu4cpyNc00NLGqtP5NkH1PZq7VrTA0eMabHAK/PbUoAG84+Nrb/oARfjaeotQFPmswOblHVz6vq04lqu6quUNW7bBHeIROA4b6WoHhKtD6QDD8b0HeuQqETV6Eyd1QJwMqLvFQQ4qjsvG4AY3JVfpcN+a7WRnb7/ybzx2SMRq06AAAAAElFTkSuQmCC'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.12.28-e';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.29-a';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -350,7 +350,7 @@ function criarApiDemo() {
   const lerDataUrl = f => new Promise((ok, falha) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => falha(new Error('Não foi possível ler o arquivo.')); r.readAsDataURL(f); });
   const permD = (p, k) => { if (!p) return false; if (p.papel === 'admin') return true; const r = (db.papeis || []).find(x => x.chave === p.papel); return !!r && r.permissoes[k] === true; };
   const escD = (p, k) => { if (!p) return ''; if (p.papel === 'admin') return 'todos'; const r = (db.papeis || []).find(x => x.chave === p.papel); return (r && r.permissoes[k]) || ''; };
-  const fbPodeVer = (p, fid) => { const f = db.funcionarios.find(x => x.id === fid); return permD(p, 'feedbacks.acesso') && (escD(p, 'feedbacks.escopo') === 'todos' || (!!f && f.gestor_id === p.id)); };
+  const fbPodeVer = (p, fid) => { const f = db.funcionarios.find(x => x.id === fid); return permD(p, 'feedbacks.acesso') && (escD(p, 'feedbacks.escopo') === 'todos' || (!!f && meusDemo(p).includes(f.gestor_id))); };
   async function anexarPdi(topico_id, comentario_id, arquivos, p) {
     const falhas = [];
     for (const f of (arquivos || [])) {
@@ -404,7 +404,7 @@ function criarApiDemo() {
     }
   }
   /* comentários e anexos dos avisos / anexos das análises (demo) */
-  const participaAviso = (p, a) => !!a && (p.papel === 'admin' || a.criado_por === p.id || a.gestor_id === p.id);
+  const participaAviso = (p, a) => !!a && (p.papel === 'admin' || [p.id, ...(db.vinculos || []).filter(v => v.perfil_id === p.id).map(v => v.vinculado_id)].some(id => a.criado_por === id || a.gestor_id === id));
   const avisoParticipado = id => { const p = exigir(); const a = db.avisos.find(x => x.id === id); if (!participaAviso(p, a)) throw new Error('Você não tem permissão para esta ação.'); return { p, a }; };
   const analiseParticipada = id => { const p = exigir(); const a = db.analises.find(x => x.id === id); if (!a || !(p.papel === 'admin' || a.gestor_id === p.id)) throw new Error('Você não tem permissão para esta ação.'); return { p, a }; };
   async function anexarGenDemo(lista, base, seqKey, arquivos, p) {
@@ -438,9 +438,11 @@ function criarApiDemo() {
   /* regras de visibilidade e validação da atualização 11 (iguais às do banco) */
   const audienciaComDemo = c => db.funcionarios.filter(f => !f.vaga && (c.alcance === 'todos' || (c.alcance === 'subsetor' && f.subsetor === c.subsetor && (!c.nivel || f.nivel === c.nivel)) || (c.alcance === 'time' && f.gestor_id === c.criado_por) || (c.alcance === 'pessoas' && (c.destinatarios || []).includes(f.id)))).map(f => f.id);
   const ehGestorDemo = p => p.papel === 'supervisor' || db.funcionarios.some(f => f.gestor_id === p.id);
-  const perfilVeComDemo = (p, c) => p.papel === 'admin' || c.criado_por === p.id || audienciaComDemo(c).includes(p.funcionario_id) || db.funcionarios.some(f => f.gestor_id === p.id && audienciaComDemo(c).includes(f.id)) || (!!c.visivel_gestores && c.alcance !== 'todos' && ehGestorDemo(p));
+  const perfilVeComDemo = (p, c) => p.papel === 'admin' || meusDemo(p).includes(c.criado_por) || audienciaComDemo(c).includes(p.funcionario_id) || db.funcionarios.some(f => meusDemo(p).includes(f.gestor_id) && audienciaComDemo(c).includes(f.id)) || (!!c.visivel_gestores && c.alcance !== 'todos' && ehGestorDemo(p));
   const veComDemo = (p, c) => permD(p, 'comunicados.acesso') && perfilVeComDemo(p, c);
-  const podeVerFDemo = (p, fid) => p.papel === 'admin' || fid === p.funcionario_id || (db.funcionarios.find(f => f.id === fid) || {}).gestor_id === p.id;
+  const meusDemo = p => [p.id, ...(db.vinculos || []).filter(v => v.perfil_id === p.id).map(v => v.vinculado_id)];
+  const vincDemo = (p, fid) => { const f = db.funcionarios.find(x => x.id === fid); return !!f && f.gestor_id != null && f.gestor_id !== p.id && meusDemo(p).includes(f.gestor_id); };
+  const podeVerFDemo = (p, fid) => p.papel === 'admin' || fid === p.funcionario_id || meusDemo(p).includes((db.funcionarios.find(f => f.id === fid) || {}).gestor_id);
   const veMetaDemo = (p, pl) => permD(p, 'metas.acesso') && (p.papel === 'admin' || (pl.escopo === 'colaborador' ? podeVerFDemo(p, pl.funcionario_id)
     : db.funcionarios.some(f => !f.vaga && f.subsetor === pl.subsetor && (!pl.nivel || f.nivel === pl.nivel) && podeVerFDemo(p, f.id))));
   function validarComDemo(d) {
@@ -522,7 +524,7 @@ function criarApiDemo() {
     async carregarTudo() {
       const p = exigir();
       const avisos = db.avisos.filter(a => p.papel === 'admin' || a.status === 'aprovado' || a.criado_por === p.id);
-      const analises = db.analises.filter(a => p.papel === 'admin' || a.gestor_id === p.id || escD(p, 'analises.ver') === 'todos');
+      const analises = db.analises.filter(a => p.papel === 'admin' || meusDemo(p).includes(a.gestor_id) || escD(p, 'analises.ver') === 'todos');
       if (!db.lugares) db.lugares = [];
       const adm = p.papel === 'admin';
       const demandas = db.demandas.filter(x => podeVerDem(p, x)), idsDem = new Set(demandas.map(x => x.id));
@@ -926,7 +928,7 @@ function criarApiDemo() {
       const p = exigir(), D = k => permD(p, k);
       const pdis = db.pdis.filter(x => D('pdi.acesso') && (D('pdi.ver_todos') || x.perfil_id === p.id)), ids = new Set(pdis.map(x => x.id));
       const tops = db.pdiTopicos.filter(t => ids.has(t.pdi_id)), tid = new Set(tops.map(t => t.id));
-      const fbVer = r => D('feedbacks.acesso') && (escD(p, 'feedbacks.escopo') === 'todos' || r.gestor_id === p.id || (db.funcionarios.find(f => f.id === r.funcionario_id) || {}).gestor_id === p.id);
+      const fbVer = r => D('feedbacks.acesso') && (escD(p, 'feedbacks.escopo') === 'todos' || r.gestor_id === p.id || meusDemo(p).includes((db.funcionarios.find(f => f.id === r.funcionario_id) || {}).gestor_id));
       return clone({ papeis: db.papeis, pdis, pdiTopicos: tops, pdiComent: db.pdiComent.filter(c => tid.has(c.topico_id)), pdiAnexos: db.pdiAnexos.filter(a => tid.has(a.topico_id)).map(({ dados, ...r }) => r),
         fbReg: db.fbReg.filter(fbVer), nineBox: db.nineBox.filter(fbVer), v10Indisponivel: false });
     },
@@ -1058,8 +1060,9 @@ function criarApiDemo() {
     },
     async excluirAnexoCom(a) { const p = exigir(), x = db.comAnexos.find(y => y.id === a.id); if (x && podeApagarDemo(p, x)) { db.comAnexos = db.comAnexos.filter(y => y.id !== a.id); salvar(); } return wait(); },
     async urlAnexoCom(a) { const x = db.comAnexos.find(y => y.id === a.id); if (!x) throw new Error('Anexo não encontrado.'); return URL.createObjectURL(await (await fetch(x.dados)).blob()); },
-    async salvarMetaPlano(d) {
-      admin(); validarPlanoDemo(d);
+    async salvarMetaPlano(d) { admin(); return this._gravarMeta(d); },
+    async _gravarMeta(d) {
+      validarPlanoDemo(d);
       const agora = new Date().toISOString(); let pl = d.id ? db.metaPlanos.find(x => x.id === d.id) : null;
       const campos = { nome: d.nome.trim(), escopo: d.escopo, subsetor: d.escopo === 'subsetor' ? d.subsetor : null, nivel: d.escopo === 'subsetor' ? (d.nivel || null) : null, funcionario_id: d.escopo === 'colaborador' ? d.funcionario_id : null,
         tipo_remuneracao: d.tipo_remuneracao, valor_remuneracao: Number(d.valor_remuneracao) || 0, vigencia_inicio: d.vigencia_inicio || null, vigencia_fim: d.vigencia_fim || null, observacao: d.observacao || null, atualizado_em: agora };
@@ -1076,13 +1079,15 @@ function criarApiDemo() {
       db.metaInd = db.metaInd.filter(i => !fora.includes(i.id)); db.metaFaixas = db.metaFaixas.filter(f => !fora.includes(f.indicador_id)); db.metaRes = db.metaRes.filter(r => !fora.includes(r.indicador_id));
       salvar(); return wait(pl.id);
     },
-    async excluirMetaPlano(id) {
-      admin(); const ids = db.metaInd.filter(i => i.plano_id === id).map(i => i.id);
+    async excluirMetaPlano(id) { admin(); return this._apagarMeta(id); },
+    async _apagarMeta(id) {
+      const ids = db.metaInd.filter(i => i.plano_id === id).map(i => i.id);
       db.metaRes = db.metaRes.filter(r => !ids.includes(r.indicador_id)); db.metaFaixas = db.metaFaixas.filter(f => !ids.includes(f.indicador_id));
       db.metaInd = db.metaInd.filter(i => i.plano_id !== id); db.metaPlanos = db.metaPlanos.filter(x => x.id !== id); salvar(); return wait();
     },
-    async salvarResultados(itens) {
-      admin(); let n = 0; const mud = {};
+    async salvarResultados(itens) { admin(); return this._gravarResultados(itens); },
+    async _gravarResultados(itens) {
+      let n = 0; const mud = {};
       (itens || []).forEach(it => {
         const ind = db.metaInd.find(i => i.id === it.indicador_id); if (!ind) throw new Error('Indicador não encontrado');
         const mes = String(it.mes).slice(0, 7) + '-01', i0 = db.metaRes.findIndex(r => r.funcionario_id === it.funcionario_id && r.indicador_id === ind.id && r.mes === mes);
@@ -1154,7 +1159,7 @@ function criarApiDemo() {
       const p = exigir(); db.escala = db.escala || [];
       (itens || []).forEach(it => {
         const f = db.funcionarios.find(x => x.id === it.funcionario_id); if (!f) throw new Error('Colaborador não encontrado');
-        if (!(p.papel === 'admin' || (permD(p, 'escala.editar') && f.gestor_id === p.id))) throw new Error('Você não pode alterar a escala desta pessoa');
+        if (!(p.papel === 'admin' || (permD(p, 'escala.editar') && meusDemo(p).includes(f.gestor_id)))) throw new Error('Você não pode alterar a escala desta pessoa');
         if (f.vaga || !regimeEscalaDemo(f.regime)) throw new Error('Esta pessoa não está em um regime com escala (5x2 (escala), 12x36 Diurno ou 12x36 Noturno)');
         const cod = it.codigo ? String(it.codigo).toUpperCase() : null; if (cod && !['T', 'F', 'FE', 'AF'].includes(cod)) throw new Error('Código de escala inválido: ' + cod);
         const i = db.escala.findIndex(x => x.funcionario_id === it.funcionario_id && x.dia === it.dia);
@@ -1162,6 +1167,40 @@ function criarApiDemo() {
       });
       salvar(); return wait((itens || []).length);
     },
+    async carregarExtras() {
+      const p = exigir(); db.vinculos = db.vinculos || []; db.fito = db.fito || [];
+      return clone({ vinculos: db.vinculos.filter(v => p.papel === 'admin' || v.perfil_id === p.id), fito: db.fito, vincIndisponivel: false, fitoIndisponivel: false });
+    },
+    async definirVinculos(perfil_id, ids) {
+      admin(); db.vinculos = (db.vinculos || []).filter(v => v.perfil_id !== perfil_id);
+      [...new Set(ids)].filter(i => i !== perfil_id).forEach(i => db.vinculos.push({ perfil_id, vinculado_id: i })); salvar(); return wait();
+    },
+    async definirCafe(funcionario_id, horario) {
+      const p = exigir(), f = db.funcionarios.find(x => x.id === funcionario_id);
+      if (!f || !(permD(p, 'org.editar') || (p.papel !== 'colaborador' && meusDemo(p).includes(f.gestor_id)))) throw new Error('Você não tem permissão para esta ação.');
+      f.horario_cafe = horario; salvar(); return wait();
+    },
+    async salvarEscalaVinculada(itens) { return this.salvarEscala(itens); },
+    async salvarResultadosVinculado(itens) {
+      const p = exigir(); if ((itens || []).some(it => !vincDemo(p, it.funcionario_id))) throw new Error('Você não tem permissão para esta ação.');
+      return this._gravarResultados(itens);
+    },
+    async salvarMetaVinculada(d) {
+      const p = exigir(), ant = d.id ? db.metaPlanos.find(x => x.id === d.id) : null;
+      if (d.escopo !== 'colaborador' || !vincDemo(p, d.funcionario_id) || (d.id && (!ant || ant.escopo !== 'colaborador' || !vincDemo(p, ant.funcionario_id)))) throw new Error('Você não tem permissão para esta ação.');
+      return this._gravarMeta(d);
+    },
+    async excluirMetaVinculada(id) {
+      const p = exigir(), ant = db.metaPlanos.find(x => x.id === id);
+      if (!ant || ant.escopo !== 'colaborador' || !vincDemo(p, ant.funcionario_id)) throw new Error('Você não tem permissão para esta ação.');
+      return this._apagarMeta(id);
+    },
+    async salvarFito(itens, substituirTipos) {
+      admin(); db.fito = db.fito || []; db.seq.fito = db.seq.fito || 0;
+      if (substituirTipos && substituirTipos.length) db.fito = db.fito.filter(x => !substituirTipos.includes(x.tipo));
+      itens.forEach(it => { const x = it.id ? db.fito.find(y => y.id === it.id) : null; if (x) Object.assign(x, it); else db.fito.push({ ...it, id: ++db.seq.fito }); }); salvar(); return wait(itens.length);
+    },
+    async excluirFito(id) { admin(); db.fito = (db.fito || []).filter(x => x.id !== id); salvar(); return wait(); },
     resetarDemo() { db = seed(); completarDemo(); completarV10(); completarV11(); completarV12(); salvar(); sessionStorage.removeItem(SESS); },
     contasDemo: [['Administrador', 'admin@demo.com'], ['Supervisora Ana', 'ana@demo.com'], ['Supervisor Bruno', 'bruno@demo.com'], ['Colaboradora Carla', 'colab@demo.com']]
   };
@@ -1471,6 +1510,23 @@ function criarApiSupabase(sb) {
     async novoCodigo(perfil_id) { return ok(await sb.rpc('novo_codigo_gestor', { p_perfil_id: perfil_id })); },
     async excluirGestor(id) { const r = ok(await sb.rpc('excluir_gestor', { p_perfil_id: id })); return (r && typeof r === 'object') ? r : {}; },
     async editarGestor(id, d) { ok(await sb.rpc('editar_gestor', { p_perfil_id: id, p_nome: d.nome, p_email: d.email ?? null, p_papel: d.papel, p_funcionario_id: d.funcionario_id || null })); },
+    /* ----- ATUALIZAÇÃO 18: perfis vinculados, horário de café e Fito Responde ----- */
+    async carregarExtras() {
+      const ler = async q => { try { return { d: await paginado(q), ind: false }; } catch (e) { if (TABELA_AUSENTE.test(String(e && e.message || e))) return { d: [], ind: true }; throw e; } };
+      const [v, f] = await Promise.all([
+        ler(() => sb.from('perfil_vinculos').select('perfil_id,vinculado_id').order('perfil_id').order('vinculado_id')),
+        ler(() => sb.from('fito_itens').select('id,tipo,grupo,titulo,resposta,orientacao,ordem').order('ordem').order('id'))
+      ]);
+      return { vinculos: v.d, fito: f.d, vincIndisponivel: v.ind, fitoIndisponivel: f.ind };
+    },
+    async definirVinculos(perfil_id, ids) { ok(await sb.rpc('definir_vinculos', { p_perfil_id: perfil_id, p_vinculados: ids })); },
+    async definirCafe(funcionario_id, horario) { ok(await sb.rpc('definir_horario_cafe', { p_funcionario_id: funcionario_id, p_horario: horario })); },
+    async salvarEscalaVinculada(itens) { let n = 0; for (let i = 0; i < itens.length; i += 500) n += Number(ok(await sb.rpc('salvar_escala_vinculado', { p_itens: itens.slice(i, i + 500) }))) || 0; return n; },
+    async salvarResultadosVinculado(itens) { return ok(await sb.rpc('salvar_resultados_vinculado', { p_itens: itens })); },
+    async salvarMetaVinculada(d) { return ok(await sb.rpc('salvar_meta_vinculado', { p: d })); },
+    async excluirMetaVinculada(id) { ok(await sb.rpc('excluir_meta_vinculado', { p_id: id })); },
+    async salvarFito(itens, substituirTipos) { return ok(await sb.rpc('salvar_fito', { p_itens: itens, p_substituir: substituirTipos || [] })); },
+    async excluirFito(id) { await removido(sb.from('fito_itens').delete().eq('id', id)); },
     /* ----- ATUALIZAÇÃO 10: PDI, feedbacks, perfis e fotos (Supabase) ----- */
     async carregarV10() {
       try {
@@ -1696,6 +1752,12 @@ const gestorIdAviso = a => { const f = S.funcionarios.find(x => x.id === a.funci
 const autorAviso = a => { const n = a.criado_por_nome || '—'; return a.criado_por == null && a.criado_por_nome ? `${n} (perfil excluído)` : n; };
 const nomeExibicao = f => (f && (f.apelido || nomeEnxuto(f.nome))) || '';
 const meuTime = () => pessoas().filter(f => f.gestor_id === S.perfil.id);
+/* Perfis vinculados (mão única): quem tem o vínculo passa a enxergar o time do outro perfil. Não é transitivo. */
+const meusTimes = (p = S.perfil) => new Set(p ? [p.id, ...(S.vinculos || []).filter(v => v.perfil_id === p.id).map(v => v.vinculado_id)] : []);
+const lidero = (f, p = S.perfil) => !!f && f.gestor_id != null && meusTimes(p).has(f.gestor_id);
+const doMeuTime = (id, p = S.perfil) => id != null && meusTimes(p).has(id);
+/* pessoa de um time vinculado (não é liderado direto): é quem libera lançamento de metas e escala por vínculo */
+const porVinculo = (f, p = S.perfil) => lidero(f, p) && f.gestor_id !== p.id;
 
 function carregarScript(src) {
   return new Promise((ok, falha) => {
@@ -1717,6 +1779,8 @@ async function recarregar() {
   S.avComentarios = d.avComentarios || []; S.avAnexos = d.avAnexos || []; S.anAnexos = d.anAnexos || []; S.avExtraIndisponivel = !!d.avExtraIndisponivel;
   S.colabIndisponivel = S.funcionarios.length > 0 && !('vaga' in S.funcionarios[0]);
   sincronizarGestores();
+  const ex = await api.carregarExtras();
+  S.vinculos = ex.vinculos || []; S.fito = ex.fito || []; S.vincIndisponivel = !!ex.vincIndisponivel; S.fitoIndisponivel = !!ex.fitoIndisponivel;
   const v = await api.carregarV10();
   S.papeis = v.papeis || []; S.pdis = v.pdis || []; S.pdiTopicos = v.pdiTopicos || []; S.pdiComent = v.pdiComent || []; S.pdiAnexos = v.pdiAnexos || []; S.fbReg = v.fbReg || []; S.nineBox = v.nineBox || []; S.v10Indisponivel = !!v.v10Indisponivel;
   aplicarV11(await api.carregarV11());
@@ -1958,6 +2022,7 @@ function alternarTema() { aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escu
 
 /* ---- ícones do menu ---- */
 const ICONES = {
+  fito: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.7-1.5 1.1-1.5 2.2M12 17h.01"/>',
   avisos: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   analises: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   mapa: '<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -1994,12 +2059,13 @@ const PERMS_SUPERVISOR = {
   'pdi.acesso': true, 'pdi.criar': false, 'pdi.ver_todos': false,
   'feedbacks.acesso': true, 'feedbacks.escopo': 'time', 'feedbacks.registrar': true,
   'comunicados.acesso': true, 'comunicados.criar': true, 'metas.acesso': true,
-  'escala.acesso': true, 'escala.editar': true
+  'escala.acesso': true, 'escala.editar': true,
+  'fito.acesso': true
 };
 const PAPEIS_PADRAO = [
   { id: -1, chave: 'admin', nome: 'Administrador', sistema: true, permissoes: {} },
   { id: -2, chave: 'supervisor', nome: 'Supervisor', sistema: true, permissoes: PERMS_SUPERVISOR },
-  { id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false } }
+  { id: -3, chave: 'colaborador', nome: 'Colaborador', sistema: true, permissoes: { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false, 'fito.acesso': true } }
 ];
 /* Catálogo mostrado na tela "Perfis e permissões". tipo "bool" = liga/desliga; "escopo" = lista de níveis. */
 const MODULOS_PERM = [
@@ -2020,6 +2086,7 @@ const MODULOS_PERM = [
   { id: 'escala', nome: 'Escala de trabalho', itens: [
     { k: 'escala.acesso', t: 'Acessar a aba (cada pessoa vê a própria escala; o gestor vê a dos liderados)', tipo: 'bool', acesso: true },
     { k: 'escala.editar', t: 'Lançar, importar e exportar a escala dos próprios liderados', tipo: 'bool' }] },
+  { id: 'fito', nome: 'Fito Responde', itens: [{ k: 'fito.acesso', t: 'Acessar a aba (consulta; só o administrador edita o conteúdo)', tipo: 'bool', acesso: true }] },
   { id: 'org', nome: 'Colaboradores e Organização', itens: [
     { k: 'org.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
     { k: 'org.editar', t: 'Editar colaboradores, vagas, fotos e organograma', tipo: 'bool' }] },
@@ -2115,6 +2182,7 @@ const ABAS = [
   { id: 'analises', rot: 'Análise de atendimentos', ic: 'analises', ok: () => pode('analises.acesso') },
   { id: 'mapa', rot: 'Mapa de lugares', ic: 'mapa', ok: () => pode('mapa.acesso') },
   { id: 'comunicados', rot: 'CS Comunica', ic: 'comunicados', ok: () => pode('comunicados.acesso') },
+  { id: 'fito', rot: 'Fito Responde', ic: 'fito', ok: () => pode('fito.acesso') },
   { id: 'metas', rot: 'Metas e indicadores', ic: 'metas', ok: () => pode('metas.acesso') },
   { id: 'escala', rot: 'Escala de trabalho', ic: 'escala', ok: () => pode('escala.acesso') },
   { id: 'org', rot: 'Colaboradores e Organização', ic: 'org', ok: () => pode('org.acesso') },
@@ -2171,6 +2239,7 @@ function viewAtual() {
     case 'mapa': return viewMapa();
     case 'comunicados': return viewComunicados();
     case 'metas': return viewMetas();
+    case 'fito': return viewFito();
     case 'escala': return viewEscala();
     case 'gerencia': return viewGerencia();
     case 'demandas': return viewDemandas();
@@ -2180,7 +2249,7 @@ function viewAtual() {
     default: return viewOrg();
   }
 }
-const ABAS_LARGAS = ['org', 'demandas', 'analises', 'feedbacks', 'metas', 'escala'];
+const ABAS_LARGAS = ['fito', 'org', 'demandas', 'analises', 'feedbacks', 'metas', 'escala'];
 
 function render() {
   if (!abaPermitida(S.aba)) S.aba = primeiraAba();
@@ -2533,7 +2602,7 @@ function preencherDia() {
 
 /* ================= COMENTÁRIOS E ANEXOS DOS AVISOS ================= */
 /* Quem participa do aviso: administradores, quem criou o aviso e o gestor do aviso (mesma regra do banco) */
-const participaAviso = a => !!a && !!S.perfil && (ehAdmin() || a.criado_por === S.perfil.id || a.gestor_id === S.perfil.id);
+const participaAviso = a => !!a && !!S.perfil && (ehAdmin() || doMeuTime(a.criado_por) || doMeuTime(a.gestor_id));
 const comentariosAviso = id => S.avComentarios.filter(c => c.aviso_id === id).sort((a, b) => a.criado_em.localeCompare(b.criado_em) || a.id - b.id);
 const anexosAviso = (id, comentarioId = null) => S.avAnexos.filter(a => a.aviso_id === id && (a.comentario_id ?? null) === comentarioId);
 const podeApagarItem = x => ehAdmin() || (x.criado_por != null && x.criado_por === S.perfil.id);
@@ -3011,12 +3080,13 @@ const COLS_ORG_TODAS = [
   { k: 'gestor', t: 'Gestor', tipo: 'gestor' },
   { k: 'horario_trabalho', t: 'Horário de trabalho', tipo: 'horario' },
   { k: 'horario_almoco', t: 'Horário de almoço', tipo: 'horario' },
+  { k: 'horario_cafe', t: 'Horário de café', tipo: 'horario' },
   { k: 'regime', t: 'Regime de trabalho', tipo: 'lista' },
   { k: 'modalidade', t: 'Modalidade de trabalho', tipo: 'modalidade' }
 ];
 /* horário de trabalho e de almoço: só supervisores e admin veem os dos outros; o colaborador não tem essas colunas na aba */
 const colsOrg = () => ehColaborador() ? COLS_ORG_TODAS.filter(c => c.tipo !== 'horario') : COLS_ORG_TODAS;
-const LARG_COLS = { matricula: 5, nome: 13, cargo: 13, subsetor: 8, nivel: 8, admissao: 7, gestor: 9, horario_trabalho: 8, horario_almoco: 8, regime: 8, modalidade: 8 };
+const LARG_COLS = { matricula: 5, nome: 12, cargo: 11, subsetor: 8, nivel: 8, admissao: 7, gestor: 8, horario_trabalho: 7, horario_almoco: 7, horario_cafe: 7, regime: 7, modalidade: 7 };
 const PAL_EQUIPE = ['#B5E6A2', '#FF99CC', '#66FFFF', '#F1A983', '#FFC000', '#FFFF00', '#CCECFF', '#CC99FF', '#D0D0D0', '#E97132', '#9FD4A3', '#F4B6C2', '#B9D7EA', '#D7BDE2'];
 /* cor da linha = cor da equipe do gestor da pessoa (como na planilha original); sem gestor na planilha, branca */
 const corEquipeDe = f => { const sup = f.superior_id != null ? S.funcionarios.find(x => x.id === f.superior_id) : null; return (sup && sup.cor_equipe) || '#FFFFFF'; };
@@ -3074,6 +3144,12 @@ async function salvarCelula(f, col, valor) {
     if (valor.tipo === 'pessoa') { const p = S.funcionarios.find(x => x.id === valor.id); patch = { superior_id: p.id, gestor_nome: nomeExibicao(p) }; patch.__cor = p.id; }
     else if (valor.tipo === 'externo') patch = { superior_id: null, gestor_nome: valor.nome };
     else patch = { superior_id: null, gestor_nome: null };
+  } else if (col.k === 'horario_cafe') {
+    const c = normCafe(v);
+    if (c === null) { toast('Informe o início do café (ex.: 15:00). O intervalo é de 15 minutos.', true); return atualizarOrg(true); }
+    const okc = await acao(async () => { await api.definirCafe(f.id, c || null); await atualizarDepois(); }, 'Horário de café salvo.');
+    if (!okc) atualizarOrg(true);
+    return;
   } else if (col.tipo === 'horario') {
     const h_ = normHorario(v);
     if (h_ && !RE_HORARIO.test(h_)) return toast('Use o formato 08:00 às 18:00 (ou - quando não houver).', true);
@@ -3084,8 +3160,23 @@ async function salvarCelula(f, col, valor) {
   const ok = await acao(async () => { await api.atualizarFuncionario(f.id, patch); if (corDe != null) await garantirCorEquipe(corDe); await atualizarDepois(); }, patch.vaga === false ? 'Vaga preenchida.' : 'Alteração salva.');
   if (!ok) atualizarOrg(true);
 }
+/* Intervalo de café: sempre 15 minutos. A pessoa digita o início (15:00) e o fim é calculado. */
+const MIN_CAFE = 15;
+function normCafe(v) {
+  const t = String(v || '').trim();
+  if (!t || t === '-') return t;
+  const m = /^(\d{1,2})[:h](\d{2})?(?:\s*(?:às|à|as|a|-|–)\s*(\d{1,2})[:h](\d{2})?)?$/i.exec(t);
+  if (!m || Number(m[1]) > 23 || Number(m[2] || 0) > 59) return null;
+  const ini = Number(m[1]) * 60 + Number(m[2] || 0), fim = (ini + MIN_CAFE) % 1440;
+  if (m[3] != null && Number(m[3]) * 60 + Number(m[4] || 0) !== fim) return null;
+  const hm = x => `${pad(Math.floor(x / 60))}:${pad(x % 60)}`;
+  return `${hm(ini)} às ${hm(fim)}`;
+}
+/* quem preenche: o administrador (qualquer pessoa) e o supervisor (os próprios liderados e os de perfis vinculados) */
+const podeEditarCafe = f => !!S.perfil && !f.vaga && !ehColaborador() && (pode('org.editar') || lidero(f));
+const podeEditarCel = (f, col) => col.k === 'horario_cafe' ? podeEditarCafe(f) : pode('org.editar');
 function iniciarEdicao(td, f, col) {
-  if (!pode('org.editar') || td.querySelector('.cel-edit')) return;
+  if (!podeEditarCel(f, col) || td.querySelector('.cel-edit')) return;
   let ed, feito = false;
   const restaurar = () => { feito = true; atualizarOrg(true); };
   const fim = salvar => { if (feito) return; feito = true; ed.classList.remove('cel-edit'); if (!salvar) { atualizarOrg(true); return; } enviar(); };
@@ -3112,6 +3203,7 @@ function iniciarEdicao(td, f, col) {
     const attrs = { class: 'cel-edit', type: col.tipo === 'data' ? 'date' : 'text', value: atual, maxlength: '200', 'aria-label': col.t };
     if (col.tipo === 'lista') attrs.list = 'dl-org-' + col.k;
     if (col.tipo === 'horario') { attrs.list = 'dl-org-horario'; attrs.placeholder = '08:00 às 18:00'; }
+    if (col.k === 'horario_cafe') { delete attrs.list; attrs.placeholder = '15:00'; }
     ed = h('input', attrs);
     enviar = () => { if (ed.value.trim() === atual.trim()) return atualizarOrg(true); return salvarCelula(f, col, ed.value); };
     ed.addEventListener('blur', () => fim(true));
@@ -3264,8 +3356,9 @@ function tabelaOrg() {
     const cels = colsOrg().map(c => {
       const txt = valorOrg(f, c.k);
       const conteudo = (c.k === 'nome' && !f.vaga && txt) ? h('span', { class: 'cel-nome' }, h('button', { type: 'button', class: 'cel-nome-btn', 'data-acao': 'abrir-ficha', title: 'Abrir a ficha completa', onclick: e => { e.stopPropagation(); abrirFicha(f); } }, txt)) : (txt || h('span', { class: 'vazio', text: '—' }));
-      const td = h('td', { class: 'cel cel-' + c.k + (adm ? ' edit' : ''), 'data-col': c.k, tabindex: adm ? '0' : null, title: adm ? 'Clique para editar' : null,
-        onclick: adm ? () => iniciarEdicao(td, f, c) : null, onkeydown: adm ? e => { if (e.key === 'Enter' && e.target === td) { e.preventDefault(); iniciarEdicao(td, f, c); } } : null }, conteudo);
+      const ed = podeEditarCel(f, c);
+      const td = h('td', { class: 'cel cel-' + c.k + (ed ? ' edit' : ''), 'data-col': c.k, tabindex: ed ? '0' : null, title: ed ? 'Clique para editar' : null,
+        onclick: ed ? () => iniciarEdicao(td, f, c) : null, onkeydown: ed ? e => { if (e.key === 'Enter' && e.target === td) { e.preventDefault(); iniciarEdicao(td, f, c); } } : null }, conteudo);
       return td;
     });
     if (colAcoes) cels.push(h('td', { class: 'col-acoes' }, h('span', { class: 'acoes' }, botaoDesligamento(f),
@@ -4668,7 +4761,8 @@ function painelGestores() {
       h('td', { 'data-rot': 'Perfil', text: nomePapel(p.papel) }),
       h('td', { 'data-rot': 'Situação' }, pend ? h('span', { class: 'chip pendente', text: 'Aguardando primeiro acesso' }) : h('span', { class: 'chip aprovado', text: 'Ativo' })),
       h('td', { 'data-rot': 'Equipe' }, celulaEquipe(p)),
-      h('td', { class: 'c', 'data-rot': 'Time', text: pessoas().filter(f => f.gestor_id === p.id).length }),
+      h('td', { class: 'c', 'data-rot': 'Time' }, String(pessoas().filter(f => f.gestor_id === p.id).length),
+        vinculadosDe(p.id).length ? h('small', { class: 'pessoa-email', text: 'Vê também: ' + vinculadosDe(p.id).map(x => nomeEnxuto(x.nome)).join(', ') }) : null),
       h('td', { class: 'col-acoes-p' }, h('div', { class: 'acoes-pessoa' },
         pend ? h('button', { class: 'btn sm primary', type: 'button', 'data-acao': 'enviar-teams', title: 'Gera um código novo e envia pelo Teams', onclick: () => enviarUm(p) }, 'Enviar pelo Teams') : null,
         pend ? h('button', { class: 'btn sm', type: 'button', 'data-acao': 'novo-codigo', title: 'Gera um código para você copiar e enviar à mão', onclick: async () => { let cod; const ok = await acao(async () => { cod = await api.novoCodigo(p.id); }); if (ok) { S.ultimoConvite = { nome: p.nome, email: p.email, codigo: cod, reativado: false }; desenharAdmin(); } } }, 'Novo código') : null,
@@ -4726,6 +4820,7 @@ function painelGestores() {
     caixaConvite(S.ultimoConvite),
     h('h3', { style: 'margin:6px 0 10px', text: 'Adicionar acesso' }), form,
     painelLote(),
+    h('div', { class: 'right', style: 'margin-top:18px' }, h('button', { class: 'btn', type: 'button', id: 'pa-exportar', onclick: exportarPerfis }, 'Exportar perfis (CSV)')),
     h('h3', { style: 'margin:22px 0 10px', text: `Pessoas com acesso (${S.perfis.length})${linhasPend.length ? ` · ${linhasPend.length} com e-mail pendente` : ''}` }),
     linhasPend.length ? h('p', { class: 'hint', id: 'pa-aviso-pend', text: 'As linhas destacadas são colaboradores de Colaboradores e Organização que ainda não têm acesso ao site. Preencha o e-mail e clique em "Criar acesso".' }) : null,
     h('div', { class: 'pessoas-filtros' },
@@ -4734,7 +4829,34 @@ function painelGestores() {
     h('div', { class: 'table-wrap pessoas-wrap' }, tabela));
 }
 
+const vinculadosDe = id => (S.vinculos || []).filter(v => v.perfil_id === id).map(v => S.perfis.find(p => p.id === v.vinculado_id)).filter(Boolean).sort(byNome);
+
+/* Dados dos perfis criados (CSV no mesmo formato da exportação de Colaboradores; abre direto no Excel) */
+function exportarPerfis() {
+  const esc_ = x => { let s = String(x ?? ''); if (/^[=+\-@\t]/.test(s) && s !== '-') s = "'" + s; return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const cab = ['Nome', 'E-mail', 'Perfil de acesso', 'Situação', 'Matrícula', 'Cargo', 'Subsetor', 'Nível de atuação', 'Gestor', 'Pessoas no time', 'Perfis vinculados (acessa o time de)'];
+  const linhas = S.perfis.slice().sort(byNome).map(p => {
+    const f = S.funcionarios.find(x => x.id === p.funcionario_id) || {};
+    return [p.nome, p.email, nomePapel(p.papel), p.user_id ? 'Ativo' : 'Aguardando primeiro acesso', f.matricula, f.cargo, f.subsetor, f.nivel, f.id ? gestorTexto(f) : '',
+      pessoas().filter(x => x.gestor_id === p.id).length, vinculadosDe(p.id).map(x => x.nome).join(', ')].map(esc_).join(';');
+  });
+  const blob = new Blob(['\ufeff' + [cab.join(';'), ...linhas].join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `perfis-${hojeISO()}.csv` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(plural(linhas.length, 'perfil exportado.', 'perfis exportados.'));
+}
+
 function abrirEditarGestor(p) {
+  const marcados = new Set((S.vinculos || []).filter(v => v.perfil_id === p.id).map(v => v.vinculado_id)), iniciais = [...marcados].sort().join();
+  const listaVinc = p.papel === 'colaborador' ? [] : S.perfis.filter(x => x.id !== p.id && x.papel !== 'colaborador').sort(byNome);
+  const itensVinc = listaVinc.map(x => h('label', { class: 'check vinc-item', 'data-busca': norm(x.nome) },
+    h('input', { type: 'checkbox', 'data-vinc': x.id, checked: marcados.has(x.id), onchange: e => { if (e.target.checked) marcados.add(x.id); else marcados.delete(x.id); } }),
+    h('span', { text: `${x.nome} · ${nomePapel(x.papel)} (${plural(pessoas().filter(f => f.gestor_id === x.id).length, 'liderado', 'liderados')})` })));
+  const blocoVinc = !listaVinc.length ? null : h('div', { class: 'field', id: 'eg-vinculos', style: 'margin-top:14px' },
+    h('label', { for: 'eg-vinc-busca', text: 'Perfis vinculados' }),
+    h('small', { class: 'hint', text: `${p.nome} passa a ver o time de quem for marcado aqui (liderados, CS Comunica, avisos, metas, escala) e pode lançar metas e escala para ele. Vale só nesta direção.` }),
+    S.vincIndisponivel ? h('div', { class: 'err', text: 'Rode o arquivo supabase/atualizacao_18_vinculos_cafe_fito.sql no Supabase para usar os vínculos.' }) : null,
+    h('input', { id: 'eg-vinc-busca', type: 'search', placeholder: 'Buscar perfil...', autocomplete: 'off', oninput: e => { const t = norm(e.target.value); itensVinc.forEach(l => l.classList.toggle('hidden', !l.dataset.busca.includes(t))); } }),
+    h('div', { class: 'vinc-lista' }, itensVinc));
   const eu = p.id === S.perfil.id;
   const nome = h('input', { id: 'eg-nome', type: 'text', required: true, value: p.nome });
   const email = h('input', { id: 'eg-email', type: 'email', required: true, value: p.email, disabled: !!p.user_id });
@@ -4746,7 +4868,10 @@ function abrirEditarGestor(p) {
     ev.preventDefault(); erro.classList.add('hidden');
     if (!nome.value.trim() || !email.value.trim()) { erro.textContent = 'Informe nome e e-mail.'; erro.classList.remove('hidden'); return; }
     const btn = $('#eg-salvar'); btn.disabled = true;
-    const ok = await acao(async () => { await api.editarGestor(p.id, { nome: nome.value.trim(), email: email.value.trim(), papel: papel.value, funcionario_id: func.value ? Number(func.value) : null }); }, 'Perfil atualizado.');
+    const ok = await acao(async () => {
+      await api.editarGestor(p.id, { nome: nome.value.trim(), email: email.value.trim(), papel: papel.value, funcionario_id: func.value ? Number(func.value) : null });
+      if ([...marcados].sort().join() !== iniciais) await api.definirVinculos(p.id, [...marcados]);
+    }, 'Perfil atualizado.');
     if (!ok) { btn.disabled = false; return; }
     try { await recarregar(); } catch { /* ok */ }
     const eu_ = S.perfis.find(x => x.id === S.perfil.id); if (eu_) S.perfil = { ...S.perfil, ...eu_ };
@@ -4756,7 +4881,7 @@ function abrirEditarGestor(p) {
       h('div', { class: 'field' }, h('label', { for: 'eg-nome', text: 'Nome' }), nome),
       h('div', { class: 'field' }, h('label', { for: 'eg-email', text: 'E-mail corporativo' }), email, p.user_id ? h('small', { text: 'Quem já fez o primeiro acesso entra com este e-mail; ele não pode ser alterado aqui.' }) : null),
       h('div', { class: 'field' }, h('label', { for: 'eg-papel', text: 'Perfil' }), papel, eu ? h('small', { text: 'Você não pode alterar o seu próprio perfil de acesso.' }) : null),
-      h('div', { class: 'field' }, h('label', { for: 'eg-func', text: 'Este gestor na lista de funcionários' }), func)), erro);
+      h('div', { class: 'field' }, h('label', { for: 'eg-func', text: 'Este gestor na lista de funcionários' }), func)), blocoVinc, erro);
   const dlg = modal({ titulo: `Editar perfil de ${p.nome}`, corpo: form,
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'eg-salvar', type: 'submit', form: 'form-editar-gestor' }, 'Salvar alterações')] });
 }
@@ -5058,7 +5183,7 @@ function caraNb(tipo) {
 const regsDe = fid => S.fbReg.filter(r => r.funcionario_id === fid).sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id);
 const nbHist = fid => S.nineBox.filter(n => n.funcionario_id === fid).sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id);
 const nbAtual = fid => nbHist(fid)[0] || null;
-const liderados = () => S.funcionarios.filter(f => !f.vaga && (escopoDe('feedbacks.escopo') === 'todos' || f.gestor_id === S.perfil.id));
+const liderados = () => S.funcionarios.filter(f => !f.vaga && (escopoDe('feedbacks.escopo') === 'todos' || lidero(f)));
 const podeRegistrarFb = () => pode('feedbacks.registrar');
 const gestorDe = f => { const p = f.gestor_id != null ? perfilPorId(f.gestor_id) : null; return p ? p.nome : gestorTexto(f); };
 
@@ -5228,7 +5353,7 @@ function desenharFicha() {
   if (!dlgFicha || !ui.fichaCorpo) return;
   const f = S.funcionarios.find(x => x.id === fichaId); if (!f) { dlgFicha.close(); return; }
   const edita = pode('org.editar'), ats = atendimentosDe(f);
-  const podeFb = pode('feedbacks.acesso') && (escopoDe('feedbacks.escopo') === 'todos' || f.gestor_id === S.perfil.id);
+  const podeFb = pode('feedbacks.acesso') && (escopoDe('feedbacks.escopo') === 'todos' || lidero(f));
   const regs = podeFb ? regsDe(f.id) : [], nb = podeFb ? nbAtual(f.id) : null, q = nb ? nbDe(nb.potencial, nb.desempenho) : null;
   const podeAn = pode('analises.acesso') && (escopoDe('analises.ver') === 'todos');
   const dados = colsOrg().map(c => [c.t, valorOrg(f, c.k) || '—']);
@@ -5366,7 +5491,7 @@ const UNIDADES = [['numero', 'Número (ex.: nota)'], ['percentual', 'Percentual 
 const nomeUnidade = u => (UNIDADES.find(x => x[0] === u) || [u, u])[1];
 
 /* ---- perfis ---- */
-const PERMS_COLABORADOR = { 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false };
+const PERMS_COLABORADOR = { 'fito.acesso': true, 'mapa.acesso': true, 'comunicados.acesso': true, 'comunicados.criar': false, 'metas.acesso': true, 'escala.acesso': true, 'org.acesso': true, 'org.editar': false };
 const ehColaborador = () => !!S.perfil && S.perfil.papel === 'colaborador';
 
 /* ---- estado ---- */
@@ -5380,11 +5505,11 @@ function estadoV11() {
 const audienciaCom = (c, f) => !!f && !f.vaga && (c.alcance === 'todos' || (c.alcance === 'subsetor' && norm(f.subsetor) === norm(c.subsetor) && (!c.nivel || norm(f.nivel) === norm(c.nivel)))
   || (c.alcance === 'time' && f.gestor_id === c.criado_por) || (c.alcance === 'pessoas' && (c.destinatarios || []).includes(f.id)));
 function comVisivelPara(c, p) {
-  if (!p || p.papel === 'admin' || c.criado_por === p.id) return true;
+  if (!p || p.papel === 'admin' || doMeuTime(c.criado_por, p)) return true;
   const fs = S.funcionarios || [];
   if (audienciaCom(c, fs.find(f => f.id === p.funcionario_id))) return true;
-  if (fs.some(f => f.gestor_id === p.id && audienciaCom(c, f))) return true;
-  return !!c.visivel_gestores && c.alcance !== 'todos' && (p.papel === 'supervisor' || fs.some(f => f.gestor_id === p.id));
+  if (fs.some(f => lidero(f, p) && audienciaCom(c, f))) return true;
+  return !!c.visivel_gestores && c.alcance !== 'todos' && (p.papel === 'supervisor' || fs.some(f => lidero(f, p)));
 }
 function aplicarV11(v) {
   if (S.real && v.comunicados) { const ok = v.comunicados.filter(c => comVisivelPara(c, S.perfil)), ids = new Set(ok.map(c => c.id));
@@ -5394,11 +5519,11 @@ function aplicarV11(v) {
 }
 /* o colaborador só consulta: o que não é dele fica vazio (no Supabase o próprio banco já bloqueia) */
 function limparParaColaborador() {
-  (S.funcionarios || []).forEach(f => { if (S.perfil && f.id !== S.perfil.funcionario_id) { f.horario_trabalho = null; f.horario_almoco = null; } });
+  (S.funcionarios || []).forEach(f => { if (S.perfil && f.id !== S.perfil.funcionario_id) { f.horario_trabalho = null; f.horario_almoco = null; f.horario_cafe = null; } });
   S.avisos = []; S.analises = []; S.topicos = []; S.comentarios = []; S.anexos = []; S.vagas = []; S.vagasAnexos = []; S.deslig = []; S.demandas = []; S.demAndamento = []; S.demAnexos = [];
   S.avComentarios = []; S.avAnexos = []; S.anAnexos = []; S.pdis = []; S.pdiTopicos = []; S.pdiComent = []; S.pdiAnexos = []; S.fbReg = []; S.nineBox = [];
 }
-const podeVerFunc = f => !!f && !!S.perfil && (ehAdmin() || f.id === S.perfil.funcionario_id || f.gestor_id === S.perfil.id);
+const podeVerFunc = f => !!f && !!S.perfil && (ehAdmin() || f.id === S.perfil.funcionario_id || lidero(f));
 async function refrescarV11() {
   try { await recarregar(); } catch (e) { toast(erroAmigavel(e), true); return; }
   atualizarComunicados(); desenharComunicado(); atualizarMetas(); atualizarBadge(); atualizarNotificacoes();
@@ -5412,7 +5537,7 @@ const comFutura = c => !c.fixo && !!c.vigencia_inicio && c.vigencia_inicio > hoj
 const comPeriodoTxt = c => c.fixo ? 'Tópico fixo' : `${fmtData(c.vigencia_inicio)} a ${fmtData(c.vigencia_fim)}`;
 const nomesDest = c => (c.destinatarios || []).map(id => (S.funcionarios.find(f => f.id === id) || {}).nome).filter(Boolean);
 const comAlcanceTxt = c => (c.alcance === 'pessoas' ? (nomesDest(c).length && (souAutorOuAdmin(c) || ehGestorUI()) ? `Para: ${nomesDest(c).join(', ')}` : 'Aviso direcionado') : comAlcanceBase(c)) + (c.visivel_gestores && c.alcance !== 'todos' ? ' · visível aos gestores' : '');
-const ehGestorUI = () => !!S.perfil && (S.perfil.papel === 'supervisor' || S.funcionarios.some(f => f.gestor_id === S.perfil.id));
+const ehGestorUI = () => !!S.perfil && (S.perfil.papel === 'supervisor' || S.funcionarios.some(f => lidero(f)));
 const comAlcanceBase = c => c.alcance === 'todos' ? 'Todo o setor' : c.alcance === 'subsetor' ? `Subsetor: ${c.subsetor || '—'}${c.nivel ? ` · Nível: ${c.nivel}` : ''}` : `Time de ${c.criado_por_nome || 'supervisor'}`;
 const comComentariosDe = id => S.comComentarios.filter(c => c.comunicado_id === id).sort((a, b) => a.criado_em.localeCompare(b.criado_em) || a.id - b.id);
 const comAnexosDe = (id, comentarioId = null) => S.comAnexos.filter(a => a.comunicado_id === id && (a.comentario_id ?? null) === comentarioId);
@@ -5664,6 +5789,11 @@ function planosDaPessoa(f, mes) {
   const v = S.metaPlanos.filter(p => planoVigente(p, mes) && planoAplica(p, f)), ind = v.filter(p => p.escopo === 'colaborador');
   return ind.length ? ind : v;
 }
+/* Metas: o administrador lança tudo; quem tem perfil vinculado lança resultados e metas individuais do time vinculado */
+const podeLancarMeta = f => ehAdmin() || (pode('metas.acesso') && porVinculo(f));
+const pessoasVinculadas = () => pessoas().filter(f => porVinculo(f)).sort(byNome);
+const podeGerirPlano = p => ehAdmin() || (pode('metas.acesso') && p.escopo === 'colaborador' && porVinculo(S.funcionarios.find(f => f.id === p.funcionario_id)));
+const podeCriarMeta = () => ehAdmin() || (pode('metas.acesso') && pessoasVinculadas().length > 0);
 const pessoasDoPlano = (p, mes) => pessoas().filter(f => podeVerFunc(f) && planosDaPessoa(f, mes).some(x => x.id === p.id));
 function mediaDoTime(ind, f, mes) {
   const vals = [];
@@ -5733,7 +5863,7 @@ function viewMetas() {
   return h('div', {},
     h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Metas e indicadores' }),
       h('p', { text: adm ? 'Defina as metas por subsetor ou colaborador, registre os resultados de cada mês e veja o valor final calculado.' : ehColaborador() ? 'Acompanhe os seus resultados e o valor da sua meta em cada mês.' : 'Veja as metas e os resultados dos seus subsetores e liderados.' })),
-      h('div', { class: 'head-acoes' }, adm ? h('button', { class: 'btn', id: 'meta-modelos', type: 'button', onclick: () => abrirModelosMeta() }, 'Carregar modelos de meta') : null, adm ? h('button', { class: 'btn primary', id: 'meta-nova', type: 'button', onclick: () => abrirFormMeta() }, '+ Nova meta') : null)),
+      h('div', { class: 'head-acoes' }, adm ? h('button', { class: 'btn', id: 'meta-modelos', type: 'button', onclick: () => abrirModelosMeta() }, 'Carregar modelos de meta') : null, podeCriarMeta() ? h('button', { class: 'btn primary', id: 'meta-nova', type: 'button', onclick: () => abrirFormMeta() }, '+ Nova meta') : null)),
     S.v11Indisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem as tabelas desta aba. Rode o arquivo atualizacao_11_sucesso_do_cliente.sql no Supabase (veja o README) e recarregue a página.' }) : null,
     (ui.metasFiltro = barraFiltroMetas()), ui.metasCorpo);
 }
@@ -5790,7 +5920,7 @@ function cartaoResultados(p, mes) {
     const tdA = h('td', { class: 'c res-ating' }), tdT = h('td', { class: 'c res-total' });
     const recalc = () => { const c = calcular(p, ind => getV(f, ind)); tdA.textContent = c.vazio ? '—' : `${numBr(c.pct, 1)}%`; tdT.textContent = c.vazio ? '—' : fmtTotal(p, c.total) + (c.pend ? ' (parcial)' : ''); };
     const cels = inds.map(ind => {
-      if (!adm || ind.base === 'media_time') return h('td', { class: 'c', title: ind.base === 'media_time' ? 'Média dos resultados dos liderados' : null, text: fmtValor(ind.unidade, ind.casas, getV(f, ind)) + (ind.base === 'media_time' ? ' (média do time)' : '') });
+      if (!podeLancarMeta(f) || ind.base === 'media_time') return h('td', { class: 'c', title: ind.base === 'media_time' ? 'Média dos resultados dos liderados' : null, text: fmtValor(ind.unidade, ind.casas, getV(f, ind)) + (ind.base === 'media_time' ? ' (média do time)' : '') });
       const salvo = resultadoDe(f.id, ind.id, mes);
       const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'res-in', 'data-res': '1', 'data-f': f.id, 'data-i': ind.id, 'data-orig': salvo == null ? '' : String(salvo), value: rasc.has(chave(f, ind)) ? rasc.get(chave(f, ind)) : fmtEntrada(ind.unidade, ind.casas, salvo), autocomplete: 'off',
         'aria-label': `${ind.nome} de ${f.nome}`, oninput: () => { rasc.set(chave(f, ind), inp.value); inp.classList.toggle('inv', Number.isNaN(parseValor(ind.unidade, inp.value))); recalc(); } });
@@ -5808,19 +5938,19 @@ function cartaoResultados(p, mes) {
       if (n !== orig) itens.push({ funcionario_id: Number(inp.dataset.f), indicador_id: ind.id, mes: mes + '-01', valor: n });
     }
     if (!itens.length) { toast('Nenhuma alteração para salvar.'); return; }
-    let n = 0; const ok = await acao(async () => { n = await api.salvarResultados(itens); }, null);
+    let n = 0; const ok = await acao(async () => { n = adm ? await api.salvarResultados(itens) : await api.salvarResultadosVinculado(itens); }, null);
     if (!ok) return; toast(`Resultados de ${rotuloMes(mes)} salvos${typeof n === 'number' ? ` (${plural(n, 'registro alterado', 'registros alterados')})` : ''}. Os colaboradores foram avisados.`);
     itens.forEach(it => rasc.delete(`${mes}|${it.funcionario_id}|${it.indicador_id}`));
     await refrescarV11();
   };
   return h('section', { class: 'card panel res-card', id: 'res-' + p.id },
     h('div', { class: 'res-topo' }, h('div', {}, h('h3', { text: p.nome }), h('small', { class: 'hint', text: `${alvoPlano(p)} · Remuneração: ${fmtRem(p)}` })),
-      adm ? h('button', { class: 'btn primary sm', type: 'button', 'data-acao': 'salvar-resultados', onclick: salvar }, `Salvar resultados de ${rotuloMes(mes)}`) : null),
+      pess.some(podeLancarMeta) ? h('button', { class: 'btn primary sm', type: 'button', 'data-acao': 'salvar-resultados', onclick: salvar }, `Salvar resultados de ${rotuloMes(mes)}`) : null),
     pess.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'res-tabela' },
       h('thead', {}, h('tr', {}, h('th', { text: 'Colaborador' }), inds.map(i => h('th', { class: 'c' }, i.nome, h('small', { class: 'th-sub', text: `${pesoTxt(i)} · ${i.direcao === 'menor' ? 'menor é melhor' : 'maior é melhor'}` })), ), h('th', { class: 'c', text: 'Atingimento' }), h('th', { class: 'c', text: 'Valor da meta' }))),
       h('tbody', {}, linhas)))
       : h('div', { class: 'hint', text: 'Nenhum colaborador se encaixa nesta meta neste mês.' }),
-    adm && pess.length ? h('p', { class: 'hint', style: 'margin:8px 0 0', text: 'Digite o resultado de cada indicador (tempo: 00:02:30, no formato HH:MM:SS; deixe em branco para apagar). O valor final é calculado na hora.' }) : null);
+    pess.some(podeLancarMeta) ? h('p', { class: 'hint', style: 'margin:8px 0 0', text: 'Digite o resultado de cada indicador (tempo: 00:02:30, no formato HH:MM:SS; deixe em branco para apagar). O valor final é calculado na hora.' }) : null);
 }
 
 /* ---- Metas cadastradas ---- */
@@ -5834,11 +5964,11 @@ function painelMetasLista() {
   if (!lista.length) return h('div', { class: 'empty', id: 'metas-vazio', text: metasFiltroAtivo() ? 'Nenhuma meta para este filtro. Ajuste ou limpe os filtros.' : adm ? 'Nenhuma meta cadastrada. Use "+ Nova meta" para começar.' : 'Nenhuma meta disponível para você.' });
   return h('div', { class: 'metas-lista' }, lista.map(p => h('section', { class: 'card panel meta-card', 'data-plano': p.id },
     h('div', { class: 'res-topo' }, h('div', {}, h('h3', { text: p.nome }), h('small', { class: 'hint', text: `${alvoPlano(p)} · Remuneração: ${fmtRem(p)} · ${vigPlanoTxt(p)}` })),
-      adm ? h('div', { class: 'acoes' }, h('button', { class: 'btn sm', type: 'button', 'data-acao': 'editar-meta', onclick: () => abrirFormMeta(p) }, 'Editar'),
+      podeGerirPlano(p) ? h('div', { class: 'acoes' }, h('button', { class: 'btn sm', type: 'button', 'data-acao': 'editar-meta', onclick: () => abrirFormMeta(p) }, 'Editar'),
         h('button', { class: 'btn sm', type: 'button', 'data-acao': 'duplicar-meta', onclick: () => abrirFormMeta(p, true) }, 'Duplicar'),
         h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'excluir-meta', onclick: async () => {
           if (!confirm(`Excluir a meta "${p.nome}"? Os resultados já registrados nos indicadores dela também serão apagados. Não é possível desfazer.`)) return;
-          if (await acao(() => api.excluirMetaPlano(p.id), 'Meta excluída.')) await refrescarV11();
+          if (await acao(() => adm ? api.excluirMetaPlano(p.id) : api.excluirMetaVinculada(p.id), 'Meta excluída.')) await refrescarV11();
         } }, 'Excluir')) : null),
     obsLimpa(p) ? h('p', { class: 'obs', text: obsLimpa(p) }) : null,
     h('div', { class: 'table-wrap' }, h('table', { class: 'mini-table' }, h('thead', {}, h('tr', {}, ['Indicador', 'Peso na meta', 'Melhor é', 'Faixas de atingimento'].map((t, i) => h('th', { class: i === 1 ? 'c' : '', text: t })))),
@@ -6007,11 +6137,12 @@ function painelSimulador() {
     h('div', { class: 'form-grid' }, campos), saida);
 }
 
-/* ---- Formulário da meta (somente administrador) ---- */
+/* ---- Formulário da meta (administrador; com perfil vinculado, só meta individual do time vinculado) ---- */
 function abrirFormMeta(p = null, copia = false) {
   const novoInd = () => ({ id: null, nome: '', unidade: 'numero', casas: 1, direcao: 'maior', base: 'proprio', peso: '', faixasTxt: '' });
   const inds0 = p ? indsDe(p.id) : [];
-  const st = { id: p && !copia ? p.id : null, nome: p ? (copia ? `${p.nome} (cópia)` : p.nome) : '', escopo: p ? p.escopo : 'subsetor', subsetor: (p && p.subsetor) || '', nivel: (p && p.nivel) || '', funcionario_id: (p && p.funcionario_id) || '',
+  const soVinc = !ehAdmin();
+  const st = { id: p && !copia ? p.id : null, nome: p ? (copia ? `${p.nome} (cópia)` : p.nome) : '', escopo: p ? p.escopo : (soVinc ? 'colaborador' : 'subsetor'), subsetor: (p && p.subsetor) || '', nivel: (p && p.nivel) || '', funcionario_id: (p && p.funcionario_id) || '',
     tipo_remuneracao: p ? p.tipo_remuneracao : 'valor', valor_remuneracao: p ? String(p.valor_remuneracao).replace('.', ',') : '', vigencia_inicio: (p && p.vigencia_inicio) || '', vigencia_fim: (p && p.vigencia_fim) || '', observacao: (p && p.observacao) || '',
     indicadores: inds0.length ? inds0.map(i => ({ id: copia ? null : i.id, nome: i.nome, unidade: i.unidade, casas: i.casas, direcao: i.direcao, base: i.base, peso: String(i.peso).replace('.', ','),
       faixasTxt: faixasDe(i.id).map(f => `${fmtEntrada(i.unidade, i.casas, f.limite)} = ${numBr(f.atingimento)}`).join('\n') })) : [novoInd()] };
@@ -6022,7 +6153,7 @@ function abrirFormMeta(p = null, copia = false) {
   const refazEscopo = () => { boxSub.classList.toggle('hidden', st.escopo !== 'subsetor'); boxCol.classList.toggle('hidden', st.escopo !== 'colaborador'); };
   subst(boxSub, h('div', { class: 'field' }, h('label', { for: 'mf-subsetor', text: 'Subsetor' }), sel('mf-subsetor', 'subsetor', [['', 'Selecione...'], ...subs.map(x => [x, x])])),
     h('div', { class: 'field' }, h('label', { for: 'mf-nivel', text: 'Nível de atuação (opcional)' }), sel('mf-nivel', 'nivel', [['', 'Todos os níveis'], ...niveis.map(x => [x, x])])));
-  subst(boxCol, h('label', { for: 'mf-colab', text: 'Colaborador' }), sel('mf-colab', 'funcionario_id', [['', 'Selecione...'], ...pessoas().sort(byNome).map(f => [String(f.id), `${f.nome}${f.subsetor ? ' · ' + f.subsetor : ''}`])]),
+  subst(boxCol, h('label', { for: 'mf-colab', text: 'Colaborador' }), sel('mf-colab', 'funcionario_id', [['', 'Selecione...'], ...(soVinc ? pessoasVinculadas() : pessoas().sort(byNome)).map(f => [String(f.id), `${f.nome}${f.subsetor ? ' · ' + f.subsetor : ''}`])]),
     h('small', { class: 'hint', text: 'A meta individual vale no lugar da meta do subsetor para esta pessoa.' }));
   const caixaInds = h('div', { id: 'mf-inds' }), somaEl = h('div', { class: 'mf-soma', id: 'mf-soma' });
   const somaPesos = () => st.indicadores.reduce((s, i) => { const n = parseValor('numero', i.peso); return s + (Number.isFinite(n) ? n : 0); }, 0);
@@ -6071,13 +6202,13 @@ function abrirFormMeta(p = null, copia = false) {
     const d = { id: st.id, nome: st.nome.trim(), escopo: st.escopo, subsetor: st.escopo === 'subsetor' ? st.subsetor : null, nivel: st.escopo === 'subsetor' ? (st.nivel || null) : null, funcionario_id: st.escopo === 'colaborador' ? Number(st.funcionario_id) : null,
       tipo_remuneracao: st.tipo_remuneracao, valor_remuneracao: vRem, vigencia_inicio: st.vigencia_inicio || null, vigencia_fim: st.vigencia_fim || null, observacao: st.observacao.trim() || null, indicadores: inds };
     const b = $('#mf-salvar'); b.disabled = true;
-    const ok = await acao(() => api.salvarMetaPlano(d), 'Meta salva.');
+    const ok = await acao(() => soVinc ? api.salvarMetaVinculada(d) : api.salvarMetaPlano(d), 'Meta salva.');
     if (!ok) { b.disabled = false; return; }
     dlg.close(); S.metas.aba = 'metas'; await refrescarV11();
   } },
     h('div', { class: 'form-grid' },
       h('div', { class: 'field span-all' }, h('label', { for: 'mf-nome', text: 'Nome da meta' }), inp('mf-nome', 'nome', { maxlength: '120', placeholder: 'Ex.: Meta Atendimento N1' })),
-      h('div', { class: 'field' }, h('label', { for: 'mf-escopo', text: 'A meta vale para' }), sel('mf-escopo', 'escopo', [['subsetor', 'Um subsetor (todo o time)'], ['colaborador', 'Um colaborador específico']], { refaz: refazEscopo }))),
+      h('div', { class: 'field' }, h('label', { for: 'mf-escopo', text: 'A meta vale para' }), sel('mf-escopo', 'escopo', [...(soVinc ? [] : [['subsetor', 'Um subsetor (todo o time)']]), ['colaborador', 'Um colaborador específico']], { refaz: refazEscopo }))),
     boxSub, boxCol,
     h('fieldset', { class: 'mf-ind' }, h('legend', { text: 'Remuneração pela meta' }), h('div', { class: 'form-grid' },
       h('div', { class: 'field' }, h('label', { for: 'mf-tipo', text: 'Forma de pagamento' }), sel('mf-tipo', 'tipo_remuneracao', [['valor', 'Valor fixo (R$)'], ['percentual', 'Percentual do salário (%)']])),
@@ -6091,6 +6222,179 @@ function abrirFormMeta(p = null, copia = false) {
   refazEscopo(); desenharInds();
   const dlg = modal({ titulo: st.id ? 'Editar meta' : copia ? 'Duplicar meta' : 'Nova meta', corpo: form, largo: true,
     rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', id: 'mf-salvar', type: 'submit', form: 'form-meta' }, 'Salvar meta')] });
+}
+
+/* ================= FITO RESPONDE (wiki de atendimento) =================
+   O conteúdo fica só no banco (tabela fito_itens): o repositório é público.
+   tipo 'pergunta': titulo = pergunta, resposta, orientacao (mensagem pronta para o associado)
+   tipo 'status':   titulo = status do associado, grupo = etapa, resposta = tratativa */
+const FITO_STATUS = [
+  ['Início do cadastro', ['Acompanhamento GD', 'Aguardando Contato de Onboarding', 'Em Validação - Reenviar Documento', 'Aguardando Assinatura do Contrato', 'Aguardando Usina', 'Aguardando Confirmação para Iniciar Troca', 'UC NÃO ELEGÍVEL']],
+  ['Troca de titularidade', ['Troca de Titularidade: Apto a Iniciar', 'Troca de Titularidade: Solicitada', 'Troca de Titularidade: Pendente de Retorno', 'Troca de Titularidade: Concluída', 'Troca de Titularidade: Impedida']],
+  ['Pós-adesão e encerramento', ['Injetando Energia', 'Em Devolução: A Iniciar', 'Em Devolução: Solicitada', 'Em Devolução: Impedida pela Concessionária', 'Contrato Encerrado']]
+];
+const FITO_CHIPS = ['pendência', 'GD', 'assinatura', 'fatura', 'documento', 'troca de titularidade', 'impedida', 'encerrado', 'app'];
+const fitoEstado = { modo: 'palavra', busca: '', sel: null, status: '', nome: '', uc: '', endereco: '' };
+const fitoPerguntas = () => (S.fito || []).filter(x => x.tipo === 'pergunta');
+/* os status do modelo aparecem mesmo sem tratativa cadastrada; status novos vindos da planilha entram no grupo deles */
+function fitoGrupos() {
+  const itens = (S.fito || []).filter(x => x.tipo === 'status'), por = new Map(itens.map(x => [norm(x.titulo), x])), usados = new Set();
+  const grupos = FITO_STATUS.map(([g, lista]) => [g, lista.map(t => { usados.add(norm(t)); return por.get(norm(t)) || { tipo: 'status', grupo: g, titulo: t, resposta: '' }; })]);
+  itens.filter(x => !usados.has(norm(x.titulo))).forEach(x => { const g = x.grupo || 'Outros'; let alvo = grupos.find(y => norm(y[0]) === norm(g)); if (!alvo) { alvo = [g, []]; grupos.push(alvo); } alvo[1].push(x); });
+  return grupos;
+}
+/* todas as palavras precisam aparecer; o que casa na pergunta vem primeiro */
+function fitoBuscar(termo) {
+  const ts = norm(termo).split(/\s+/).filter(Boolean), lista = fitoPerguntas();
+  if (!ts.length) return lista;
+  const pontos = x => { const q = norm(x.titulo), tudo = q + ' ' + norm(x.resposta || '') + ' ' + norm(x.orientacao || ''); return ts.every(t => tudo.includes(t)) ? 1 + ts.filter(t => q.includes(t)).length : 0; };
+  return lista.map(x => [pontos(x), x]).filter(a => a[0]).sort((a, b) => b[0] - a[0]).map(a => a[1]);
+}
+/* troca [Nome], {UC}, [Endereço]... pelo que foi digitado em "Personalizar orientação" */
+function fitoPersonalizar(txt) {
+  const e = fitoEstado;
+  return String(txt || '').replace(/[\[{]{1,2}\s*([^\]{}\[]{1,40}?)\s*[\]}]{1,2}/g, (m, k) => {
+    const n = norm(k);
+    const v = /^nome/.test(n) ? e.nome : /^(n[ºo°.]? ?(da )?)?uc\b|unidade consumidora/.test(n) ? e.uc : /^endereco/.test(n) ? e.endereco : '';
+    return v.trim() || m;
+  });
+}
+async function fitoCopiar(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Orientação copiada.'); } catch { prompt('Copie o texto:', txt); }
+}
+const fitoAcoes = x => !ehAdmin() || !x.id ? null : h('div', { class: 'acoes' },
+  h('button', { class: 'btn sm', type: 'button', 'data-acao': 'fito-editar', onclick: () => abrirFitoForm(x) }, 'Editar'),
+  h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'fito-excluir', onclick: async () => {
+    if (!confirm(`Excluir "${x.titulo}"? Não é possível desfazer.`)) return;
+    if (await acao(() => api.excluirFito(x.id), 'Item excluído.')) { fitoEstado.sel = null; await fitoRecarregar(); }
+  } }, 'Excluir'));
+async function fitoRecarregar() { try { await recarregar(); } catch (e) { toast(erroAmigavel(e), true); return; } render(); }
+
+function viewFito() {
+  const e = fitoEstado, corpo = h('div', { id: 'fito-corpo' });
+  const aba = (id, rot) => h('button', { class: 'subtab', type: 'button', id: 'fito-m-' + id, 'aria-selected': String(e.modo === id), onclick: () => { e.modo = id; render(); } }, rot);
+  if (e.modo === 'status') fitoDesenharStatus(corpo); else fitoMontarBusca(corpo);
+  return h('div', { id: 'fito' },
+    h('div', { class: 'page-head' }, h('div', {}, h('small', { class: 'fito-kicker', text: 'FIT ENERGIA · ATIVAÇÃO E SUCESSO DO CLIENTE' }), h('h1', { text: 'Fito Responde' }),
+      h('p', { text: 'Digite uma palavra-chave e veja a pergunta, a resposta e a orientação pronta para enviar ao associado.' })),
+      ehAdmin() ? h('div', { class: 'head-acoes' },
+        h('button', { class: 'btn', type: 'button', id: 'fito-importar', onclick: abrirFitoImportar }, 'Importar planilha'),
+        h('button', { class: 'btn primary', type: 'button', id: 'fito-novo', onclick: () => abrirFitoForm({ tipo: e.modo === 'status' ? 'status' : 'pergunta' }) }, e.modo === 'status' ? '+ Nova tratativa' : '+ Nova pergunta')) : null),
+    S.fitoIndisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem a tabela desta aba. Rode o arquivo supabase/atualizacao_18_vinculos_cafe_fito.sql no Supabase e recarregue a página.' }) : null,
+    h('div', { class: 'subtabs', role: 'group', 'aria-label': 'Forma de busca' }, aba('palavra', 'Buscar por palavra-chave'), aba('status', 'Status do associado')),
+    corpo);
+}
+function fitoMontarBusca(corpo) {
+  const e = fitoEstado, lista = h('div', { class: 'fito-lista card', id: 'fito-lista' }), detalhe = h('div', { class: 'fito-detalhe', id: 'fito-detalhe' }), conta = h('div', { class: 'fito-conta' });
+  const desenharDetalhe = () => {
+    const x = fitoPerguntas().find(y => y.id === e.sel);
+    if (!x) { subst(detalhe, h('div', { class: 'empty', text: fitoPerguntas().length ? 'Nenhuma pergunta selecionada.' : ehAdmin() ? 'A base ainda está vazia. Use "Importar planilha" ou "+ Nova pergunta".' : 'A base ainda está vazia.' })); return; }
+    const orient = fitoPersonalizar(x.orientacao);
+    subst(detalhe,
+      h('div', { class: 'fito-escuro' }, h('small', { text: 'PERGUNTA' }), h('h2', { text: x.titulo })),
+      h('div', { class: 'card panel' }, h('small', { class: 'fito-kicker', text: 'RESPOSTA' }), h('p', { class: 'fito-texto', text: x.resposta || '—' })),
+      x.orientacao ? h('div', { class: 'card panel fito-orient' }, h('small', { class: 'fito-kicker', text: 'ORIENTAÇÃO AO ASSOCIADO' }), h('p', { class: 'fito-texto', id: 'fito-orientacao', text: orient }),
+        h('button', { class: 'btn ok', type: 'button', id: 'fito-copiar', onclick: () => fitoCopiar(orient) }, 'Copiar orientação')) : null,
+      fitoAcoes(x));
+  };
+  const desenharLista = () => {
+    const r = fitoBuscar(e.busca);
+    if (!r.some(x => x.id === e.sel)) e.sel = r.length ? r[0].id : null;
+    conta.textContent = `${r.length} ${r.length === 1 ? 'ITEM' : 'ITENS'}`;
+    subst(lista, r.length ? r.map(x => h('button', { type: 'button', class: 'fito-item', 'data-id': x.id, 'aria-pressed': String(x.id === e.sel), onclick: () => { e.sel = x.id; lista.querySelectorAll('.fito-item').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.id) === x.id))); desenharDetalhe(); } },
+      h('strong', { text: x.titulo }), h('span', { text: x.resposta || '' }))) : h('div', { class: 'hint', style: 'padding:14px', text: e.busca ? 'Nada encontrado. Tente outra palavra.' : 'Sem perguntas cadastradas.' }));
+    desenharDetalhe();
+  };
+  const busca = h('input', { type: 'search', id: 'fito-busca', value: e.busca, autocomplete: 'off', placeholder: 'Ex.: fatura, GD, assinatura, impedida, documento…', 'aria-label': 'Buscar por palavra-chave', oninput: ev => { e.busca = ev.target.value; desenharLista(); } });
+  const campo = (k, rot) => h('div', { class: 'field' }, h('label', { for: 'fito-' + k, text: rot }), h('input', { type: 'text', id: 'fito-' + k, value: e[k], autocomplete: 'off', oninput: ev => { e[k] = ev.target.value; desenharDetalhe(); } }));
+  subst(corpo,
+    h('div', { class: 'card panel' },
+      h('div', { class: 'fito-busca' }, busca, h('button', { class: 'btn', type: 'button', onclick: () => { e.busca = ''; busca.value = ''; desenharLista(); busca.focus(); } }, 'Limpar')),
+      h('div', { class: 'fito-chips' }, FITO_CHIPS.map(c => h('button', { type: 'button', class: 'fito-chip', onclick: () => { e.busca = c; busca.value = c; desenharLista(); } }, c))),
+      h('details', {}, h('summary', { text: 'Personalizar orientação (nome, UC, endereço…)' }),
+        h('div', { class: 'form-grid', style: 'margin-top:10px' }, campo('nome', 'Nome do associado'), campo('uc', 'UC'), campo('endereco', 'Endereço')),
+        h('small', { class: 'hint', text: 'Substitui os campos [Nome], [UC] e [Endereço] que existirem no texto da orientação. Nada disso é salvo.' }))),
+    conta, h('div', { class: 'fito-colunas' }, lista, detalhe));
+  desenharLista();
+}
+function fitoDesenharStatus(corpo) {
+  const e = fitoEstado, grupos = fitoGrupos(), todos = grupos.flatMap(g => g[1]), atual = todos.find(x => norm(x.titulo) === norm(e.status));
+  const escolher = t => { e.status = t; fitoDesenharStatus(corpo); };
+  const sel = h('select', { id: 'fito-status', onchange: ev => escolher(ev.target.value) }, h('option', { value: '' }, 'Selecione...'), grupos.map(([g, l]) => h('optgroup', { label: g }, l.map(x => h('option', { value: x.titulo }, x.titulo)))));
+  sel.value = atual ? atual.titulo : '';
+  subst(corpo,
+    h('div', { class: 'card panel' }, h('div', { class: 'field' }, h('label', { for: 'fito-status', text: 'Qual é o status atual do associado?' }), sel),
+      grupos.map(([g, l]) => h('div', { class: 'fito-grupo' }, h('small', { class: 'fito-kicker', text: g.toUpperCase() }),
+        h('div', { class: 'fito-chips' }, l.map(x => h('button', { type: 'button', class: 'fito-chip', 'aria-pressed': String(!!atual && atual.titulo === x.titulo), onclick: () => escolher(x.titulo) }, x.titulo)))))),
+    atual ? h('div', { class: 'fito-detalhe' },
+      h('div', { class: 'fito-escuro' }, h('small', { text: 'STATUS ATUAL' }), h('h2', { text: atual.titulo })),
+      h('div', { class: 'card panel fito-orient' }, h('small', { class: 'fito-kicker', text: 'TRATATIVA A REALIZAR' }), h('p', { class: 'fito-texto', id: 'fito-tratativa', text: atual.resposta || 'Tratativa ainda não cadastrada.' }),
+        atual.resposta ? h('button', { class: 'btn ok', type: 'button', onclick: () => fitoCopiar(atual.resposta) }, 'Copiar tratativa') : null),
+      atual.id ? fitoAcoes(atual) : ehAdmin() ? h('button', { class: 'btn', type: 'button', onclick: () => abrirFitoForm({ tipo: 'status', titulo: atual.titulo, grupo: atual.grupo }) }, 'Cadastrar tratativa') : null)
+      : h('div', { class: 'empty', text: 'Selecione um status acima para ver a tratativa que deve ser feita.' }));
+}
+function abrirFitoForm(x) {
+  const st = x.tipo === 'status';
+  const area = (id, val, rows) => { const t = h('textarea', { id, rows: String(rows), maxlength: '20000' }); t.value = val || ''; return t; };
+  const campo = (rot, el) => h('div', { class: 'field', style: 'margin-bottom:10px' }, h('label', { for: el.id, text: rot }), el);
+  const tit = h('input', { id: 'fi-titulo', type: 'text', maxlength: '500', value: x.titulo || '' });
+  const grupo = h('input', { id: 'fi-grupo', type: 'text', maxlength: '80', value: x.grupo || '', list: 'dl-fito-g' });
+  const resp = area('fi-resposta', x.resposta, 6), orient = area('fi-orient', x.orientacao, 6);
+  const erro = h('div', { class: 'err hidden', role: 'alert' });
+  const form = h('form', { id: 'form-fito', novalidate: true, onsubmit: async ev => {
+    ev.preventDefault();
+    if (!tit.value.trim() || !resp.value.trim()) { erro.textContent = st ? 'Informe o status e a tratativa.' : 'Informe a pergunta e a resposta.'; erro.classList.remove('hidden'); return; }
+    const item = { id: x.id || null, tipo: x.tipo, grupo: st ? (grupo.value.trim() || null) : null, titulo: tit.value.trim(), resposta: resp.value.trim(), orientacao: st ? null : (orient.value.trim() || null),
+      ordem: x.ordem != null ? x.ordem : (S.fito || []).reduce((m, y) => Math.max(m, y.ordem || 0), 0) + 1 };
+    if (await acao(() => api.salvarFito([item], []), 'Salvo.')) { dlg.close(); if (st) fitoEstado.status = item.titulo; await fitoRecarregar(); }
+  } },
+    campo(st ? 'Status do associado' : 'Pergunta', tit), st ? campo('Etapa (grupo)', grupo) : null,
+    campo(st ? 'Tratativa a realizar' : 'Resposta', resp), st ? null : campo('Orientação ao associado (mensagem pronta)', orient),
+    h('datalist', { id: 'dl-fito-g' }, FITO_STATUS.map(g => h('option', { value: g[0] }))), erro);
+  const dlg = modal({ titulo: x.id ? 'Editar item' : st ? 'Nova tratativa' : 'Nova pergunta', corpo: form, largo: true,
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), h('button', { class: 'btn primary', type: 'submit', form: 'form-fito' }, 'Salvar')] });
+}
+/* Importação: cada aba da planilha é lida pelo cabeçalho.
+   Perguntas: "Pergunta", "Resposta", "Orientação" (opcional). Status: "Status", "Tratativa", "Etapa" (opcional). */
+function fitoLerLinhas(linhas) {
+  const out = [];
+  const iCab = linhas.slice(0, 15).findIndex(l => { const c = l.map(v => norm(v)); return (c.some(v => v.startsWith('pergunta')) && c.some(v => v.startsWith('resposta'))) || (c.some(v => v.startsWith('status')) && c.some(v => v.startsWith('tratativa'))); });
+  if (iCab < 0) return out;
+  const cab = linhas[iCab].map(v => norm(v)), col = (...ns) => cab.findIndex(v => ns.some(n => v.startsWith(n)));
+  const ehSt = col('tratativa') >= 0 && col('status') >= 0;
+  const iT = ehSt ? col('status') : col('pergunta'), iR = ehSt ? col('tratativa') : col('resposta'), iO = ehSt ? -1 : col('orientacao'), iG = ehSt ? col('etapa', 'grupo') : -1;
+  linhas.slice(iCab + 1).forEach(l => {
+    const v = i => i < 0 ? '' : String(l[i] == null ? '' : l[i]).trim();
+    if (v(iT) && v(iR)) out.push({ tipo: ehSt ? 'status' : 'pergunta', grupo: v(iG) || null, titulo: v(iT), resposta: v(iR), orientacao: v(iO) || null });
+  });
+  return out;
+}
+function abrirFitoImportar() {
+  let itens = [];
+  const resumo = h('div', { class: 'hint', id: 'fi-resumo' }), erro = h('div', { class: 'err hidden', role: 'alert' });
+  const subst_ = h('input', { type: 'checkbox', id: 'fi-substituir', checked: true });
+  const arq = h('input', { type: 'file', id: 'fi-arquivo', accept: '.xlsx,.xls,.csv', onchange: async ev => {
+    itens = []; erro.classList.add('hidden'); resumo.textContent = 'Lendo...'; salvar.disabled = true;
+    const f = ev.target.files[0]; if (!f) { resumo.textContent = ''; return; }
+    try {
+      const X = await carregarXlsx(), wb = X.read(await f.arrayBuffer(), { type: 'array' });
+      wb.SheetNames.forEach(n => itens.push(...fitoLerLinhas(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: '' }))));
+    } catch (e) { resumo.textContent = ''; erro.textContent = 'Não foi possível ler o arquivo: ' + erroAmigavel(e); erro.classList.remove('hidden'); return; }
+    const np = itens.filter(x => x.tipo === 'pergunta').length, ns = itens.length - np;
+    resumo.textContent = itens.length ? `Encontrado: ${plural(np, 'pergunta', 'perguntas')} e ${plural(ns, 'tratativa de status', 'tratativas de status')}.` : 'Nenhuma linha reconhecida. Confira os nomes das colunas.';
+    salvar.disabled = !itens.length;
+  } });
+  const salvar = h('button', { class: 'btn primary', type: 'button', id: 'fi-salvar', disabled: true, onclick: async () => {
+    const tipos = subst_.checked ? [...new Set(itens.map(x => x.tipo))] : [];
+    const base = subst_.checked ? 0 : (S.fito || []).reduce((m, y) => Math.max(m, y.ordem || 0), 0);
+    salvar.disabled = true;
+    if (await acao(() => api.salvarFito(itens.map((x, i) => ({ ...x, id: null, ordem: base + i + 1 })), tipos), 'Conteúdo importado.')) { dlg.close(); fitoEstado.sel = null; await fitoRecarregar(); } else salvar.disabled = false;
+  } }, 'Importar');
+  const dlg = modal({ titulo: 'Importar planilha para o Fito Responde', corpo: h('div', {},
+    h('p', { class: 'hint', text: 'Perguntas: colunas "Pergunta", "Resposta" e "Orientação". Tratativas: colunas "Status" e "Tratativa" (e "Etapa", se quiser). Todas as abas da planilha são lidas.' }),
+    h('div', { class: 'field' }, h('label', { for: 'fi-arquivo', text: 'Arquivo (.xlsx ou .csv)' }), arq), resumo,
+    h('label', { class: 'check', style: 'margin-top:10px' }, subst_, h('span', { text: 'Substituir o conteúdo atual (só do tipo presente no arquivo)' })), erro),
+    rodape: [h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Cancelar'), salvar] });
 }
 
 /* ================= ADMINISTRAÇÃO: códigos de primeiro acesso em lote e envio pelo Teams ================= */
@@ -6323,7 +6627,7 @@ function diasDoMes(mes) {
   return Array.from({ length: n }, (_, i) => ({ d: i + 1, iso: `${mes}-${pad(i + 1)}`, dow: new Date(y, m - 1, i + 1).getDay() }));
 }
 const codEsc = (fid, iso) => { const k = chaveEsc(fid, iso), e = S.escala; return e.rasc.has(k) ? e.rasc.get(k) : (e.dias.get(k) || ''); };
-const podeEditarEsc = f => temEscala(f) && !!S.perfil && (ehAdmin() || (pode('escala.editar') && f.gestor_id === S.perfil.id));
+const podeEditarEsc = f => temEscala(f) && !!S.perfil && (ehAdmin() || (pode('escala.editar') && lidero(f)));
 const pessoasEscala = () => pessoas().filter(f => temEscala(f) && podeVerFunc(f));
 function pintarEsc(fid, iso, cod) {
   const k = chaveEsc(fid, iso), e = S.escala, base = e.dias.get(k) || '';
@@ -6428,13 +6732,14 @@ function desenharHorarioConteudo() {
 }
 const nomeHor = f => f.vaga ? 'Vaga aberta' : f.nome;
 function tabelaHorario(rows) {
-  const cab = h('tr', {}, ['Colaborador', 'Matrícula', 'Subsetor', 'Nível', 'Regime', 'Entrada', 'Saída', 'Almoço', 'Jornada'].map(t => h('th', { text: t })));
+  const cab = h('tr', {}, ['Colaborador', 'Matrícula', 'Subsetor', 'Nível', 'Regime', 'Entrada', 'Saída', 'Almoço', 'Café', 'Jornada'].map(t => h('th', { text: t })));
   const corpo = rows.map(f => {
     const { j, a, dur } = horarioDe(f);
     return h('tr', { 'data-f': f.id },
       h('td', {}, h('strong', { text: nomeHor(f) })), h('td', { text: f.matricula || '—' }), h('td', { text: f.subsetor || '—' }), h('td', { text: f.nivel || '—' }), h('td', { text: f.regime || '—' }),
       h('td', { text: j ? fmtMin(j.ini) : '—' }), h('td', { text: j ? fmtMin(j.fim) + (j.fim > 1440 ? ' (+1)' : '') : '—' }),
       h('td', { text: a ? `${fmtMin(a.ini)} – ${fmtMin(a.fim)}` : '—' }),
+      h('td', { text: f.horario_cafe || '—' }),
       h('td', { text: j ? `${Math.floor(dur / 60)}h${pad(dur % 60)}` : 'sem horário' }));
   });
   return h('div', { class: 'card panel table-wrap' }, h('table', { class: 'tabela', id: 'hor-tabela' }, h('thead', {}, cab), h('tbody', {}, corpo)));
@@ -6565,7 +6870,9 @@ async function salvarEscalaTela() {
   const e = S.escala; if (!e.rasc.size) return;
   const itens = [...e.rasc.entries()].map(([k, c]) => { const [fid, dia] = k.split('|'); return { funcionario_id: Number(fid), dia, codigo: c || null }; });
   ui.escSalvar.disabled = true;
-  if (!(await acao(() => api.salvarEscala(itens), null))) { atualizarBotoesEscala(); return; }
+  const porV = it => !ehAdmin() && porVinculo(S.funcionarios.find(f => f.id === it.funcionario_id));
+  const proprios = itens.filter(it => !porV(it)), vinc = itens.filter(porV);
+  if (!(await acao(async () => { if (proprios.length) await api.salvarEscala(proprios); if (vinc.length) await api.salvarEscalaVinculada(vinc); }, null))) { atualizarBotoesEscala(); return; }
   itens.forEach(it => { const k = chaveEsc(it.funcionario_id, it.dia); if (it.codigo) e.dias.set(k, it.codigo); else e.dias.delete(k); });
   e.rasc = new Map(); toast(`Escala salva (${plural(itens.length, 'dia alterado', 'dias alterados')}).`); desenharGradeEscala();
 }
