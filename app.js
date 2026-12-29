@@ -8,7 +8,7 @@ const CFG = window.GESTAO_CS_CONFIG || {};
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
 const MODO = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? 'supabase' : 'demo';
 const LOGO_FIT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQsAAABQCAYAAAAOa1DSAAAze0lEQVR42u2deZgcVbn/P++p7pmezEwm+84ewhIg7CCIgCg7CBEREBRl8aKggBd+Lrih1wtueK8igrIoiFfRq6CooKKiIKuyCSFsCQGSkD2zd1ed9/dHvTVzptOdmUlmyMTb53n6mZruqlOnqs77rff9vssRhripqgAR4EXEB9+3ALsAewC7ArOAaeDHAQ1AHR6PowvcWmApsBD4J/Ao8JiIvFzhPImIKLVWa7U2rE2GGiREJA6+2x44HHg7sBfojI045WrgSeB3wJ0i8vfgPBk41UCj1mptpDZVFVXNBf83q+p7VfX3qklR122xfRJV9aqJ90mnJkm7JkmHqhZ9+r0mwb6+Qj/3q+rZqtpcBhq1Vmu1NtI0C1WNRCSx7YmQfBCis4Gtgt1iQPCJK5UWSLH7GYpd8ygVF1IqLSFJ1uB9F4pHEZB6nBuNy00gX7cl9fXb09Awm/r67dS5Bg8okAv6fwn4b+BaEemsaRm1VmsjCCzM5HAikqhqATgfuBiYarskAPhu19nxoHS0/Z6u9gcpFl8kSVrx6oEIlRxKlG4jqAqK4tWj6vF4VAVxjeTrZtDYuDdjRr+N0c0H4FwhA45Mm3gauExEfl4OZLVWa7W2CcBCVV1GXKrqEcBXSAnLTItwcfFl17rmp7StuYNi93N4XwIpgCsAORSHKviePsHbUBSx38W2BVVPoiXTQCIKhZmMH3sck8fPpS4/yZN2lWkbPwL+XUReq2kZtVZrmwgsVDUnIrGqjgKuNI0iA4moVHxJVi+/jrY1t1OKlyNuFEiDCb+iBgwpCNjfnv+l93uttO0AhwKJ7yb2XdTlpzB14ilsMekMoqjRQ6IQRcBi4AIR+ZlpQRJ6Zmqt1mptGMEiAIrZwM3AHt7H3rkc3re5VcuuZvXK7xPHKxE3GqTOTAnKAKEXACDVKFJ5zrQLCTSNcsDIQMYBEYkvUUraaGyYxXbTz2fy2MMy4Mq0jK8Bl4qIr5kltVZrbwBYBEBxNPBDYIz3PnbO5dpb/8jriz9PV9c8XNSCUpeSlUqv9rCOBlFNewj3X4/2Yf+DQyUiTjrxWmLq+GPZecuLqMuN9d7H6lwuInW1nioiK2qAUWu1NoxgEQDFmcANoAKSQBK9vuQKViy7DiWHuMaUmEQBwWugGfT8PwjtoRxAVKqAD6QEqaM7XkNj/ZbM2faTTBy9N4mP48jlcqTk5/Ei8kINMGqt1oYBLAKg+DfgGog95Ijj5e6Vlz9Ka+sfcdH4HhJyYNxDNe1B1q+JBPtQcX8ByRH7Lrwqu2z5YWZNfTceHztcDngFOFJE/jncgJHxJAxh0Fu1U5VzMZmnaqD7D+CY4Ww18vlfASwCoDg95SjiBHKuu/slWbDgbLq6nsdF4/CaylyoPSiSag1VTY/Bag/r27+vuYJEqEJXvJZZU97F3tteiPeaOOciYAlwiIg8OxyAoaqOlEzdJJqLqspgha+madXaRoFFNoFU9TDgrjRsInJd3c/LCy+8j2JpKS5qwWu8wdoDgM+ITonMdFFUNTBVZD2ek+qAoTiQiM7iKraZeDhvnvVJEJc4XAQsAA4016obKi9JWYDaWGBroHm4cME0gWUi8nQIFKYl7AuMtv3C/ZeKyBPhvvZ3MrAdfYPd3oj2qIi018RwMwWLTIBUdWvgkTTRy2l3cZGb//xpFEuvI64Z1WQQb/8q4AFAjlLSQeJjoqgRkXwKGgM63rSJTJMJAQhA8nQUV7HNhEN5646XkeatuFx6XbwFKA6FKhyA627ApaS5MJPegOd3h4i8Q1XzpF6gGcCPgTdV2f83InK0xZ+oPedPkwbUjdkE829PEfnHUIJ2rQ1fy1WytW0y3QqMB5IkWRM99+J5dBZfx7kWEh+nsRNVAKCSuZEKtGkVmm6L5OkqrWLK2EOZ1HIAz772fbqKK4iiRnwGRhW1h/WZK8H/6qnLT+C5Zffi3FUcusO/57xPYueivYHrROQMy2uJhwAozgKuBupDm3yYnlvmHu4u0xz+x4AiLuMgEtJI147suYtIt6qeDVw+zGNdL2dRE8HNFCzoDeH+HPAmTxI7otzzCz/J2o5nyeXGE2uMEvVDTvbPPYjk6SyuZNr4w9l75hdwkmds8xzum3cpHcXl5KJGkow0DbQHTWm6PhGfIVeyzvlUqctP4KnFd9NQP5n9tz4j50lKjuh0Vf2LiFy3oXZ7ABRzge+Z0MYmmMNJGrqwb+OW3g4cAJSAfBWzxQXgAXCeCazfBCZIjdjczJoLJz7gVXUX4JOeJHFE0atLr+f1VXch0URK3hNrROwdibp0Wx0x2Xbv/4lGJJrulxBsa4SnjrbiaqaNP5p9Zn4JJ3m8lmgZNZODdvoG9XVT6Yy78OR7jo+D49P+e8+fEIxFHTFRn/9LXqnLj+NvC37M/GX34YhyHp8AX1fVmXbdbpBAIXbcWOAam/yZ0Mkb/fyAQ2wMAzm3N41qTDnwvMEmsKuJ4GYIFvaGUuAqIO+IaO+cJy+9djUSTSD2vo/wxz1gEKUfXPC/CW0owLbtqaO9tIYtJx7LPttfjkiaPOYkj2pCc8OWHLLzVRTqptEVd+Gp6zk+BJy+29G625SPxeGiRn43/1rWdC0Vl156I3C1XfdgBTyy4042fiJT9d8o9V2BtcF3EzbgGjbF213tXnnSGiW1tjmBRaBOHwm8LX2YGj236KsUfUJCPnh7mwBSSWiD7TLwSHA9GsVWE9/BvjM/2zOzxbZEohQwCtN42+yvUKibRmepE6WuryZTQXuIWReY4uD8JRWgntZiO3fPvwEg8t4nwOGqOteuP9oAQTtsgEKXDOGnzoDhRs1i5TdOcNf3iQfJLWSmWLX+vIHqnSLyUo3c3Pw0i2yyf0ZTgoClK3/HsjUPIm4MsdcUJAL1f33aQ892jwCnpkd7cQ3bTn4n+838ZHDKvnM9BIwjdrmSUYUZdJQ6Ualbr/ZQWeNwgVYSUfKQj1p4ZtmjPLXkrzjnxAbyJVWtM/VcBgkWUxlYAFY0hJ8VwLki8pcK/MRgWrP1l1/PuXI2TwaqhYgds77x/xY4y+51jbvYXAjOQKs4CHhT6k4rRS8uuQkvDcQKqq5/zwNU9VyIRLR3r2aHae9iv20vIo2kqC5fKWB4RhemcswuX+KOJz/Nqs7F1OWaSHxS0dOi5m2hH08JCk5Gcc+L/8usiXu7uqiQADsAp4jIDzbAO+IGACoCXAf8OjAhNkQLEKALeEJEXjeeZUPeymJv+dOAUVW4juz/ScBHgN364USy39aQli14smxs2TUvzkoiDiaILAPxWsTnJgSLYPtDmT28dPVf3cq2eeRyY4i9NzdpFc8HYRap4M1z0SOcRHQUVzN72rvZd9sLUPWI9P8iFnGmYUzmuF2/yM+f+AyrOpdUBYyqgFUhaMu5Bha3LeaRV//MAVsekU3kj6nqD+n1FAxFy3iM20Tkg0Nq+PeC/AaRhCZ09wzwXLeRFk3ezgDArcekmSsi9wy14NdAYgSYITbhJgLHZOrywtdvJ9F8oOqXE5mVScU48FykZGae1uJadp52yqCAYl0NYxIn7nY5zYXptJe6UCM9KxOcrh/uJKKkQuRGcf+iP1FKipFN9N2At1hE41ARldkEv09VnaoWVDUags+QhJQP8FwFEVkL3GYPzlcBRQc8JSL3qGrOPpX6cyKig9UoVHULVR0Tfldrm4azOMrs16St62V5fe0T4JooeYx7cOvwEj1uzErbRD1AseuM09hv2w8NGij6ahgpYJw057OMLkyjPe4FjL6u275cSVI23p59vOBcA6+1LeHpZY+H3oUzh+k+543Ei0UkGYLPkLxlB3IuIDbh7BpAl+22byIi1a51sGZTBtwXAm8eoOlXa8MIFseYsOhrq+6jM+7AU1fZJdkT19DrbcjAJDFvidcUKHabcSr7bXPuBgNFCBhePS2FSbx790/TXJjaBzCqEZxxH1dv3ziNWB1eczz82kPZhBTv/VGqOtq0raF8e23WKrSB00AE1G+gG3ogbbBemVobarBQ1UZgf3vAbvHqRyy2QXoEL15HGKN1BDDbV8nRWmxlzoxT2X+bczYaKHrtpRQwxhQm8p7dP0VLYSrtcTdKvqJHZh1zib7mSkmFKGrguVUvsbprtQDeOTeRNApyyN9eBj65QEUf8GeEzBUdoEAPG2bVxHXTaxa7eu+3AOgqrXYr2l8CGUWs0sft2GuK9I1hCNV/Tx2txTZ2mX4CB2x79pABRTlgjG2YyHv3+DhNdRPpjGM8uXXAIFZXxaXb+1HqWNXdznMrnw9NkbcOw+TM7PQuU88H9dkMNdVa+xdsOWBvizdIVne8FLUX1xBFjVZgtzzPonqGKRLRHXcwfczevGW7fxtyoKgEGKfv/lG+/dAVlLwiRFbvc+DFgEVS0Ji38kX2mbZ3Ntj9M5V6CIfdaUWO3w1sQxo52t+NydT5VcB/Wv6HbEKvwEBI31pdjH9xsNg9+2dl+wKKiafe5Uh6UtDDGhRiKeDpi9eHSV5eiaLRHDbrgh5Scrg0xxQwEqY1b8nxO57OLU9ez6h8E4lqv0ltGGB4BFEH1LNwzeLwrThLVZtEpG0IhDO7AeNJA5EO2oA+1pLGLWxqDWMgwV+lkWgyhOvcBN/VlonYALVxVvaAV3e+FngS1nVJxoErNe6TGJanPe5irxlzaWmYjNcEkeHVSJ1EePXsO/0Adp64J63FbpRcBa6iL6cS+9A7IojLs7RjDa3FnhosE0nrQgzFpM/exv9mQJGFTw/kU7S/yxkZBKkOAhxHVDMTMCn7rrag9gZoFtOz+7e2ewU+i6/QSgVmwnoUWVq4I0kSmgvT2X36USg67EBR3o7Z/nieWj6fkpeeBYw0KIijwXi9jb/XVHG0dnexuqtVmusas4CjGcC8IZz8U+i7etpAWjaWkUJwygDHPKI0CoubmQrMEZHfBt+9jXTpyxftuWRmny/jX5KgApmzfbRSnEu2OHjZcdkxEphqffopq4EqpvH48tqoQRCeC8dQdl4fLALmyq9jYzWLcdk/HcU2PPk+npC+bshonRRxT46OuMiOkw6iPjcKVe1JDBv4KytdsrC3OvjAzRFVZYvRWzB74m60lYp4cuvGVhD1jtc7EhUSL2mSuhe6SiXWdreFk33SEL8ph8ud+Ea2ugHsM9LI2ExQ9iJdDzfU9q4AjjKtI4sJiUXE2ycjmDXUTrJ9y13rGQhVOM4Hx8WV+gm+6xlDhe+TLOkuO7ZMc4rDY+34da5jYzWLUdnFdiVFEnKgUS/BST8FblQQ18AOE/cbtHRpWtEXETEy1KBRPW6A2kk6SmG/afvywGtPWuSorkN0kq1jEmyjacZrnHjai31ijsYM01t5MA8s887EI1AIN7dWYt10+FZgjdUf3R9oAuaQLqDVCZwFvAZcG3Ax7wd2Bu4RkV9XqWX6IXt2V4vIclU9xABqH+N9vklae+RA4HcicreqTgP2JCW+9wJ+LiJ/s/72AyYDJRG5SVX3B+YC84HrbVyNpIWMxgM/EpHHTaZ3Ad4DtAHXiMjKjeHhXPbGUDwlr+vUgFi3wE0QkEVEd5LQUpjK5KatDOXcICQoBYkVncuZt/xpXlj1AsWk2KMxDNAeBWCH8TMZUxhPd+JJfNRHe/DePgm9/wfbSQwl30erLAzDhE0CdXQgnyxz88YsfX4zsLFHatCUVDABc6RRqdsCvwBm2jP6M2l5xDXGNX3V7vvPgBNIE+SuVtVTDCByJpiTSRe0Kprw/sa0jwuAGw3w3ww8Bhxh4PUzVZ1jL6dfkhZa7gR+p6p7WD+323lLqno48ANgIWkdlavsWn5O6mVbDjygqrtav783U2sq8Esb6wZruLlQRfZGbqKuwrKD62aYikZ0J91MaNyKyOXMXdo/WGTaQFfcxc/m3cbfF/+drqQbcIwtjOf4Wcex77S9U5NGpF/AUVUa8w3MaJ7G35c8Q0Muj/dKhjfl2oTaJ0NL72W4KcSMr+i2SdJfanZW2OYW4D9M/dzUbsncAMjPkaoBaWDbl3+fBx4Rkc/bPscB14vIT1T1GeCTtu8XTRgLwF+BQ0lrnmZLZpxjz/Yae9ZnmJawCviOiHxVVe8A7hWR8+xc+5AGAd4FzBeRj9n3Y01T+CywQESOse//ZnPiR8AzwE9tfDsDt4rIjap6l82dTtLC0Wts35OA8SKydEO1i5whYb3gesKnIbKy/OtmmPaSm4IQUfTC2FFTBmeYK3g8Nz3xfR569SFG148hHzWiCiu61nLN328kkjx7TZ0zIJPEo0QI0xun8GD8FAWXagyVQCL9K73fiaAectJHFrqGcKJmROV3gC+T1qLQAZgknQFAjASNIsfm23KkeTlqUbGZVyqrlerNlSpAO9Bhb+E6kw/srf8+0yx2Av5Udo5pwFgT5Ah4wuZR3gQ9B7QAK1S1QF/PVw5IrEp7duyRpMWfiwFJ2mAgdZDNiT+biXSgaTsXAL8XkUtVdYrNt1YDDz8UN7EdqBcRzUWjpKSpxuB7iuVWr6wtkpKIo/ItA5ccE/6nlj3Nw4sfY3RhIrFPevp1roBzjv+dfxdzJs8mcgN3IIxrGNPHvOirWUjP+qsEmoWgiI9orGsIu1ozhKZHBPwxe5sMks0fSQsA6QCBccRpFMDrpOu4ICJddm+3J12lrt48CJlnwXaTWNN/uk1YvwrsICKvquqXzUQI20rgBRE5wfopiEiXqjaYJyLW3uAjDfrP7ludiJTM3NgTWBZwJc72L5lZ+gM7R70B0KGB9jFfVR83s6pLRE42oHpuY186OXvTjQMo5MdQ8hA5h9e+rseKEZA4YnI4N/hiTc+ueIFEcz1h5SFx6qSexe2rWdq+gunNkwdkjgA0RAV8D08h6wCDKuuaJqrkJEdLfVPIni8dojd6dvyvTQXOBxNgIHzMSIqIHIjSWBpJSGGeAUdai+M+Vb2PNDjuzcCzwP2kUbVNwWGjA89PHhhn/TwGXKOq84FzjSfANAIx4vKvqnqdEaNH2SJdBdMIMk9M+GZtst87gemq+g3TBE4182QMfReq+hzwPVXdBtjK5Pc84FLjM/5hc3ieyfV5qvoVI0+3DsaxQRXKsjVAtwe0uTBRSl7Ia9Rbhn89Yd7OOI7uZPCmaqIEOSZBlKi9/b3XQV+NV/CJ4COpzFmUaRaCUEoSWgqNjG1oBnDee3XOvTrE6r+aCrw5RwzmN9NxZ7Uz5qrqyWZC/MC8BmoA8tFg/wtIF9IG+Evw4jgGOMc8C2/FvIgZT2NcwH6kZQ4KwHstCvhKE1zs7X5WAKpfBBabt2O+mTa7ki6x+Yyqjgc+EIT636mqRwDvAB62a2g3MvT9pAGF7xaRR03LOIN0HZnPAFfSu27MBs3BnKHQoYBOGDUtKBjT/9of3uItVnetHfSJtx+3HbH+EdWIRJMeAXbi6I6LTGmcwOTG8X08Hv219mIXSeD9CEGij2ahvfxKdylm4rixNNU3KCDOueUGoCOFK9isBHPEuUECcBaRn1T4fRGwKPj/98H2K9lcEJE1ZopU7N+EeSXw9bLf7wu2V5lm0+c3c6+OE5FfmGcm629Ftn8W4CUiTxinEZ6jy4hVQiJXRH5nHpqq92SwYPFY1sfkpi0QV6Dkpc8ygD5bpTzbzmpr4lDyLG5f1uOZ6K9lbtE5k3Ziz0m78LdXHmdMYXQqugpdcYmOYpG5e76dvMsNKubi9dZV63IW5V6QYDsSoVhK2GbctMxujIDnRKR1Eydtba5tROaGBALkAhXch5GZAWcRVfotiJLMyGkpD4yqFEmZlT0MIzLLz0UaRfq1gGT1lfYP+qsUXVopgrOnv6DfDZ7T2bqfCRBNapxKU9141nSvJXI5fD/FeFFBXD0vr11CV9xNIVc/MI+IQITjw3udxqjcKB585Um64iKoMK6hhbN3P4kDt9gdVR0QUDg740srlyDqUu1C+9csANQLu0zZhmASPBTYl7VgqN5WtzkP3oQk6e/7cgDIfrPteADniMt5kwGc62XgGwMZs/Xn+zvvcHBeObPPFgLbFnINftrord3SJf+g4Ap4tG8B3orLEOZY0r6a51a9xC4TdzAy0vWDFalwN+YbOH/vU5m7w9t4rXUZ9VEd242bwah8YcCkZpqLIqztaufF5YvJS54k8esCQwVys6gJLfVNGVhkwVB/qpkgG0xw1u7ZRmg9I4zQrmAVpPbO/ZlqtuOEXSh6wQf5IFUX8rGMzpIX7l306AblhKgq05onsve0ndl18kxG5Qv4nloYAyA1UzTjH689z9LWNThyqWZRHrlp29lvqo6OriI7TdqKCU2js6CpNaQBN1Ar4bYhrVi7BRum9Yx0oCCwfX6VvVlnT5zNqLoWuhOtUjU72PaO2CuFqIEHX32KRWuXWK2JAYZqW7i3at9EMjeYkHEDlbvnPQJeUq6iQnh3XwAR1AulWDl01hxM1VPgTyKyYjMJrd5Uc+Vf7q1eqxY+uAnwO9JQ1WhsYYzuMH4n2uJSmsEZlNNLyjI2M4FU7+gqlrj1qV/3aAyDRFacOJy4QWknKfkp/HPJAh5eOJ+GqEAc+745IN7cqYlYDEYKFF3dJaaNnsCB2+4cmiC3jFSCbqhkYyOOyf0r3pDBLEvwfx4s7C26kjSRBSA5eMsD0rqWKiTepUJWQaXPhDJOPA1RAw8seoq7X3iASByJDr8Wn3Ioynfv/y1xrD1jSkx76AUJ0zZsvKjQ2tXNETvvSWN9IQvHfpXe4KlkiAVURgBIhAspD9d4NhszJFiPZEdV3c00jFoN0QGqlpmf1u08YSbbj9mW9u7uHtW+Vwip8OaGOFEaXAPXP3oHz61YNOyAEfuEyDlu+8dfeGThczTkGojjECQqZ5uqF7qLMeNHtTB39zdl3IQA3xWRDnpXRx9KoGgdAWAhwAPDeA7P5qWR5QwwTgC+OZglDDLT5f+a+eKCohp/Iw1XdYIkx888lDj2aGByaEYO9hHCVL1PEkAdcey54s83s7x9NZEV1x3qlnhPzkX8fdELfOfe39CYG2VjXTcNPQvSSux/QVjT3sXJex3I+KZm9d5nxOZ37OEPdsDVSuWVSKMeu0mzCmF4SVNP9fJ8edJcg59uhOaUo3oJwGxdkYc3o7mfFYRZAbxFVQ/NSgH0AxRRZrqEAVmbm0a1MZpF1sEXMsJwjyk7scfk2azt6khT1nuEMFDvEykzR5S81PF662ou/8NNtHZ3DIrwHChQRM7x7NJXueyOm8E7VKWyB6SsdgVeaO8ssu2EKZyy75sBEqts/k0RWWpaxWAFeqwJUr39zT5544HOEJEFWZWjYZwHzXbeQtk46kjTpN9jEYEbGmw2pkr/2bXeBtxqqvzmUOW7xYrO3EmaHfpNS7jS9QlUEFDVoqrNGe8xhMIcDedFb8zynBIM0lmE2O+Bw4DklbVLo0vu+q+eFc9VqyVjBRyCQiSOtV0dzJ68LV848gPmDlWcyJAAxTNLFvGxn95Ae3c3dVGexPuq4wnjLJw41nR08N/v+QAHzdrJJ95L5NxS0nyBtfTmEQwIoe3Gn0xaXKRcjV1NWlFp0XACRfDcDgN2KRuHkuYD3C0iL2/IOILrPJZ0YeTy61RgnojcHe4/hNeX1Yv4Mqm36tcbk41rgOCBY4EPiciRqnoZ8AXgwyLy7eycVd7IlwDnA1sYKC4GzrKKV1lEZrkwhvU4XTmXZM9vGvBr0lIG37UXVzEAkD73vKx2Z/ibD59xsI+z8/3Yjj/JxlNeGzYJNKY+55Uy9SqxCjuPeu9xzrk75t0r33noF4wpNBMnSb9CmQFGTiJWd7axx/Tt+cJRH6CQq9sowOgBisWLuOi2G2jv7qI+V5cGYAUUXp+Qbnq/y7mI5a2tnLr/gXzquLkk3seRcznShJ+bhysd/A3QKDarcWxKsCgL5T6BNHP0LcblvEiadj7NUsvzljIeysYppPUq7ietnJUjLXv3dRG5rxLIDGJsO5DmaV0kIt8oB+sNfIGsc6yqLgBWisie1cZb7Zy5UL2ym/K4qn7VOff/Eu/j43d8S+6JxS9y/4InGV1oIk6SfrM5IY2ObK5r4pGXn+PTd97EF44+k0J+wwAjA4onX13Ix267kY7uIvW5Okol34PPlapghZrO6vZOdp62JRcfcSze+8SA4jcbCxQVUJ9qKD/cYED1WIiNHkc/1znig4qyledVtVFVtyYN6+8krWI1W1U/agDwflW9QUS6A6HJrvtw46IOrqR5GKhNAI4GdjS+6FnS8nbLSVPFdyctgZcAj9sc7Ax4p52s8ngM/NmAbX/gYDMFlwCPishfVXUcaVbpzqRlJpaS1k55PNAII9JCOvvZOeszwt3GO4W0pucM4CnS+p+dqlpHmsq/G2l1+g6poGpl5ecfJC1gmrR2d0SX3PltFq1+nVH5ArH364BEJdDI3uirOtrYZ8sd+I9jBw8YGVA8/soCLv7xjXQWSxRy+T5jCIGhHDicCN2lhIZ8HTf/24fYeuJEb1rTKru+18yOr0Vs/gtqFkEGpqrqecClBp7bqepngM8D54rId1X1aTNJ5xuP9a1sjVoRKanqxcDXgI+bNlEq+/0A0pqZE0yo643TusD6Wma/LbbfxgF/I8363oa0/F3WnjYQu5a0fkYnaYGd6UC7iDSp6pmk9T1b7TPNjn0/8H3SAr4/N6FfbmAx2e7joaq6O/AHG8drdvzDNp4x9GZfLwbWuHLyw94S3cBpQHvivTTXj/KfPuxMWuqbae8u9iZrBR6Sym5KKJYSRtc38cCLz/KpX/6AYhzjRAZEemZA8Y+XX+Kjt95AZ3eJOpenlAVeVYr9CLwgqFAsKUmifPXU97D1xIkaJ4l3zjng/SLyqnmEakDxr9sEEFX9AfBt0iIwW6nqQaTLAbwKXGkVrZ60V98sIzxvtZdnlu35XdMSrgCeUdUPA6MMKOpMQHPAHiIy1YQ0CQjfOuBnIjLNQOMTphnsayQ0wJdsjIdYPdBzSQvrTBCRGWYG5QJNJAEOEpHppgG8ClxmsvwpG8OpIjJRRKYAz9Nbi+NbxmnV2fGHkVYhP9W8RB74jIhME5GdXAW21BtyPw2cGTnnEp/46S0T9ItHns2oXAMdBhiVci76RE369FMseVrqm7nv+XlcdsctlJKkX8DwmgLFwwte4CO33kB3MSYvZUBRqVp3T+CVI46ho7vElaecxn4zZxInSZyLopzdgF/aW6u2Pue/rlaSebfmkhbQLdknMs2hCFxkb///IK0+JfS6nE8FTrI54kSklbQy93tJi+B8C3hIVbc0QZ0J/LeIPBYAVUgeurIX8+9MICcEgLJMRBaKyDLgRBvLZRYDlPUZym1GqmIevSdJq30BHA88KSL/ExC0Slq6z5EWFH4FOFNVzzetCjNZNCRPVTXnqrmHTJB+CnwsclEuTpJk2/FT9T+POZtRuUIPYJTnXFRyqfoEinGa4fnHeU/xiZ/fvF4Nw1tq+gMvzOfCH95IqeTJZRpFVddoLzipAdnajm6+eNK7OHzXXYiTpJSLojxwg4h8YWPIqFrbrLQKzO7OhDFv23NU9RwRuc24g4vsrZpxeVk8ypxyXkhEbhaR3YHTjS+4wswKD7ysqnXGFeSqjcmEtyHwUmStTlXz5rUZZ+DWHXxXye3pgvHlgmsdDbxqx9UHSwFkHpuSXd9VpOvpXmEmx8LgPLIO0lUAjNgE6uvA53JRChjbT5yuVxx3Dk11o8wkifpGTSbVozyLpYSWQhP3PPMUl9z2A7rj0jqAkfEZC5Yv45If/5BSrEQSUSr5sn57cz18EGWqZv6sauvks3NP5MR99gqB4n+Bs+1BJkP09nKqGgV/pb/9BtJXP0RmH5t8PecU6y9aX+xAhT7desa3vnONtOCkzLz8pU3+sAaqB75klbZ/bwKbJRTGtm8E3BGQuD58wYjID41n2Mc4AwfsLiJF00aW07tYFOG2aRY++C4rytMlIiU7z8sZtxF81x7e9rI+s/6y57cE2NFWJOuy44sZx2Lbj4lIk4g0iEizmRxfNM4iHPv6MwkDwPi8h89ngDFr0nT9ygnn0FzXSHvXuiaJL4uaDH8rlhLGFJr487ynuehHN9FVKvYFDPu7uqOd5WvbyLscSawWnSkBSKybUaoWzr1ybQeXnXA8px24fwgUd5IWZ93oikHlZpstL+crLbZbtpRcElRAqqgyB/tUFMyw+lI26Spdi7nPwuXvtBoIlHM21TgcG59W+W3EJWRl90pEHgY+YCRhPlDdJ5hGMZrecPVsgacuIz4fMDdqoqoXqupVqnqiqh6jql8z1f2vIrKEtGbn+ar6QeNEPmUylr2lG+hbRCjzYBVI43zETIKjrdbmj+z3/1HVg1X1naRrgSSBBlQeZ1EXcBLfA7ZW1W+r6oFG8O4QyP1VwJtU9TpVPVxVj1LVK62WaLvtlx8QWISAEYl8DrgsF0W5xCfJzIlT9aqTzmFMoYm2zm4cZSZJFeIzIz3HNDTx12ef5YJbbqSj2N0DGM6lEZ+7b7k1F7ztSJataUfVod712y9eWNnawSdOOJYzD3lzCBR3m90aVj3aaFec/d1eVQ9R1beq6mGq2lJJiFR1f1U9SVW3DUqhlbv1dlDVd6rqXpUE01TRrTNeyb6bYathhWPK/OyjVfUdqnpkBkYV1ujMqeqMsuOnG2FXfq3bqeroSmBoLslxI03DCADjRrPRv2Nv7FxAKJ5jAp2z364D9jYPiaPvGrgfMQ31V8DFpAsN/bvtdwZp8aTvmLYyjjR+I9MGnjOvQ9Y67XxFcyp8nLR49p2k8RZ/Iy0gvKv1ezlpZbsX7Pi1dnx30OcrwHx7Blfb54OkdVrmGqBlY7iCNBjt3aQpCb8mXRtlpWkUC+ktNjzwxJ/AhfVJ4D9in8Q5F0ULV7wuH/mf61m6Zg2NdfW9Ls3AfbnOOqP2f04iVra3se+2M/nvM86kudAb6ZlVyvreH//Elb+8k5aGUaj2FrtZZ81ScaxsbeMTJx7LeYcfQilO4nwuytlDO958x0Pm+QgE8kGbZEtswl0oIvNMmJU00Oc2m2iLzH6+3FaPiuiN4LuKNKpwnrHhz5pHKg4mfYP9fpaI/N4mxHXAKyLy+Sw60fY9xlj0502VnWCs+BNZ5J6B1nSb/AfbpItsQr1HRF4sq0P5R+C/ROQXQaBSNi8uB3YRkblDGeA2VEFZ4TGqOso0gm3MvYgJxUuk0ajt5ccE/TSTRuzmgCWWsd0nkMnuaUlEXjfQzRY2rrPnEwcgXGemUfY8xpAuF7DY+lAb7yQRWWDHZWuSZG/+YnDuvIUCFIMxjwOaRORl+7/ewCn7vc6uqSQirwWmaJ40hyYZFFiUPbhLgC/HSZLkosgtWrlcLrj1el5dtZKm+gKluG+w1PpqYeZcxMr2Dvbaehu+/f4zGd3Q0AMYmev05r/cz+U/u53G+noE6V0moGehIGFFawcfP/Eozj/yrZTiOM7ncsMGFOHkUNVHgNNEZH6lyamqtxhQHGH7TwMKJojZ/fyAqaz72WK6mTb0mIhcFOxXb2AxFniLCf4NpEvcXW7HxfbgHwdOF5G7bDznk4YpzzFbNQOAPUnX1ZhLWln6COA3wAG2OG8UkN5/MC/CL4LQZkztfZg0BHpXeyMNSezKEEdwOsoK7VYDlgzEKz3zCn1qYOaFCWaDmnOV9i+/1sFGdIZ9Vhl/JUCseA43SJUu4zC+Alyci6IoThK/xbgJ+u3Tz2HGmAmsae9Kk8eSMs6izHOhxj10lzwthUYeeuElzvnuDazp6EhNEq9EzpF4zxkHHcCXTjmJts5iCkQaLCTkheVrO/jU3GMMKJIMKP40XEBRppWVgK+o6tWqeklWF8GEq0C6YvZHbDLVichrIvJiQFBhGsTHDSgajHz6EPC2sizROvOj/ztwh5k8a4LnmKXXn0C6puZdxsznRORbRsLtb/tkdvRepHVYT7HvTzWtZq8BaJ/Z+c41YP504OMfcbUhMk4oe0ZmgoUfl5mEleZLZj7afi7gojTkdMLfys3NCmaglJlMEvJVZeOVSibs+ojmsM9g/FLm+Sy/porZtG4DbngGGFcBF+aiKIp94qeNGafXvPdctho/idVtnTjcej0XIb/RXUoX+nn0xYW8/5obWNnWjnOCN80i9p537b8P33jfqXR1J3SXPDmJwMOKtR1c9s5jOe+IPqbHvcBxwwgUoaCLCfAL9Ea8hfu4siCaan3lyvqt5CJLTG3+vtnadxhrXargBciVMebZ8/ZlIPBm4L9IV9b6qB33NdL1M/trib1NzyONRPwLcJwtjpOM1NRt45G8eQnCT7/Ed3Ds+sjeEEB0fSRwpf/L+y7/rvy3/ojm7Pj+fq903o0CiwAw8iLyX8CHcy7VMKa0tOi1Z57DzIlTWdXWSUQULCdYLXirl/RsKTTy2Esvc+bV17N8bSvONIucAcaxe83hmnNOxyfK4pWtrFjbwedOPo7zjji4HCiOsdWg3ojozDzwLRH5uoj8KLvxpt51G1n1PVVttvs2W1V3K7v/N5FGEW5ptuho0mjBX9kDy5UBxhYich1wD+kKWCsC4RXSEN/9VPWd5nLzqvoJ00weMAHPAGZH0tD+20jL0d9Bmig1KzhfqE1lAJCzsZ1ogHUq6cpX7aTZnFoF8GptMw9a2VB7Mm+hrucC1yZpgpZb1toqH7z+Bv656DXGjBpFKU76chVUWQBIIRdFrGrrYOcZU/n++WcxqaW5h7voyRNZ8Ao/ue8R3rzT9hy15+wwMvNPplEMO1AEBOdfzfW13ITjoyLydEBw1gE3my2/1MjLTwJZKHEGLpebObLAOIeHgLPpTWNWIzjvJ43Me9WO+xnwsIhcUUZwHmqs/OsGaDkjOJ8L+JRm0ozLQ8xV+BDpGpsK3Ae8WURWBbzB3QaMdwSp3vcBV4jI7XZfZpMmZO1Lb8KSbsR9HtIU9VrbRGBR9jA/AFwfJ4nPRZGsaGuTc6+7kcdfXsSYUY09gFHVQ0Lf5LPV7R3MmjaFH154FlPGjMZ7TU2TsiQ0733JpSsz32NA0fFGpmMb8z0peIvOE5G2CvvtbCDwhIgsK7cNA8/ETsDL5YRpYENOBxYH9QxywFhj3iVY5s4by30A0G1uuHLWPg9MDVjySSLyum1vaWx/Meh3KrAmCz02DWXrwGuS2fVbAUuzFcuHaH5daWDxmxpYbKZgUfZA3wfclHjvI+dkdXuHnH3tjTz64kLGNhpgVHGjlntLcs6xpr2L7aZM5IcXn8WM8WN6gMKrpkFcqplGcQ9w7DBzFBvsNSn3DAyQ9d6o66hyjmG/N8NY/OYbwB8sp6cGFpsrWJSZJO8Bbk6818g51nZ2urOuuYkH57/E2KYAMPoxRzKTZHVbJ7OmTea2/3c2k1qaMs4EUhdhblNpFKEABvdRq50/KGXWY1ZUAZbQNJEKbHwfV1g5GVWBzc4+vhJxFRZKsf20/DzVmPdK+1UCx6EAH1WdRVq0ZXltHdpN04bMvWVAkbd4+VMi5yROEhnd0OBv/NAHeNP2M1m+ui0lPZNqywr0ekzSKtyesY2NPPr8K/zqoacQEZI0KGtEAEXAfCf2pqta3zAIu+4vZDopZ65DBrvC2plV2fGA5U7K+wnHX864B+XW1pkvYT9BVmdF5n2oPBf2d76ILN9YDqTWRgBYlAHGT4CTclHkE++lqVDvbzz/TA7aaRbLVrcRSQgYvZmqSVk9ClGhvbNEc6HAbttMz941GVDcvamBwt589ao6VlXHZsJeKQcjCIceZ1F6g+k7Oy4q/z3M+TB/eV0lrcYKzGb9FMrf3qraZL+NrhJqHq7+vaXFgyQVzlXX3/obG+JSXV8SW61thmARAEZORP4XeGfkXJx4L6Pq6/yNF5zJW3fdiaWr2okkR1JpfQ/bFhVKJU9HV8w1553MPttvSeJ9yTiKu0kDrjYZUAQC8WPTcH6lqg+q6nHliWAWtfkP0vj7u4CbLRqTKkll2Xc/J/Xw3EkaVTkzE0j7/XJVvTRILptD6onIACBzuV5MGmF5u927U8r62Rf4J/Bb4C+qequqFirkmsxV1SfsHH+3Qrc92bLW183AUaHpFfx9n6p+eUMqTA8kBqLWNjOwsAebxWHcDsyNnCt5711DXd7fcMF7efucnVi6yjSMCrUp0gpXns7uhO9ecAonHjCHUpzEUer1uBt4h9VI3JRkZjZxtyR1hR5FWkDlFlU92MaVCUSz2fH7iMg+2firqdTBdzOAM0XkTcD+pIlIBPxDRBqfcZydr4U05Lqck9oe+ImIHCQie9O7TGOmGUwkTUp6K2m1pO2A84KoU28l435Ib/Wl99GbkBRew3Sgqcq9+jDwEYs89TVNoQYW5SbJr4B3OOe6vaor1OX8TReewVF7zub1lSlgJGVAUSp5uroTbrjwVE48YDdKSVKygKvfmKB1jSCvR5HUnbhWRO6gt0ZjKKwxkFfV01T13aSBUANRx7uBI+2YgyqQnvWkwVtfUNV9TXgreQnaSAvBvktVT6JCqXq7jsRAI6soFc6RS4CrReSXItItIg+JyA0VAK8YjiHIdj2RNM7k+8CltaCtGlhUM0l+CxznzLVZn8/5my46naP2ns2SlW3kXIR6weEolTztnSW+d+EpHL//LpTipJRP08x/DZwwwoAiA4R6Sx8X0iSqlrJ9vGkXJ5AmbM1e3/0PAEHsbT8XOCjwWGStCXiMtMzbT4C96VscJRTgHYF3AsfRW+9AAlCaaebFQtLckGvNtMmKvYwlrQIlqjpFVW9X1e9arEb5/ZAKWsXFBmyfBU6xTMqkpl3UWvnkz9nfw1S13XtVVU26iiU9+Us3aXT0xTrh5Mu06YSP6+gTP6E/ufcxVVUtluKipu1OI85GzOK1gT3/N1XdJSAS/6mql4acgNWpeHQDzvGQpRdXu5/XqurnbPvdqpqo6r0BZ5G37W+r6gWViE/7e7TxLaNU9Req+tnsPME+F6rqgqDPo1R1WVa/IxjTH0x7Ca9/d1XtVNXfGsisscrUBLxKrY3w9oY8qCD57A+qerQId6rSWJ/PJbdccno0a/rd/Py+p5g8polPn/Z2DpkzM9UoclGetCTaSaYWywjTKNTe7v+pqq+QVmp+Cvha2Vs5Bmar6vdMy1hBWjS4VA2ITE1vAW5S1VftfF8UkVcCjaQRiEzT+rEtVHNmhS5j4DyLVWgAbrPU9ay8YB5oMML4YtLK1bdZ2Lqza/km6YI8T9qqdRPtOuIy7aCZoBqU/fYN4HOkOTAO2AP4lqreBnTU4iY2j/aGqoBBNN7BpAx/o03kqKtYkkJdXgGNk4RcFDnSpKZ32oSWkRaZaQTgW0mTrhzwlIjcW2GfgpkgE+hdVf2WagWDg+PebuZBFvj1YwsVj4JaFB1WbCfzWBxMmp4ehn3vRBr2XWcA8YCIPBL0M5m08Oyf7LgjgIXWr4S8hKoeTVpzchlwu4i8WhbqfTDwvC2zkHmNjgXuKiu4cpyNc00NLGqtP5NkH1PZq7VrTA0eMabHAK/PbUoAG84+Nrb/oARfjaeotQFPmswOblHVz6vq04lqu6quUNW7bBHeIROA4b6WoHhKtD6QDD8b0HeuQqETV6Eyd1QJwMqLvFQQ4qjsvG4AY3JVfpcN+a7WRnb7/ybzx2SMRq06AAAAAElFTkSuQmCC'; // logo FIT Energia (versão para fundo escuro), embutido para não depender de outro arquivo
-const VERSAO = '2026.12.29-b';   // aparece no rodapé: serve para conferir se a versão nova está no ar
+const VERSAO = '2026.12.29-c';   // aparece no rodapé: serve para conferir se a versão nova está no ar
 const CANAIS = ['Hubspot', 'BlipDesk', '3CX'];
 /* Aba "Gerência & Coordenação" (só administradores): temas dos tópicos e limites dos anexos */
 const TEMAS = [
@@ -847,14 +847,14 @@ function criarApiDemo() {
     async excluirDeslig(id) { admin(); db.deslig = (db.deslig || []).filter(x => x.id !== id); salvar(); return wait(); },
     async urlAnexoVaga(a) { admin(); const x = (db.vagasAnexos || []).find(y => y.id === a.id); if (!x) throw new Error('Anexo não encontrado.'); return URL.createObjectURL(await (await fetch(x.dados)).blob()); },
     async criarFuncionario(d) {
-      orgEd(); if (!String(d.nome || '').trim()) throw new Error('Informe o nome');
+      if (!permD(exigir(), 'org.incluir')) orgEd(); if (!String(d.nome || '').trim()) throw new Error('Informe o nome');
       const novo = { matricula: null, cargo: null, subsetor: null, nivel: null, admissao: null, horario_trabalho: null, horario_almoco: null, regime: null, vaga: false, superior_id: null, gestor_id: null, gestor_nome: null, apelido: null, cor_equipe: null, ...d, id: ++db.seq.func, nome: d.nome.trim() };
       if (novo.superior_id != null) novo.gestor_id = gestorDoSite(novo.superior_id);
       notificarGestao(novo, null, false, false);
       db.funcionarios.push(novo); salvar(); return wait(novo.id);
     },
     async excluirFuncionario(id) {
-      orgEd(); db.funcionarios.forEach(f => { if (f.superior_id === id) { f.superior_id = null; f.gestor_id = null; } });
+      if (!permD(exigir(), 'org.excluir')) orgEd(); db.funcionarios.forEach(f => { if (f.superior_id === id) { f.superior_id = null; f.gestor_id = null; } });
       db.funcionarios = db.funcionarios.filter(f => f.id !== id);
       db.perfis.forEach(p => { if (p.funcionario_id === id) p.funcionario_id = null; });
       db.avisos.forEach(a => { if (a.funcionario_id === id) a.funcionario_id = null; });
@@ -1175,10 +1175,14 @@ function criarApiDemo() {
       admin(); db.vinculos = (db.vinculos || []).filter(v => v.perfil_id !== perfil_id);
       [...new Set(ids)].filter(i => i !== perfil_id).forEach(i => db.vinculos.push({ perfil_id, vinculado_id: i })); salvar(); return wait();
     },
-    async definirCafe(funcionario_id, horario) {
-      const p = exigir(), f = db.funcionarios.find(x => x.id === funcionario_id);
-      if (!f || !(permD(p, 'org.editar') || (p.papel !== 'colaborador' && meusDemo(p).includes(f.gestor_id)))) throw new Error('Você não tem permissão para esta ação.');
-      f.horario_cafe = horario; salvar(); return wait();
+    async definirCafe(funcionario_id, horario) { return this.definirCampos(funcionario_id, { horario_cafe: horario }); },
+    async definirCampos(funcionario_id, patch) {
+      const p = exigir(), f = db.funcionarios.find(x => x.id === funcionario_id), perms = papelDe(p.papel).permissoes;
+      const preenche = f && f.vaga && permD(p, 'org.incluir');
+      const ok = f && p.papel !== 'colaborador' && (permD(p, 'org.editar') || preenche || Object.keys(patch).every(k => k !== 'vaga' && k !== 'cor_equipe'
+        && perms['org.col.' + (k === 'superior_id' || k === 'gestor_nome' ? 'gestor' : k)] === true && (perms['org.escopo_edicao'] === 'todos' || meusDemo(p).includes(f.gestor_id))));
+      if (!ok) throw new Error('Você não tem permissão para esta ação.');
+      Object.assign(f, patch); if ('superior_id' in patch) f.gestor_id = gestorDoSite(f.superior_id); salvar(); return wait();
     },
     async salvarEscalaVinculada(itens) { return this.salvarEscala(itens); },
     async salvarResultadosVinculado(itens) {
@@ -1196,11 +1200,13 @@ function criarApiDemo() {
       return this._apagarMeta(id);
     },
     async salvarFito(itens, substituirTipos) {
-      admin(); db.fito = db.fito || []; db.seq.fito = db.seq.fito || 0;
+      const p = exigir(); if (substituirTipos && substituirTipos.length) admin();
+      if (itens.some(it => !permD(p, it.id ? 'fito.editar' : 'fito.criar'))) throw new Error('Você não tem permissão para esta ação.');
+      db.fito = db.fito || []; db.seq.fito = db.seq.fito || 0;
       if (substituirTipos && substituirTipos.length) db.fito = db.fito.filter(x => !substituirTipos.includes(x.tipo));
       itens.forEach(it => { const x = it.id ? db.fito.find(y => y.id === it.id) : null; if (x) Object.assign(x, it); else db.fito.push({ ...it, id: ++db.seq.fito }); }); salvar(); return wait(itens.length);
     },
-    async excluirFito(id) { admin(); db.fito = (db.fito || []).filter(x => x.id !== id); salvar(); return wait(); },
+    async excluirFito(id) { if (!permD(exigir(), 'fito.excluir')) throw new Error('Você não tem permissão para esta ação.'); db.fito = (db.fito || []).filter(x => x.id !== id); salvar(); return wait(); },
     resetarDemo() { db = seed(); completarDemo(); completarV10(); completarV11(); completarV12(); salvar(); sessionStorage.removeItem(SESS); },
     contasDemo: [['Administrador', 'admin@demo.com'], ['Supervisora Ana', 'ana@demo.com'], ['Supervisor Bruno', 'bruno@demo.com'], ['Colaboradora Carla', 'colab@demo.com']]
   };
@@ -1521,6 +1527,7 @@ function criarApiSupabase(sb) {
     },
     async definirVinculos(perfil_id, ids) { ok(await sb.rpc('definir_vinculos', { p_perfil_id: perfil_id, p_vinculados: ids })); },
     async definirCafe(funcionario_id, horario) { ok(await sb.rpc('definir_horario_cafe', { p_funcionario_id: funcionario_id, p_horario: horario })); },
+    async definirCampos(funcionario_id, patch) { ok(await sb.rpc('editar_colaborador', { p_funcionario_id: funcionario_id, p_patch: patch })); },
     async salvarEscalaVinculada(itens) { let n = 0; for (let i = 0; i < itens.length; i += 500) n += Number(ok(await sb.rpc('salvar_escala_vinculado', { p_itens: itens.slice(i, i + 500) }))) || 0; return n; },
     async salvarResultadosVinculado(itens) { return ok(await sb.rpc('salvar_resultados_vinculado', { p_itens: itens })); },
     async salvarMetaVinculada(d) { return ok(await sb.rpc('salvar_meta_vinculado', { p: d })); },
@@ -2086,10 +2093,19 @@ const MODULOS_PERM = [
   { id: 'escala', nome: 'Escala de trabalho', itens: [
     { k: 'escala.acesso', t: 'Acessar a aba (cada pessoa vê a própria escala; o gestor vê a dos liderados)', tipo: 'bool', acesso: true },
     { k: 'escala.editar', t: 'Lançar, importar e exportar a escala dos próprios liderados', tipo: 'bool' }] },
-  { id: 'fito', nome: 'Fito Responde', itens: [{ k: 'fito.acesso', t: 'Acessar a aba (consulta; só o administrador edita o conteúdo)', tipo: 'bool', acesso: true }] },
+  { id: 'fito', nome: 'Fito Responde', itens: [
+    { k: 'fito.acesso', t: 'Acessar a aba (consulta)', tipo: 'bool', acesso: true },
+    { k: 'fito.criar', t: 'Criar perguntas e tratativas', tipo: 'bool' },
+    { k: 'fito.editar', t: 'Editar perguntas e tratativas', tipo: 'bool' },
+    { k: 'fito.excluir', t: 'Excluir perguntas e tratativas', tipo: 'bool' }] },
   { id: 'org', nome: 'Colaboradores e Organização', itens: [
     { k: 'org.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true },
-    { k: 'org.editar', t: 'Editar colaboradores, vagas, fotos e organograma', tipo: 'bool' }] },
+    { k: 'org.editar', t: 'Editar tudo (todas as colunas, vagas, fotos e organograma, de qualquer pessoa)', tipo: 'bool' },
+    ...[['matricula', 'Matrícula'], ['nome', 'Nome'], ['cargo', 'Cargo'], ['subsetor', 'Subsetor'], ['nivel', 'Nível de atuação'], ['admissao', 'Admissão'], ['gestor', 'Gestor'], ['horario_trabalho', 'Horário de trabalho'], ['horario_almoco', 'Horário de almoço'], ['horario_cafe', 'Horário de café'], ['regime', 'Regime de trabalho'], ['modalidade', 'Modalidade de trabalho']]
+      .map(([k, t]) => ({ k: 'org.col.' + k, t: 'Editar só a coluna: ' + t, tipo: 'bool', col: t })),
+    { k: 'org.escopo_edicao', t: 'De quem pode editar as colunas marcadas', tipo: 'escopo', opcoes: [['time', 'Só dos liderados (e perfis vinculados)'], ['todos', 'De todas as pessoas']] },
+    { k: 'org.incluir', t: 'Incluir colaboradores e vagas (e preencher ou duplicar vagas)', tipo: 'bool' },
+    { k: 'org.excluir', t: 'Excluir colaboradores e vagas', tipo: 'bool' }] },
   { id: 'demandas', nome: 'Gestão de Demandas', itens: [{ k: 'demandas.acesso', t: 'Acessar a aba', tipo: 'bool', acesso: true }] },
   { id: 'pdi', nome: 'Plano de Desenvolvimento Individual', itens: [
     { k: 'pdi.acesso', t: 'Acessar a aba (cada pessoa vê os próprios planos)', tipo: 'bool', acesso: true },
@@ -2101,9 +2117,10 @@ const MODULOS_PERM = [
     { k: 'feedbacks.registrar', t: 'Registrar feedbacks, avaliações e 9 in box', tipo: 'bool' }] }
 ];
 /* Perfis do sistema: o que o banco não define (chave ausente) cai no padrão do código; o que o administrador desligou de propósito (false) continua desligado. */
+const comCafe = r => (r.chave === 'admin' || r.chave === 'colaborador') ? r : { ...r, permissoes: { 'org.col.horario_cafe': true, ...(r.permissoes || {}) } };
 const papeisLista = () => {
-  if (!(S.papeis && S.papeis.length)) return PAPEIS_PADRAO;
-  return S.papeis.map(r => { const pad = r.sistema ? PAPEIS_PADRAO.find(x => x.chave === r.chave) : null; return pad ? { ...r, permissoes: { ...pad.permissoes, ...(r.permissoes || {}) } } : r; });
+  if (!(S.papeis && S.papeis.length)) return PAPEIS_PADRAO.map(comCafe);
+  return S.papeis.map(r => { const pad = r.sistema ? PAPEIS_PADRAO.find(x => x.chave === r.chave) : null; return comCafe(pad ? { ...r, permissoes: { ...pad.permissoes, ...(r.permissoes || {}) } } : r); });
 };
 const papelDe = chave => papeisLista().find(r => r.chave === chave) || PAPEIS_PADRAO.find(r => r.chave === chave) || PAPEIS_PADRAO[1];
 const nomePapel = chave => { const r = papeisLista().find(x => x.chave === chave); return r ? r.nome : (chave === 'admin' ? 'Administrador' : chave === 'supervisor' ? 'Supervisor' : chave); };
@@ -2117,7 +2134,9 @@ const resumoPermissoes = r => {
   MODULOS_PERM.forEach(m => {
     const ac = m.itens.find(i => i.acesso);
     if (ac && r.permissoes[ac.k] !== true) return;
-    const extras = m.itens.filter(i => !i.acesso).map(i => i.tipo === 'bool' ? (r.permissoes[i.k] === true ? i.t : null) : ((i.opcoes.find(o => o[0] === r.permissoes[i.k]) || [])[1] || null)).filter(Boolean);
+    const cols = m.itens.filter(i => i.col && r.permissoes[i.k] === true).map(i => i.col);
+    const extras = m.itens.filter(i => !i.acesso && !i.col && !(i.k === 'org.escopo_edicao' && !cols.length)).map(i => i.tipo === 'bool' ? (r.permissoes[i.k] === true ? i.t : null) : ((i.opcoes.find(o => o[0] === r.permissoes[i.k]) || [])[1] || null)).filter(Boolean);
+    if (cols.length) extras.unshift('Edita as colunas ' + cols.join(', '));
     out.push(`${m.nome}${extras.length ? ': ' + extras.join('; ') : ''}`);
   });
   return out.length ? out : ['Só vê as notificações.'];
@@ -3092,6 +3111,7 @@ const PAL_EQUIPE = ['#B5E6A2', '#FF99CC', '#66FFFF', '#F1A983', '#FFC000', '#FFF
 const corEquipeDe = f => { const sup = f.superior_id != null ? S.funcionarios.find(x => x.id === f.superior_id) : null; return (sup && sup.cor_equipe) || '#FFFFFF'; };
 const proximaCorEquipe = () => { const usadas = new Set(S.funcionarios.map(x => (x.cor_equipe || '').toUpperCase())); return PAL_EQUIPE.find(c => !usadas.has(c.toUpperCase())) || '#E5E7EB'; };
 async function garantirCorEquipe(supId) {
+  if (!pode('org.editar')) return;
   const sup = supId != null ? S.funcionarios.find(x => x.id === supId) : null;
   if (sup && !sup.cor_equipe) { const cor = proximaCorEquipe(); await api.atualizarFuncionario(sup.id, { cor_equipe: cor }); sup.cor_equipe = cor; }
 }
@@ -3157,7 +3177,7 @@ async function salvarCelula(f, col, valor) {
   } else if (col.k === 'admissao') patch = { admissao: v || null };
   else patch = { [col.k]: v || null };
   const corDe = patch.__cor; delete patch.__cor;
-  const ok = await acao(async () => { await api.atualizarFuncionario(f.id, patch); if (corDe != null) await garantirCorEquipe(corDe); await atualizarDepois(); }, patch.vaga === false ? 'Vaga preenchida.' : 'Alteração salva.');
+  const ok = await acao(async () => { await gravarColab(f.id, patch); if (corDe != null) await garantirCorEquipe(corDe); await atualizarDepois(); }, patch.vaga === false ? 'Vaga preenchida.' : 'Alteração salva.');
   if (!ok) atualizarOrg(true);
 }
 /* Intervalo de café: sempre 15 minutos. A pessoa digita o início (15:00) e o fim é calculado. */
@@ -3173,8 +3193,17 @@ function normCafe(v) {
   return `${hm(ini)} às ${hm(fim)}`;
 }
 /* quem preenche: o administrador (qualquer pessoa) e o supervisor (os próprios liderados e os de perfis vinculados) */
-const podeEditarCafe = f => !!S.perfil && !f.vaga && !ehColaborador() && (pode('org.editar') || lidero(f));
-const podeEditarCel = (f, col) => col.k === 'horario_cafe' ? podeEditarCafe(f) : pode('org.editar');
+/* "Editar tudo" libera qualquer célula; senão vale a permissão da coluna, para os liderados ou para todos (conforme o perfil) */
+const podeOrg = k => !ehColaborador() && (pode('org.editar') || pode(k));
+function podeEditarCel(f, col) {
+  if (!S.perfil || ehColaborador() || (col.k === 'horario_cafe' && f.vaga)) return false;
+  if (pode('org.editar')) return true;
+  if (f.vaga && col.k === 'nome') return false;   // preencher vaga é "incluir"
+  return pode('org.col.' + col.k) && (escopoDe('org.escopo_edicao') === 'todos' || lidero(f));
+}
+const editaAlgumaColuna = () => S.funcionarios.some(f => COLS_ORG_TODAS.some(c => podeEditarCel(f, c)));
+/* quem tem "editar tudo" grava direto; os demais passam pela função do banco, que confere coluna por coluna */
+const gravarColab = (id, patch) => pode('org.editar') ? api.atualizarFuncionario(id, patch) : api.definirCampos(id, patch);
 function iniciarEdicao(td, f, col) {
   if (!podeEditarCel(f, col) || td.querySelector('.cel-edit')) return;
   let ed, feito = false;
@@ -3258,7 +3287,7 @@ function abrirFormColab({ modo, f = null, superior = null }) {
     const b = $('#fc-salvar'); b.disabled = true;
     const ok = await acao(async () => {
       if (modo === 'novo' || modo === 'vaga') await api.criarFuncionario({ ...dados, vaga: modo === 'vaga' });
-      else await api.atualizarFuncionario(f.id, { ...dados, vaga: modo === 'preencher' ? false : f.vaga });
+      else await gravarColab(f.id, { ...dados, vaga: modo === 'preencher' ? false : f.vaga });
       if (sup) await garantirCorEquipe(sup.id);
       await atualizarDepois();
     }, { novo: 'Colaborador incluído.', vaga: 'Vaga incluída.', preencher: 'Vaga preenchida.', editar: 'Alterações salvas.' }[modo]);
@@ -3274,7 +3303,7 @@ function abrirFormColab({ modo, f = null, superior = null }) {
   const extra = [];
   if (modo === 'editar' && f) {
     const nSub = S.funcionarios.filter(x => x.superior_id === f.id).length;
-    extra.push(h('button', { class: 'btn danger', type: 'button', id: 'fc-excluir', style: 'margin-right:auto', onclick: () => excluirColab(f, () => dlg.close()) }, 'Excluir'));
+    if (podeOrg('org.excluir')) extra.push(h('button', { class: 'btn danger', type: 'button', id: 'fc-excluir', style: 'margin-right:auto', onclick: () => excluirColab(f, () => dlg.close()) }, 'Excluir'));
     if (!f.vaga) { extra.push(h('button', { class: 'btn', type: 'button', id: 'fc-add-sub', onclick: () => { dlg.close(); abrirFormColab({ modo: 'novo', superior: f.id }); } }, 'Adicionar subordinado'),
       h('button', { class: 'btn', type: 'button', id: 'fc-add-vaga', onclick: () => { dlg.close(); abrirFormColab({ modo: 'vaga', superior: f.id }); } }, 'Adicionar vaga'));
       if (nSub) form.prepend(h('div', { class: 'hint', style: 'margin-bottom:8px', text: `${nSub} ${nSub === 1 ? 'pessoa tem' : 'pessoas têm'} esta pessoa como gestor.` }));
@@ -3311,11 +3340,11 @@ function viewOrg() {
   const alternar = v => () => { if (o.visao !== v) { o.visao = v; o.autoAjuste = true; render(); } };
   return h('div', {},
     h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: 'Colaboradores e Organização' }),
-      h('p', { text: adm ? 'A planilha de colaboradores e o organograma, ambos editáveis. Clique em uma célula para alterar e use os botões para incluir colaboradores e vagas.' : 'A planilha de colaboradores e o organograma do setor. Somente o administrador altera.' })),
+      h('p', { text: adm ? 'A planilha de colaboradores e o organograma, ambos editáveis. Clique em uma célula para alterar e use os botões para incluir colaboradores e vagas.' : editaAlgumaColuna() ? 'A planilha de colaboradores e o organograma do setor. Clique nas células liberadas para o seu perfil para alterar.' : 'A planilha de colaboradores e o organograma do setor.' })),
       h('div', { class: 'head-acoes' },
         h('div', { class: 'seg seg-btn', role: 'group', 'aria-label': 'Forma de visualizar' }, h('button', { type: 'button', id: 'org-v-planilha', 'aria-pressed': String(o.visao === 'planilha'), onclick: alternar('planilha') }, 'Planilha'), h('button', { type: 'button', id: 'org-v-org', 'aria-pressed': String(o.visao === 'organograma'), onclick: alternar('organograma') }, 'Organograma')),
-        adm ? h('button', { class: 'btn primary', id: 'org-novo', onclick: () => abrirFormColab({ modo: 'novo' }) }, '+ Colaborador') : null,
-        adm ? h('button', { class: 'btn primary', id: 'org-nova-vaga', onclick: () => abrirFormColab({ modo: 'vaga' }) }, '+ Vaga') : null,
+        podeOrg('org.incluir') ? h('button', { class: 'btn primary', id: 'org-novo', onclick: () => abrirFormColab({ modo: 'novo' }) }, '+ Colaborador') : null,
+        podeOrg('org.incluir') ? h('button', { class: 'btn primary', id: 'org-nova-vaga', onclick: () => abrirFormColab({ modo: 'vaga' }) }, '+ Vaga') : null,
         h('button', { class: 'btn', id: 'org-csv', onclick: exportarCsv }, 'Exportar CSV'),
         o.visao === 'organograma' ? h('div', { class: 'org-busca' }, h('label', { for: 'of-busca', class: 'sr-only', text: 'Buscar pessoa' }), busca) : null)),
     o.visao === 'planilha' ? h('div', { class: 'card panel' },
@@ -3350,7 +3379,7 @@ function tabelaOrg() {
   const estiloBtn = 'background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;text-transform:none;letter-spacing:0';
   const cab = colsOrg().map(c => h('th', { class: 'th-ord', 'data-col': c.k, 'aria-sort': o.sort.col === c.k ? (o.sort.dir === 1 ? 'ascending' : 'descending') : 'none' },
     h('button', { type: 'button', class: 'ord', style: estiloBtn, title: 'Ordenar por ' + c.t, onclick: () => { o.sort = { col: c.k, dir: o.sort.col === c.k ? -o.sort.dir : 1 }; atualizarOrg(true); } }, c.t + seta(c.k))));
-  const colAcoes = adm || temLiderados();   // supervisor também vê a coluna, só com o botão de Desligamento dos liderados
+  const inclui = podeOrg('org.incluir'), exclui = podeOrg('org.excluir'), colAcoes = inclui || exclui || temLiderados();   // supervisor também vê a coluna, só com o botão de Desligamento dos liderados
   if (colAcoes) cab.push(h('th', { class: 'th-acoes', 'aria-label': 'Ações' }));
   const linhas = lista.map(f => {
     const cels = colsOrg().map(c => {
@@ -3362,9 +3391,9 @@ function tabelaOrg() {
       return td;
     });
     if (colAcoes) cels.push(h('td', { class: 'col-acoes' }, h('span', { class: 'acoes' }, botaoDesligamento(f),
-      f.vaga ? h('button', { class: 'ic', type: 'button', 'data-acao': 'preencher', title: 'Preencher a vaga', 'aria-label': 'Preencher a vaga', onclick: () => abrirFormColab({ modo: 'preencher', f }) }, '✓') : null,
-      f.vaga ? h('button', { class: 'ic', type: 'button', 'data-acao': 'duplicar', title: 'Duplicar a vaga', 'aria-label': 'Duplicar a vaga', onclick: () => acao(async () => { await api.criarFuncionario({ ...f, id: undefined, nome: 'Vaga aberta', vaga: true, matricula: null, admissao: null, cor_equipe: null }); await atualizarDepois(); }, 'Vaga duplicada.') }, '⧉') : null,
-      adm ? h('button', { class: 'ic ic-x', type: 'button', 'data-acao': 'excluir-colab', title: f.vaga ? 'Excluir a vaga' : 'Excluir colaborador', 'aria-label': f.vaga ? 'Excluir a vaga' : 'Excluir colaborador', onclick: () => excluirColab(f) }, '✕') : null)));
+      f.vaga && inclui ? h('button', { class: 'ic', type: 'button', 'data-acao': 'preencher', title: 'Preencher a vaga', 'aria-label': 'Preencher a vaga', onclick: () => abrirFormColab({ modo: 'preencher', f }) }, '✓') : null,
+      f.vaga && inclui ? h('button', { class: 'ic', type: 'button', 'data-acao': 'duplicar', title: 'Duplicar a vaga', 'aria-label': 'Duplicar a vaga', onclick: () => acao(async () => { await api.criarFuncionario({ ...f, id: undefined, nome: 'Vaga aberta', vaga: true, matricula: null, admissao: null, cor_equipe: null }); await atualizarDepois(); }, 'Vaga duplicada.') }, '⧉') : null,
+      exclui ? h('button', { class: 'ic ic-x', type: 'button', 'data-acao': 'excluir-colab', title: f.vaga ? 'Excluir a vaga' : 'Excluir colaborador', 'aria-label': f.vaga ? 'Excluir a vaga' : 'Excluir colaborador', onclick: () => excluirColab(f) }, '✕') : null)));
     return h('tr', { class: f.vaga ? 'linha-vaga' : '', 'data-id': f.id, style: `--linha:${corEquipeDe(f)}` }, cels);
   });
   const larg = k => `width:${LARG_COLS[k]}%`;
@@ -5411,7 +5440,7 @@ function abrirFormPapel(existente) {
   const iNome = h('input', { id: 'pp-nome', type: 'text', maxlength: '60', required: true, placeholder: 'Ex.: Coordenador', value: edit ? existente.nome : '', disabled: edit && existente.sistema });
   const erro = h('div', { class: 'err hidden', role: 'alert' });
   const blocos = MODULOS_PERM.map(m => {
-    const ac = m.itens.find(i => i.acesso), outros = m.itens.filter(i => !i.acesso), corpo = [];
+    const ac = m.itens.find(i => i.acesso), outros = m.itens.filter(i => !i.acesso && !(m.id === 'org' && edit && existente.chave === 'colaborador')), corpo = [];
     const sync = () => corpo.forEach(el => { const on = !ac || perm[ac.k] === true; el.classList.toggle('desligado', !on); el.querySelectorAll('input,select').forEach(c => { c.disabled = !on; }); });
     const campo = i => {
       if (i.tipo === 'bool') {
@@ -6260,9 +6289,9 @@ function fitoPersonalizar(txt) {
 async function fitoCopiar(txt) {
   try { await navigator.clipboard.writeText(txt); toast('Orientação copiada.'); } catch { prompt('Copie o texto:', txt); }
 }
-const fitoAcoes = x => !ehAdmin() || !x.id ? null : h('div', { class: 'acoes' },
-  h('button', { class: 'btn sm', type: 'button', 'data-acao': 'fito-editar', onclick: () => abrirFitoForm(x) }, 'Editar'),
-  h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'fito-excluir', onclick: async () => {
+const fitoAcoes = x => !x.id || !(pode('fito.editar') || pode('fito.excluir')) ? null : h('div', { class: 'acoes' },
+  !pode('fito.editar') ? null : h('button', { class: 'btn sm', type: 'button', 'data-acao': 'fito-editar', onclick: () => abrirFitoForm(x) }, 'Editar'),
+  !pode('fito.excluir') ? null : h('button', { class: 'btn sm danger', type: 'button', 'data-acao': 'fito-excluir', onclick: async () => {
     if (!confirm(`Excluir "${x.titulo}"? Não é possível desfazer.`)) return;
     if (await acao(() => api.excluirFito(x.id), 'Item excluído.')) { fitoEstado.sel = null; await fitoRecarregar(); }
   } }, 'Excluir'));
@@ -6275,8 +6304,8 @@ function viewFito() {
   return h('div', { id: 'fito' },
     h('div', { class: 'page-head' }, h('div', {}, h('small', { class: 'fito-kicker', text: 'FIT ENERGIA · ATIVAÇÃO E SUCESSO DO CLIENTE' }), h('h1', { text: 'Fito Responde' }),
       h('p', { text: 'Digite uma palavra-chave e veja a pergunta, a resposta e a orientação pronta para enviar ao associado.' })),
-      ehAdmin() ? h('div', { class: 'head-acoes' },
-        h('button', { class: 'btn', type: 'button', id: 'fito-importar', onclick: abrirFitoImportar }, 'Importar planilha'),
+      pode('fito.criar') ? h('div', { class: 'head-acoes' },
+        ehAdmin() ? h('button', { class: 'btn', type: 'button', id: 'fito-importar', onclick: abrirFitoImportar }, 'Importar planilha') : null,
         h('button', { class: 'btn primary', type: 'button', id: 'fito-novo', onclick: () => abrirFitoForm({ tipo: e.modo === 'status' ? 'status' : 'pergunta' }) }, e.modo === 'status' ? '+ Nova tratativa' : '+ Nova pergunta')) : null),
     S.fitoIndisponivel ? h('div', { class: 'err', style: 'margin-bottom:12px', text: 'O banco de dados ainda não tem a tabela desta aba. Rode o arquivo supabase/atualizacao_18_vinculos_cafe_fito.sql no Supabase e recarregue a página.' }) : null,
     h('div', { class: 'subtabs', role: 'group', 'aria-label': 'Forma de busca' }, aba('palavra', 'Buscar por palavra-chave'), aba('status', 'Status do associado')),
@@ -6328,7 +6357,7 @@ function fitoDesenharStatus(corpo) {
       h('div', { class: 'fito-escuro' }, h('small', { text: 'STATUS ATUAL' }), h('h2', { text: atual.titulo })),
       h('div', { class: 'card panel fito-orient' }, h('small', { class: 'fito-kicker', text: 'TRATATIVA A REALIZAR' }), h('p', { class: 'fito-texto', id: 'fito-tratativa', text: atual.resposta || 'Tratativa ainda não cadastrada.' }),
         atual.resposta ? h('button', { class: 'btn ok', type: 'button', onclick: () => fitoCopiar(atual.resposta) }, 'Copiar tratativa') : null),
-      atual.id ? fitoAcoes(atual) : ehAdmin() ? h('button', { class: 'btn', type: 'button', onclick: () => abrirFitoForm({ tipo: 'status', titulo: atual.titulo, grupo: atual.grupo }) }, 'Cadastrar tratativa') : null)
+      atual.id ? fitoAcoes(atual) : pode('fito.criar') ? h('button', { class: 'btn', type: 'button', onclick: () => abrirFitoForm({ tipo: 'status', titulo: atual.titulo, grupo: atual.grupo }) }, 'Cadastrar tratativa') : null)
       : h('div', { class: 'empty', text: 'Selecione um status acima para ver a tratativa que deve ser feita.' }));
 }
 function abrirFitoForm(x) {
